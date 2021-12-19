@@ -1,0 +1,46 @@
+/**
+ * @author Makhonin I.V.
+ */
+
+import { Enums } from 'trader-diary-app'
+import { Models } from 'trader-diary-app'
+
+export const ConverterError = (data: ErrorApplication.IError): Models.IError  => {
+    let message: string = ''
+    let type: Enums.ErrorType = 'UnknownError'
+
+    const code: number = data.response && data.response.status ? data.response.status : 0
+    const detail: string | ErrorApplication.IError422Detail[] = data.response.data.detail
+
+    switch (code) {
+        case 401:
+            type = 'WrongJWTToken'
+            break
+        case 403:
+            type = 'PermissionDenied'
+            break
+        case 404:
+            type = 'ValuesNotFound'
+            break
+        case 422:
+            type = 'ValidationError'
+            break
+        default:
+            type = 'UnknownError'
+            break
+    }
+
+    if (typeof detail === 'string') {
+        message = detail
+    } else if (Array.isArray(detail) && detail.length) {
+        message = detail[0].msg
+    } else {
+        message = 'Unknown error! Please, contact to support.'
+    }
+
+    return {
+        type: type,
+        message: message,
+        code: code,
+    }
+}

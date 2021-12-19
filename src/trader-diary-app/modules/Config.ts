@@ -1,0 +1,51 @@
+/**
+ * Config for this application.
+ *
+ * @author Makhonin I.V.
+ */
+
+import { Enums } from 'trader-diary-app'
+import { Models } from 'trader-diary-app'
+
+const host: string = process.env.HOST || 'http://194.32.77.67'
+const port: string = '5010'
+
+const Config: Models.IConfig = {
+    getEnveroment(): Enums.EnveromentType {
+        const enveroment: Enums.EnveromentType = process.env.ENV
+            ? process.env.ENV.toLowerCase() === 'production'
+                ? 'Production'
+                : process.env.ENV.toLowerCase() === 'testing'
+                   ? 'Testing'
+                   : 'Development'
+            : 'Production'
+
+        return enveroment
+    },
+
+    getUrl(): string {
+        const enveroment: Enums.EnveromentType = this.getEnveroment()
+
+        if (enveroment === 'Production' || enveroment === 'Testing') {
+            return host
+        }
+
+        return `${host}:${port}`
+    },
+
+    getIsDevelopmentMode(): boolean {
+        const enveroment: Enums.EnveromentType = this.getEnveroment()
+
+        return enveroment !== 'Production'
+    },
+
+    getIsMockEnabled(): Models.IMockEnabled {
+        const enveroment: Enums.EnveromentType = this.getEnveroment()
+
+        return {
+            // return object
+        }
+    }
+}
+
+export default Config
