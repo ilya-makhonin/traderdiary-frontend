@@ -5,7 +5,7 @@ import {
     AxiosRequestConfig,
 } from 'axios'
 
-import { Models } from 'trader-diary-app'
+import Models from 'trader-diary-models'
 
 const axios = <T>(
     url: string,

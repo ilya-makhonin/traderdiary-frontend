@@ -11,5 +11,7 @@ declare module 'trader-diary-app' {
     import Models from 'trader-diary-models'
     import Schemes from 'trader-diary-schemes'
 
-    export interface IRootState {}
+    export const Config: Models.IConfig
+    export const GlobalUtil: Models.IGlobalUtil
+    // export const ColorsPlatform: Models.IColorsPlatform
 }

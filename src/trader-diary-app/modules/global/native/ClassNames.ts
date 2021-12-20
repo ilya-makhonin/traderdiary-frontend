@@ -1,8 +1,8 @@
-import classNames from 'classnames'
+import cn from 'classnames'
 import { ClassValue } from 'classnames/types'
 
-const ClassNames = (...classes: ClassValue[]): string => {
-    return classNames(...classes)
+const classNames = (...classes: ClassValue[]): string => {
+    return cn(...classes)
 }
 
-export default ClassNames
+export default classNames

@@ -1,22 +1,22 @@
 import axios from './native/Axios'
 import timeCheck from './native/TimeCheck'
-import ClassNames from './native/ClassNames'
+import cn from './native/ClassNames'
+
 import {
     consoleLog,
     consoleInfo,
     consoleWarning,
     consoleError,
 } from './native/Logger'
+
 import {
     setCookie,
     getCookie,
     deleteCookie,
 } from './native/Cookie'
 
-import AngleConverter from './native/AngleConverter'
-
-import { Enums } from 'trader-diary-app'
-import { Models } from 'trader-diary-app'
+import Enums from 'trader-diary-enums'
+import Models from 'trader-diary-models'
 
 const GlobalUtil: Models.IGlobalUtil = {
     axios: <T>(
@@ -50,7 +50,7 @@ const GlobalUtil: Models.IGlobalUtil = {
     checkTime: timeCheck,
 
     classNames: (...classNames: any): string => {
-        return ClassNames(...classNames)
+        return cn(...classNames)
     },
 
     cookie: {
@@ -63,10 +63,6 @@ const GlobalUtil: Models.IGlobalUtil = {
         deleteCookie: (name: string): void => {
             deleteCookie(name)
         },
-    },
-
-    angleConverter: (angle: number, offset: number, direction: Enums.OffsetDirectionType): number => {
-        return AngleConverter(angle, offset, direction)
     },
 }
 

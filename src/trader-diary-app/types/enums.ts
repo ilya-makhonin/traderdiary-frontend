@@ -1,3 +1,33 @@
 declare module 'trader-diary-enums' {
-    /** Place for types */
+    export type RequestMethodType = (
+        | 'GET'
+        | 'POST'
+        | 'DELETE'
+    )
+
+    export type OffsetDirectionType = (
+        | 'Forward'
+        | 'Back'
+    )
+
+    export type ErrorType = (
+        | 'WrongJWTToken'
+        | 'PermissionDenied'
+        | 'ValuesNotFound'
+        | 'ValidationError'
+        | 'UnknownError'
+    )
+
+    export type StatusType = (
+        | 'InProgress'
+        | 'Success'
+        | 'Failure'
+        | 'Never'
+    )
+
+    export type EnveromentType = (
+        | 'Development'
+        | 'Production'
+        | 'Testing'
+    )
 }

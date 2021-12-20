@@ -4,8 +4,8 @@
  * @author Makhonin I.V.
  */
 
-import { Enums } from 'trader-diary-app'
-import { Models } from 'trader-diary-app'
+import Enums from 'trader-diary-enums'
+import Models from 'trader-diary-models'
 
 const host: string = process.env.HOST || 'http://194.32.77.67'
 const port: string = '5010'

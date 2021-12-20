@@ -1,3 +1,7 @@
-// import
+import Config from './modules/Config'
+import GlobalUtil from './modules/global/GlobalUtil'
 
-export { /** export modules */ }
+export {
+    Config,
+    GlobalUtil,
+}

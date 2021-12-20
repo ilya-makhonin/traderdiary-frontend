@@ -2,8 +2,10 @@ import {
     Config,
     GlobalUtil,
 } from 'trader-diary-app'
-import { Enums } from 'trader-diary-app'
-import { Models } from 'trader-diary-app'
+
+import Enums from 'trader-diary-enums'
+import Models from 'trader-diary-models'
+
 import { ConverterError } from '../modules/Converters'
 
 const BASE_URL: string = Config.getUrl()
@@ -90,14 +92,4 @@ export const call = <Request, Response>(
 
             onError(ConverterError(reason))
         })
-}
-
-export const getError = (error: any): Models.IError => {
-    const type: any = ''
-
-    return {
-        type: type,
-        message: error.message ? error.message : 'Unknown error!',
-        code:  error.response && error.response.status ? error.response.status : 0,
-    }
 }

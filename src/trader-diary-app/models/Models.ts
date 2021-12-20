@@ -22,14 +22,13 @@ export class DefaultValues {
     Error: Models.IError = {
         type: 'UnknownError',
         message: this.string,
-        code: this.number,
     }
 
     ServiceStatus: Models.IServiceStatus<null> = {
         phase: 'Never',
         error: null,
         date: null,
-        data: null
+        data: null,
     }
 
     /** Models - END */

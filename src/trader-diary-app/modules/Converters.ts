@@ -2,15 +2,17 @@
  * @author Makhonin I.V.
  */
 
-import { Enums } from 'trader-diary-app'
-import { Models } from 'trader-diary-app'
+import Enums from 'trader-diary-enums'
+import Models from 'trader-diary-models'
 
-export const ConverterError = (data: ErrorApplication.IError): Models.IError  => {
+import { ErrorResponse } from 'trader-diary-schemes'
+
+export const ConverterError = (data: ErrorResponse.IError): Models.IError  => {
     let message: string = ''
     let type: Enums.ErrorType = 'UnknownError'
 
     const code: number = data.response && data.response.status ? data.response.status : 0
-    const detail: string | ErrorApplication.IError422Detail[] = data.response.data.detail
+    const detail: string | ErrorResponse.IError422Detail[] = data.response.data.detail
 
     switch (code) {
         case 401:
@@ -41,6 +43,5 @@ export const ConverterError = (data: ErrorApplication.IError): Models.IError  =>
     return {
         type: type,
         message: message,
-        code: code,
     }
 }
