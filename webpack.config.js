@@ -2,8 +2,10 @@ let path = require('path')
 let webpack = require('webpack')
 
 let HtmlWebpackPlugin = require('html-webpack-plugin')
-let CopyWebpackPlugin = require('copy-webpack-plugin')
-let HtmlWebpackInlineSourcePlugin = require('html-webpack-inline-source-plugin')
+// let CssMinimizerPlugin = require('css-minimizer-webpack-plugin') // "css-minimizer-webpack-plugin": "3.1.3"
+// let MiniCssExtractPlugin = require('mini-css-extract-plugin')
+// let CopyWebpackPlugin = require('copy-webpack-plugin')
+// let HtmlWebpackInlineSourcePlugin = require('html-webpack-inline-source-plugin')
 
 let Dotenv = require('dotenv-webpack')
 
@@ -12,7 +14,8 @@ const srcPath = (subdir) => {
 }
 
 module.exports = {
-    devtool: 'source-map',
+    mode: 'production',
+    // devtool: 'source-map',
     entry: [
         '@babel/polyfill',
         './src/index.js'
@@ -24,6 +27,13 @@ module.exports = {
     resolve: {
         alias: {
             "trader-diary-app": srcPath('trader-diary-app/index'),
+        },
+    },
+    devServer: {
+        headers: {
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, PATCH, OPTIONS",
+            "Access-Control-Allow-Headers": "X-Requested-With, content-type, Authorization"
         },
     },
     module: {
@@ -41,7 +51,7 @@ module.exports = {
             },
             {
                 test: /\.css$/,
-                loader: "style-loader!css-loader"
+                use: ['style-loader', 'css-loader']
             },
             {
                 test: [/\.bmp$/, /\.gif$/, /\.jpe?g$/, /\.png$/, /\.svg$/],
@@ -65,6 +75,11 @@ module.exports = {
             }
         ]
     },
+    // optimization: {
+    //     minimizer: [
+    //         new CssMinimizerPlugin(),
+    //     ],
+    // },
     plugins: [
         new HtmlWebpackPlugin({
             template: './public/index.html',

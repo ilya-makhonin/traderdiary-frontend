@@ -8,23 +8,20 @@ import React from 'react'
 import { connect } from 'react-redux'
 
 import {
-    Text,
-    View,
-
-    CarPositionComposite,
 
     Config,
     GlobalUtil,
 
-    Models as ModelsPlatform,
 } from 'trader-diary-app'
 
-import { Models } from 'trader-diary-app'
-
-import * as ThunkAllMashines from '../../redux/thunk/ThunkAllMashines'
-import * as ModelsAllMashines from '../../models/ModelsAllMashines'
-
 import './ViewAllMashinesStyles.css'
+
+import {
+    mapStateToProps,
+    mapDispatchToProps,
+
+    IProps,
+} from './AllMashineConnection'
 
 class ContainerAllMashines extends React.PureComponent<IProps> {
     setIntervalIndex: number | undefined

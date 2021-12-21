@@ -12,29 +12,37 @@ import {
     GlobalUtil,
 } from 'trader-diary-app'
 
-import { Models } from 'trader-diary-app'
+import { Models } from 'trader-diary-models'
+import { State } from 'trader-diary-app'
 
-import ContainerPreauthorization from '../ContainerPreauthorization/ViewPreauthorization'
-import ContainerAuthorized from '../ContainerAuthorized/ViewAuthorized'
+import {
+    mapStateToProps,
+    mapDispatchToProps,
 
-export type IProps = IStateProps & IOwnProps
+    IProps,
+} from './WateringAppConnection'
 
-export interface IOwnProps {
-    containerName: string,
-}
+import {
+    Link,
+    Route,
+    Routes,
+    BrowserRouter,
 
-export interface IStateProps  {
-    inputAuthorized: boolean,
-}
+} from 'react-router-dom'
+
+import ContainerAllMashines from '../ContainerAllMashines/ViewAllMashines'
 
 const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
-    // TODO - Add routing
-
-    if (props.inputAuthorized) {
-        return <ContainerAuthorized containerName={'ContainerAuthorized'} />
-    }
-
-    return <ContainerPreauthorization containerName={'ContainerPreauthorization'} />
+    return (
+        <div>
+            <Link to="/">Main</Link>
+            <Link to="/other">Other</Link>
+            <Routes>
+                <Route path="/other" element={<div>Other</div>} />
+                <Route path="/" element={<ContainerAllMashines containerName={'ContainerAllMashines'} />} />
+            </Routes>
+        </div>
+    )
 }
 
 class ContainerWateringApp extends React.PureComponent<IProps> {
@@ -61,18 +69,4 @@ class ContainerWateringApp extends React.PureComponent<IProps> {
     }
 }
 
-const mapStateToProps = (state: Models.IRootState): IStateProps => {
-    return {
-        inputAuthorized: state.reducerAuthorization.inputAuthorized,
-    }
-}
-
-const mapDispatchToProps = (dispatch: Function): any => {
-    return {}
-}
-
-export default connect(
-    mapStateToProps,
-    mapDispatchToProps,
-    /** It's place for mapping redux state and redux dispatch */
-)(ContainerWateringApp)
+export default connect(mapStateToProps, mapDispatchToProps)(ContainerWateringApp)

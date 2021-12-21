@@ -4,8 +4,8 @@
  * @author Makhonin I.V.
  */
 
-import Enums from 'trader-diary-enums'
-import Models from 'trader-diary-models'
+import { Enums } from 'trader-diary-enums'
+import { Models } from 'trader-diary-models'
 
 const host: string = process.env.HOST || 'http://194.32.77.67'
 const port: string = '5010'
@@ -44,6 +44,7 @@ const Config: Models.IConfig = {
 
         return {
             // return object
+            isEnabledAllMashinesMock: true
         }
     }
 }

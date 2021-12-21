@@ -1,4 +1,4 @@
-import { Models } from 'trader-diary-app'
+import { Models } from 'trader-diary-models'
 
 import { consoleWarning } from './Logger'
 

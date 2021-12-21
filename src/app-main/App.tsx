@@ -9,16 +9,21 @@ import {
 import { createLogger } from 'redux-logger'
 import { Provider } from 'react-redux'
 import { composeWithDevTools } from 'redux-devtools-extension'
+import { BrowserRouter } from 'react-router-dom'
+
 import thunk from 'redux-thunk'
 
-import { Models as ModelsApp } from 'trader-diary-app'
-import { /** import container */ } from 'trader-diary-app'
-
+import { State } from 'trader-diary-app'
 import { Config } from 'trader-diary-app'
+
+import {
+    ContainerWateringApp,
+    RootReducer,
+} from 'trader-diary-app'
 
 import './App.css'
 
-const getStore = (): Redux.Store<ModelsApp.IRootState, Redux.AnyAction> => {
+const getStore = (): Redux.Store<State.IRootState, Redux.AnyAction> => {
     const middleware: Redux.Middleware[] = [
         thunk,
     ]
@@ -31,7 +36,7 @@ const getStore = (): Redux.Store<ModelsApp.IRootState, Redux.AnyAction> => {
         ? composeWithDevTools(applyMiddleware(...middleware))
         : applyMiddleware(...middleware)
 
-    const storeResult: Redux.Store<ModelsApp.IRootState, Redux.AnyAction> = createStore(
+    const storeResult: Redux.Store<State.IRootState, Redux.AnyAction> = createStore(
         RootReducer,
         enhancer,
     )
@@ -40,11 +45,13 @@ const getStore = (): Redux.Store<ModelsApp.IRootState, Redux.AnyAction> => {
 }
 
 const App = (): React.ReactElement<Element> => {
-    const store: Redux.Store<ModelsApp.IRootState, Redux.AnyAction> = getStore()
+    const store: Redux.Store<State.IRootState, Redux.AnyAction> = getStore()
 
     return (
         <Provider store={store}>
-            <ContainerWateringApp containerName={'ContainerWateringApp'} />
+            <BrowserRouter>
+                <ContainerWateringApp containerName={'ContainerWateringApp'} />
+            </BrowserRouter>
         </Provider>
     )
 }

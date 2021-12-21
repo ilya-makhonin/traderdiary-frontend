@@ -15,8 +15,8 @@ import {
     deleteCookie,
 } from './native/Cookie'
 
-import Enums from 'trader-diary-enums'
-import Models from 'trader-diary-models'
+import { Enums } from 'trader-diary-enums'
+import { Models } from 'trader-diary-models'
 
 const GlobalUtil: Models.IGlobalUtil = {
     axios: <T>(

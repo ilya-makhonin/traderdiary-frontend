@@ -9,8 +9,9 @@ import {
     GlobalUtil,
 } from 'trader-diary-app'
 
-import { Enums } from 'trader-diary-app'
-import { Models } from 'trader-diary-app'
+import { Enums } from 'trader-diary-enums'
+import { Models } from 'trader-diary-models'
+import { State } from 'trader-diary-app'
 
 import { defaultValues } from '../../models/Models'
 
@@ -24,11 +25,11 @@ import * as AllMashinesMock from '../../mock/MockAllMashines'
 
 const isMockEnabled: boolean = Config.getIsMockEnabled().isEnabledAllMashinesMock
 
-export const getInstanceReducerState = (state: Models.IRootState): Models.IAllMashinesState => {
+export const getInstanceReducerState = (state: State.IRootState): State.IAllMashinesState => {
     return state.reducerAllMashines
 }
 
-export const callGetSprinkler = () => (dispatch: Function, getState: () => Models.IRootState): void => {
+export const callGetSprinkler = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)
 
@@ -38,12 +39,13 @@ export const callGetSprinkler = () => (dispatch: Function, getState: () => Model
     dispatch(actionAllMashines.callGetSprinkler())
 
     /* START - Container All Mashines thunk performContainerReset after execute code. */
-    util.fetch<null, Models.ISprinklerResponse[]>(
+    util.call<null, Models.ISprinklerResponse[]>(
         'GET',
         null,
-        Converters.ConverterCallGetSprinklerRequest,
-        util.urlWatering.sprinkler.callGetSprinkler(state.reducerAuthorization.inputToken),
-        Converters.ConverterCallGetSprinklerResponse,
+        null,
+        null,
+        util.urlConfig.sprinkler.callGetSprinkler(''),
+        null,
         isMockEnabled ? AllMashinesMock.callGetSprinkler : null,
         (response: Models.IResponseData<Models.ISprinklerResponse[]>) => {
             dispatch(actionAllMashines.callGetSprinklerSuccess(response.data))
@@ -56,7 +58,7 @@ export const callGetSprinkler = () => (dispatch: Function, getState: () => Model
 
 }
 
-export const performContainerInit = () => (dispatch: Function, getState: () => Models.IRootState): void => {
+export const performContainerInit = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)
 

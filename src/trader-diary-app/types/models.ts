@@ -1,97 +1,108 @@
 declare module 'trader-diary-models' {
-    import Enums from 'trader-diary-enums'
+    import { Enums } from 'trader-diary-enums'
 
     import {Action} from 'redux-actions'
 
-    export interface IAction<T> extends Action<T> {
-        payload: T,
-    }
+    export namespace Models {
+        export interface IAnyObject {
+            [key: string]: any,
+        }
     
-    export interface IUrl<P> {
-        url: string,
-        header: object,
-        params?: P,
-    }
-
-    export interface IResponseAxios<T> {
-        data: T,
-        status: number,
-        statusText: string,
-        headers: any,
-    }
-    
-    export interface IResponseData<T> {
-        data: T,
-        status: string,
-        headers?: any,
-    }
-    
-    export interface IServiceStatus<T> {
-        phase: Enums.StatusType,
-        error: IError | null,
-        date: Date | null,
-        data: T,
-    }
-
-    export interface IAnyObject {
-        [key: string]: any,
-    }
-
-    export interface IGlobalUtil {
-        axios: <T>(
+        export interface IAction<T> extends Action<T> {
+            payload: T,
+        }
+        
+        export interface IUrl<P> {
             url: string,
-            method: Enums.RequestMethodType,
-            data?: any, params?: any, headers?: any
-        ) => Promise<T>,
-        checkTime: ITimeCheck,
-        logger: ILogger,
-        classNames: (...classes: any) => string,
-        cookie: ICookie,
-    }
+            header: object,
+            params?: P,
+        }
+    
+        /** Service wrapper interfaces - START */
+        export interface IResponseAxios<T> {
+            data: T,
+            status: number,
+            statusText: string,
+            headers: any,
+        }
+        
+        export interface IResponseData<T> {
+            data: T,
+            status: string,
+            headers?: any,
+        }
+        
+        export interface IServiceResponse<T> {
+            phase: Enums.StatusType,
+            error: IError | null,
+            date: Date | null,
+            data: T,
+        }
+        /** Service wrapper interfaces - END */
 
-    export interface IOptionsCookie {
-        path?: string,
-        domain?: string,
-        expires?: Date,
-        maxAge?: number,
-        secure?: boolean,
-        samesite?: string,
-        httpOnly?: boolean,
-    }
+        /** GlobalUtil interfaces - START */
+        export interface IOptionsCookie {
+            path?: string,
+            domain?: string,
+            expires?: Date,
+            maxAge?: number,
+            secure?: boolean,
+            samesite?: string,
+            httpOnly?: boolean,
+        }
+    
+        export interface ICookie {
+            setCookie: (name: string, value: any, options?: IOptionsCookie) => void,
+            getCookie: <T>(name: string, json?: boolean) => T | null,
+            deleteCookie: (name: string) => void,
+        }
 
-    export interface ICookie {
-        setCookie: (name: string, value: any, options?: IOptionsCookie) => void,
-        getCookie: <T>(name: string, json?: boolean) => T | null,
-        deleteCookie: (name: string) => void,
-    }
+        export interface ITimeCheck {
+            performanceCheckStart: (performanceLabel: string) => void,
+            performanceCheckStop: (performanceLabel: string, durationLimit: number, isMessage?: boolean) => void,
+        }
+    
+        export interface ILogger {
+            log: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
+            info: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
+            warning: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
+            error: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
+        }
+    
+        export interface IGlobalUtil {
+            axios: <T>(
+                url: string,
+                method: Enums.RequestMethodType,
+                data?: any, params?: any, headers?: any
+            ) => Promise<T>,
+            checkTime: ITimeCheck,
+            logger: ILogger,
+            classNames: (...classes: any) => string,
+            cookie: ICookie,
+        }
+        /** GlobalUtil interfaces - END */
 
-    export interface ITimeCheck {
-        performanceCheckStart: (performanceLabel: string) => void,
-        performanceCheckStop: (performanceLabel: string, durationLimit: number, isMessage?: boolean) => void,
-    }
+        /** Config interfaces - START */
+        interface IMockEnabled {
+            /** Mock settings */
+            isEnabledAllMashinesMock: boolean
+        }
+    
+        export interface IConfig {
+            getEnveroment: () => Enums.EnveromentType,
+            getUrl: () => string,
+            getIsDevelopmentMode: () => boolean,
+            getIsMockEnabled: () => IMockEnabled,
+        }
+        /** Config interfaces - END */
+    
+        /** Models - START */
+        export interface IError {
+            type: Enums.ErrorType,
+            message: string,
+        }
 
-    export interface ILogger {
-        log: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
-        info: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
-        warning: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
-        error: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
+        export interface ISprinklerResponse {}
+        /** Models - END */
     }
-
-    export interface IError {
-        type: Enums.ErrorType,
-        message: string,
-    }
-
-    interface IMockEnabled {
-        /** Mock settings */
-    }
-
-    export interface IConfig {
-        getEnveroment: () => Enums.EnveromentType,
-        getUrl: () => string,
-        getIsDevelopmentMode: () => boolean,
-        getIsMockEnabled: () => IMockEnabled,
-    }
-
-    export interface IRootState {}
 }

@@ -2,8 +2,8 @@
  * @author Makhonin I.V.
  */
 
-import Enums from 'trader-diary-enums'
-import Models from 'trader-diary-models'
+import { Enums } from 'trader-diary-enums'
+import { Models } from 'trader-diary-models'
 
 import { ErrorResponse } from 'trader-diary-schemes'
 

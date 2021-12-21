@@ -6,11 +6,11 @@
 
 import {combineReducers, Reducer} from 'redux'
 
-import { IRootState } from 'trader-diary-app'
+import { State } from 'trader-diary-app'
 
 import reducerAllMashines from './ReducerAllMashines'
 
-const reducerRoot: Reducer<IRootState> = combineReducers<IRootState>({
+const reducerRoot: Reducer<State.IRootState> = combineReducers<State.IRootState>({
     reducerAllMashines: reducerAllMashines,
 })
 

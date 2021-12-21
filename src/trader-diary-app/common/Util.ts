@@ -3,14 +3,26 @@ import {
     GlobalUtil,
 } from 'trader-diary-app'
 
-import Enums from 'trader-diary-enums'
-import Models from 'trader-diary-models'
+import { Enums } from 'trader-diary-enums'
+import { Models } from 'trader-diary-models'
 
 import { ConverterError } from '../modules/Converters'
 
 const BASE_URL: string = Config.getUrl()
 
-export const urlConfig = { /** url for app */ }
+export const urlConfig = {
+    sprinkler: {
+        callGetSprinkler: <P>(token: string): Models.IUrl<P> => {
+            return {
+                url: `${BASE_URL}/sprinkler/`,
+                header: {
+                    'Authorization': 'Bearer ' + token,
+                },
+                /** params: {} */
+            }
+        },
+    },
+}
 
 export const getUID = (): string => {
     const getPart = (): string => {
@@ -38,17 +50,18 @@ export const getHeaders = (header: object): any => {
 }
 
 export const call = <Request, Response>(
-    type: Enums.RequestMethodType,                              // Тип запроса (GET or POST)
+    type: Enums.RequestMethodType,                                    // Тип запроса (GET or POST)
     dataRequest: Request | null,                                      // Не подготовленные данные для запроса на сервер
-    converterRequest: (data: Request) => any,                         // Функция подготовки данных фронта для запроса
+    converterRequest: ((data: Request) => any) | null,                // Функция подготовки данных фронта для запроса
+    converterParams: ((data: any) => any) | null,                     // Функция подготовки параметров
     urlCall: Models.IUrl<Request>,                                    // Объект с url и параметрами запроса
-    converterResponse: (data: any) => Response,                        // Функция обработки полученных с сервера данных
-    onResponseMock: ((                                          // Mock функция для тестирования "оффлайн"
+    converterResponse: ((data: any) => Response) | null,              // Функция обработки полученных с сервера данных
+    onResponseMock: ((                                                // Mock функция для тестирования "оффлайн"
         success: (response: Models.IResponseData<Response>) => void,
         failure: (error: Models.IError) => void,
     ) => void) | null,
-    onSuccess: (response: Models.IResponseData<Response>) => void,     // Callback при успешном запросе
-    onError: (error: Models.IError) => void,                    // Callback при ошибке
+    onSuccess: (response: Models.IResponseData<Response>) => void,    // Callback при успешном запросе
+    onError: (error: Models.IError) => void,                          // Callback при ошибке
 ): void => {
     if (onResponseMock) {
         onResponseMock(onSuccess, onError)
@@ -63,17 +76,19 @@ export const call = <Request, Response>(
 
     const headers: any = getHeaders(urlCall.header)
 
-    if (dataRequest) {
+    if (dataRequest && converterRequest) {
         requestData = converterRequest(dataRequest)
-    } else if (urlCall.params) {
-        params = converterRequest(params)
+    }
+
+    if (urlCall.params && converterParams) {
+        params = converterParams(params)
     }
 
     GlobalUtil.logger.log(!isDev && isNeedLogger, '>>>>>>>>>>>>>>>>>>>>>>>>> sending request ' + urlCall.url)
 
     GlobalUtil.axios<Models.IResponseAxios<Response>>(urlCall.url, type, requestData, params, headers)
         .then((value: Models.IResponseAxios<Response>): void => {
-            const responseData: Response = converterResponse(value.data)
+            const responseData: Response = converterResponse ? converterResponse(value.data) : value.data
 
             const response: Models.IResponseData<Response> = {
                 data: responseData,

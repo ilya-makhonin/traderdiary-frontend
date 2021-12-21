@@ -5,8 +5,8 @@
  * @see
  */
 
-import Enums from 'trader-diary-enums'
-import Models from 'trader-diary-models'
+import { Enums } from 'trader-diary-enums'
+import { Models } from 'trader-diary-models'
 
 /* START - Additional imports for mobile application. */
 
@@ -24,7 +24,7 @@ export class DefaultValues {
         message: this.string,
     }
 
-    ServiceStatus: Models.IServiceStatus<null> = {
+    ServiceStatus: Models.IServiceResponse<null> = {
         phase: 'Never',
         error: null,
         date: null,
