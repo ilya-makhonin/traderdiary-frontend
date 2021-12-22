@@ -23,6 +23,12 @@ declare module 'trader-diary-app' {
 
     export const Config: Models.IConfig
     export const GlobalUtil: Models.IGlobalUtil
-    // export const ColorsPlatform: Models.IColorsPlatform
+    export const ColorsPlatform: Models.IColorsPlatform
     export const RootReducer: Reducer<State.IRootState, AnyAction>
+
+    export const Icon: React.FunctionComponent<Models.IIconProps>
+    export type Icon = React.FunctionComponent<Models.IIconProps>
+
+    export const Checkbox: React.FunctionComponent<Models.ICheckboxProps>
+    export type Checkbox = React.FunctionComponent<Models.ICheckboxProps>
 }

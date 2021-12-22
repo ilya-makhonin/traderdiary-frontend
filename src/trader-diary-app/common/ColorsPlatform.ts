@@ -1,0 +1,51 @@
+import { Enums } from 'trader-diary-enums'
+import { Models } from 'trader-diary-models'
+
+const Colors = {
+    white: '#FFFFFF',
+    black: '#000000',
+    denim: '#0761B4',
+    cobalt: '#0047AB',
+    navy: '#1C1E5E',
+}
+
+const getColorsByType = (type: Enums.ColorType): string => {
+    switch (type) {
+        case 'White':
+            return Colors.white
+        case 'Black':
+            return Colors.black
+        case 'Denim':
+            return Colors.denim
+        case 'Cobalt':
+            return Colors.cobalt
+        case 'Navy':
+            return Colors.navy
+        default:
+            return Colors.white
+    }
+}
+
+const getTypeByColor = (color: string): Enums.ColorType => {
+    switch (color) {
+        case Colors.white:
+            return 'White'
+        case Colors.black:
+            return 'Black'
+        case Colors.denim:
+            return 'Denim'
+        case Colors.cobalt:
+            return 'Cobalt'
+        case Colors.navy:
+            return 'Navy'
+        default:
+            return 'White'
+    }
+}
+
+const ColorsPlatform: Models.IColorsPlatform = {
+    getColorsByType: getColorsByType,
+    getTypeByColor: getTypeByColor,
+}
+
+export default ColorsPlatform
