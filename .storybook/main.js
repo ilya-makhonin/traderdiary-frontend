@@ -13,6 +13,10 @@ module.exports = {
             ],
         });
 
+        config.resolve.alias = {
+            "trader-diary-app": (__dirname + '/src/trader-diary-app/index').replace('.storybook/' , ''),
+        }
+
         config.resolve.extensions.push('.ts', '.tsx')
 
         return config

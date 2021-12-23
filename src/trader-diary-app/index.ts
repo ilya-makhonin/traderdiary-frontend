@@ -3,6 +3,11 @@ import GlobalUtil from './modules/global/GlobalUtil'
 import ColorsPlatform from './common/ColorsPlatform'
 import RootReducer from './redux/reducer/RootReducer'
 
+import Checkbox from './components/shared/Checkbox/Checkbox'
+import Icon from './components/shared/Icon/Icon'
+import Loader from './components/shared/Loader/Loader'
+import Text from './components/shared/Text/Text'
+
 import ContainerTraderDiary from './containers/ContainerTraderDiary/ViewTraderDiary'
 
 export {
@@ -10,6 +15,11 @@ export {
     GlobalUtil,
     ColorsPlatform,
     RootReducer,
+
+    Checkbox,
+    Icon,
+    Loader,
+    Text,
 
     ContainerTraderDiary,
 }

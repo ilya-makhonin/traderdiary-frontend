@@ -1,0 +1,86 @@
+import {createUseStyles} from 'react-jss'
+
+import { Models } from 'trader-diary-models'
+import * as util from '../../../common/Util'
+
+import { ColorsPlatform } from 'trader-diary-app'
+
+import '../../../common/CommonStyles.css'
+
+const Styles = createUseStyles({
+    extra: {
+        fontSize: 26,
+        letterSpacing: -0.64,
+        opacity: 1.0,
+    },
+    h1: {
+        fontSize: 24,
+        letterSpacing: -0.64,
+        opacity: 1.0,
+    },
+    h2: {
+        fontSize: 22,
+        letterSpacing: -0.64,
+        opacity: 1.0,
+    },
+    title: {
+        fontSize: 20,
+        letterSpacing: -0.64,
+        opacity: 1.0,
+    },
+    subTitle: {
+        fontSize: 18,
+        letterSpacing: -0.64,
+        opacity: 1.0,
+    },
+    description: {
+        fontSize: 16,
+        letterSpacing: -0.64,
+        opacity: 1.0,
+    },
+    caption: {
+        fontSize: 14,
+        letterSpacing: -0.64,
+        opacity: 1.0,
+    },
+    calibri: {
+        fontSize: 10,
+        letterSpacing: -0.64,
+        opacity: 1.0,
+    },
+
+    // TODO - разные шрифты
+    questrial: {
+        fontFamily: 'Questrial',
+    },
+    regular: {
+        fontFamily: 'Roboto',
+    },
+    black: {
+        fontFamily: 'Roboto-Black',
+    },
+    bold: {
+        fontFamily: 'Roboto-Bold',
+    },
+    light: {
+        fontFamily: 'Roboto-Light',
+    },
+    medium: {
+        fontFamily: 'Roboto-Medium',
+    },
+    thin: {
+        fontFamily: 'Roboto-Thin',
+    },
+
+    baseTextStyles: (props: Models.ITextProps) => ({
+        color: ColorsPlatform.getColorsByType(props.color),
+
+        textAlign: props.align ? util.getAlignHorizontalByType(props.align) : 'left',
+        whiteSpace: util.getWhiteSpaceByType(props.whiteSpace),
+        
+        padding: 0,
+        margin: 0,
+    }),
+})
+
+export default Styles

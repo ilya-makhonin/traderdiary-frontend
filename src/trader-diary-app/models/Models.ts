@@ -31,6 +31,53 @@ export class DefaultValues {
         data: null,
     }
 
+    IconSizeTypeList: Enums.IconSizeType[] = [
+        'ExtraSmall',
+        'Small',
+            /** Add size type for Icon component */
+        'Large',
+        'ExtraLarge',
+        'Loader',
+        'Regular',
+        'FullScreen',
+    ]
+
+    IconTypeList: Enums.IconType[] = [
+        'CheckboxOn',
+        'CheckboxOff',
+    ]
+
+    TextTypeList: Enums.TextType[] = [
+        'Extra',
+        'H1',
+        'H2',
+        'Title',
+        'SubTitle',
+        'Description',
+        'Caption',
+        'Calibri',
+    ]
+
+    TextWeightTypeList: Enums.TextWeightType[] = [
+        'Questrial',
+        'Regular',
+        'Black',
+        'Bold',
+        'Light',
+        'Medium',
+        'Thin',
+    ]
+
+    TextWrapTypeList: Enums.TextWrapType[] = [
+        'Normal',
+        'PreWrap'
+    ]
+
+    LoaderTypeList: Enums.LoaderType[] = [
+        'Default',
+        'Overlay',
+    ]
+
     /** Models - END */
 }
 

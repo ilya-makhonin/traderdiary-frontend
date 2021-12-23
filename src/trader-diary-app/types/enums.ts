@@ -59,5 +59,42 @@ declare module 'trader-diary-enums' {
             | 'Regular'
             | 'FullScreen'
         )
+
+        export type AlignHorizontalType = (
+            | 'Left'
+            | 'Center'
+            | 'Right'
+        )
+
+        export type TextType = (
+            | 'Extra'
+            | 'H1'
+            | 'H2'
+            | 'Title'
+            | 'SubTitle'
+            | 'Description'
+            | 'Caption'
+            | 'Calibri'
+        )
+
+        export type TextWeightType = (
+            | 'Questrial'
+            | 'Regular'
+            | 'Black'
+            | 'Bold'
+            | 'Light'
+            | 'Medium'
+            | 'Thin'
+        )
+
+        export type TextWrapType = (
+            | 'Normal'
+            | 'PreWrap'
+        )
+
+        export type LoaderType = (
+            | 'Default'
+            | 'Overlay'
+        )
     }
 }

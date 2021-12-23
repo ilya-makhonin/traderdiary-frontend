@@ -116,6 +116,21 @@ declare module 'trader-diary-models' {
             isEnabled: boolean,
             onTap: (isSelected: boolean) => void,
         }
+
+        export interface ITextProps {
+            type: Enums.TextType,
+            weightType: Enums.TextWeightType,
+            color: Enums.ColorType,
+            whiteSpace: Enums.TextWrapType,
+            title?: string,
+            align?: Enums.AlignHorizontalType,
+            children?: React.ReactChildren,
+        }
+
+        export interface ILoaderProps {
+            type: Enums.LoaderType,
+            isVisible?: boolean,
+        }
         /** Components interfaces - END */
 
         /** Models - START */
