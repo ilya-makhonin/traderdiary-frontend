@@ -19,7 +19,7 @@ declare module 'trader-diary-app' {
         }
     }
 
-    export class ContainerWateringApp extends React.PureComponent<any, any> {}
+    export class ContainerTraderDiary extends React.PureComponent<any, any> {}
 
     export const Config: Models.IConfig
     export const GlobalUtil: Models.IGlobalUtil

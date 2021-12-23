@@ -3,7 +3,7 @@ import GlobalUtil from './modules/global/GlobalUtil'
 import ColorsPlatform from './common/ColorsPlatform'
 import RootReducer from './redux/reducer/RootReducer'
 
-import ContainerWateringApp from './containers/ContainerWateringApp/ViewWateringApp'
+import ContainerTraderDiary from './containers/ContainerTraderDiary/ViewTraderDiary'
 
 export {
     Config,
@@ -11,5 +11,5 @@ export {
     ColorsPlatform,
     RootReducer,
 
-    ContainerWateringApp,
+    ContainerTraderDiary,
 }

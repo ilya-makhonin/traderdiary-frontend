@@ -1,5 +1,5 @@
 /**
- * Container of WateringApp.
+ * Container of TraderDiary.
  *
  * @author Makhonin I.V.
  */
@@ -20,13 +20,12 @@ import {
     mapDispatchToProps,
 
     IProps,
-} from './WateringAppConnection'
+} from './TraderDiaryConnection'
 
 import {
     Link,
     Route,
     Routes,
-    BrowserRouter,
 
 } from 'react-router-dom'
 
@@ -45,7 +44,7 @@ const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
     )
 }
 
-class ContainerWateringApp extends React.PureComponent<IProps> {
+class ContainerTraderDiary extends React.PureComponent<IProps> {
     isDev: boolean = Config.getIsDevelopmentMode()
 
     componentDidMount() {
@@ -69,4 +68,4 @@ class ContainerWateringApp extends React.PureComponent<IProps> {
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(ContainerWateringApp)
+export default connect(mapStateToProps, mapDispatchToProps)(ContainerTraderDiary)
