@@ -8,7 +8,7 @@ const setParam = (param: string, value: any): string => {
     return `${param}=${value}; `
 }
 
-export const getCookie = <T>(name: string, json: boolean=false): T | null  => {
+export const getCookie = <T>(name: string, json: boolean = false): T | null  => {
     if (!name) {
         return null
     }
@@ -24,7 +24,7 @@ export const getCookie = <T>(name: string, json: boolean=false): T | null  => {
         if (json) {
             try {
                 return JSON.parse(result)
-            } catch(error) {
+            } catch (error) {
                 consoleWarning(isDev, error)
             }
         }

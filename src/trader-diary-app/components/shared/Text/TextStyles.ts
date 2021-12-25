@@ -50,25 +50,45 @@ const Styles = createUseStyles({
     },
 
     // TODO - разные шрифты
-    questrial: {
+    questrialRegular: {
         fontFamily: 'Questrial',
     },
-    regular: {
+    questrialBlack: {
+        fontFamily: 'Questrial',
+        fontWeight: 'bolder',
+    },
+    questrialBold: {
+        fontFamily: 'Questrial',
+        fontWeight: 'bold',
+    },
+    questrialLight: {
+        fontFamily: 'Questrial',
+        fontWeight: 'lighter',
+    },
+    questrialMedium: {
+        fontFamily: 'Questrial',
+        fontWeight: 'normal',
+    },
+    questrialThin: {
+        fontFamily: 'Questrial',
+        fontWeight: '100',
+    },
+    robotoRegular: {
         fontFamily: 'Roboto',
     },
-    black: {
+    robotoBlack: {
         fontFamily: 'Roboto-Black',
     },
-    bold: {
+    robotoBold: {
         fontFamily: 'Roboto-Bold',
     },
-    light: {
+    robotoLight: {
         fontFamily: 'Roboto-Light',
     },
-    medium: {
+    robotoMedium: {
         fontFamily: 'Roboto-Medium',
     },
-    thin: {
+    robotoThin: {
         fontFamily: 'Roboto-Thin',
     },
 
@@ -77,7 +97,7 @@ const Styles = createUseStyles({
 
         textAlign: props.align ? util.getAlignHorizontalByType(props.align) : 'left',
         whiteSpace: util.getWhiteSpaceByType(props.whiteSpace),
-        
+
         padding: 0,
         margin: 0,
     }),

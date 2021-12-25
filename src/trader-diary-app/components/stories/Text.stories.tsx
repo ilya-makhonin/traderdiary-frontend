@@ -10,11 +10,13 @@ import Text from '../shared/Text/Text'
 export default { title: 'Text' }
 
 interface IState {
+    type: Enums.TextType,
     whiteSpace: Enums.TextWrapType,
 }
 
 export const TextMock: React.FunctionComponent = (): React.ReactElement<Element> => {
     let [state, setState] = React.useState<IState>({
+        type: 'Roboto',
         whiteSpace: 'Normal',
     })
 
@@ -37,11 +39,35 @@ export const TextMock: React.FunctionComponent = (): React.ReactElement<Element>
                 }}
             >
                 {
-                    defaultValues.TextWrapTypeList.map((value: Enums.TextWrapType, index: number) => {
+                    defaultValues.TextTypeList.map((value: Enums.TextType, index: number): React.ReactElement<Element> => {
                         return (
                             <button
                                key={`${title}-${value}-${index}-Button`}
-                               onClick={() => setState({ whiteSpace: value })}
+                               onClick={() => setState({ ...state, type: value })}
+                               style={{
+                                   border: state.type === value ? '1px solid red' : '1px solid black',
+                               }}
+                            >
+                                { value }
+                            </button>
+                        )
+                    })
+                }
+            </div>
+            <div
+                style={{
+                    width: '100%',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                }}
+            >
+                {
+                    defaultValues.TextWrapTypeList.map((value: Enums.TextWrapType, index: number): React.ReactElement<Element> => {
+                        return (
+                            <button
+                               key={`${title}-${value}-${index}-Button`}
+                               onClick={() => setState({ ...state, whiteSpace: value })}
                                style={{
                                    border: state.whiteSpace === value ? '1px solid red' : '1px solid black',
                                }}
@@ -53,7 +79,7 @@ export const TextMock: React.FunctionComponent = (): React.ReactElement<Element>
                 }
             </div>
             {
-                defaultValues.TextTypeList.map((item: Enums.TextType, index: number): React.ReactElement<Element> => {
+                defaultValues.TextSizeList.map((item: Enums.TextSizeType, index: number): React.ReactElement<Element> => {
                     return (
                         <div
                             key={`${title}-${item}-${index}-Container`}
@@ -78,7 +104,8 @@ export const TextMock: React.FunctionComponent = (): React.ReactElement<Element>
                                             }}
                                         >
                                             <Text
-                                                type={item}
+                                                type={state.type}
+                                                sizeType={item}
                                                 weightType={itemWeight}
                                                 title={`[${item}\n${itemWeight}]`}
                                                 color={'Black'}

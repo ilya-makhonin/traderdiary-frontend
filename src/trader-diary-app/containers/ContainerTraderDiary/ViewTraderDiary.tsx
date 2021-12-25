@@ -54,7 +54,7 @@ class ContainerTraderDiary extends React.PureComponent<IProps> {
 
     componentDidUpdate() {
         // Method for calling some function after container updated
-        GlobalUtil.logger.log(this.isDev, this.props.containerName + ' ComponentDidUpdate')
+        GlobalUtil.logger.log(this.isDev, this.props.containerName + ' componentDidUpdate')
     }
 
     render() {

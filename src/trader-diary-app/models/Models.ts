@@ -48,6 +48,11 @@ export class DefaultValues {
     ]
 
     TextTypeList: Enums.TextType[] = [
+        'Questrial',
+        'Roboto',
+    ]
+
+    TextSizeList: Enums.TextSizeType[] = [
         'Extra',
         'H1',
         'H2',
@@ -59,7 +64,6 @@ export class DefaultValues {
     ]
 
     TextWeightTypeList: Enums.TextWeightType[] = [
-        'Questrial',
         'Regular',
         'Black',
         'Bold',

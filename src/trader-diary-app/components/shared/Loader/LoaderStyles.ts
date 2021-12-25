@@ -1,7 +1,7 @@
 import {createUseStyles} from 'react-jss'
 
-const LoaderWhite = require('./ic_loader_white.gif')
-const LoaderDark = require('./ic_loader_dark.gif')
+import LoaderWhite from './ic_loader_white.gif'
+import LoaderDark from './ic_loader_dark.gif'
 
 interface IStyleProps {
     opacity: string | number,

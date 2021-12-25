@@ -14,7 +14,7 @@ const Text: React.FunctionComponent<Models.ITextProps> = (props: Models.ITextPro
     let classNameByType: string | null = null
     let classNameByTypeWeight: string | null = null
 
-    switch (props.type) {
+    switch (props.sizeType) {
         case 'Extra':
             classNameByType = classes.extra
             break
@@ -44,29 +44,26 @@ const Text: React.FunctionComponent<Models.ITextProps> = (props: Models.ITextPro
     }
 
     switch (props.weightType) {
-        case 'Questrial':
-            classNameByTypeWeight = classes.questrial
-            break
         case 'Regular':
-            classNameByTypeWeight = classes.regular
+            classNameByTypeWeight = props.type === 'Questrial' ? classes.questrialRegular : classes.robotoRegular
             break
         case 'Black':
-            classNameByTypeWeight = classes.black
+            classNameByTypeWeight = props.type === 'Questrial' ? classes.questrialBlack : classes.robotoBlack
             break
         case 'Bold':
-            classNameByTypeWeight = classes.bold
+            classNameByTypeWeight = props.type === 'Questrial' ? classes.questrialBold : classes.robotoBold
             break
         case 'Light':
-            classNameByTypeWeight = classes.light
+            classNameByTypeWeight = props.type === 'Questrial' ? classes.questrialLight : classes.robotoLight
             break
         case 'Medium':
-            classNameByTypeWeight = classes.medium
+            classNameByTypeWeight = props.type === 'Questrial' ? classes.questrialMedium : classes.robotoMedium
             break
         case 'Thin':
-            classNameByTypeWeight = classes.thin
+            classNameByTypeWeight = props.type === 'Questrial' ? classes.questrialThin : classes.robotoThin
             break
         default:
-            classNameByTypeWeight = classes.regular
+            classNameByTypeWeight = props.type === 'Questrial' ? classes.questrialRegular : classes.robotoRegular
     }
 
     return (

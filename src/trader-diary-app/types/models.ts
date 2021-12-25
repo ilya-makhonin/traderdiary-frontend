@@ -119,6 +119,7 @@ declare module 'trader-diary-models' {
 
         export interface ITextProps {
             type: Enums.TextType,
+            sizeType: Enums.TextSizeType,
             weightType: Enums.TextWeightType,
             color: Enums.ColorType,
             whiteSpace: Enums.TextWrapType,

@@ -67,6 +67,11 @@ declare module 'trader-diary-enums' {
         )
 
         export type TextType = (
+            | 'Questrial'
+            | 'Roboto'
+        )
+
+        export type TextSizeType = (
             | 'Extra'
             | 'H1'
             | 'H2'
@@ -78,7 +83,6 @@ declare module 'trader-diary-enums' {
         )
 
         export type TextWeightType = (
-            | 'Questrial'
             | 'Regular'
             | 'Black'
             | 'Bold'
