@@ -63,11 +63,11 @@ const Styles = createUseStyles({
     },
     questrialLight: {
         fontFamily: 'Questrial',
-        fontWeight: 'lighter',
+        fontWeight: '300',
     },
     questrialMedium: {
         fontFamily: 'Questrial',
-        fontWeight: 'normal',
+        fontWeight: '400',
     },
     questrialThin: {
         fontFamily: 'Questrial',

@@ -1,8 +1,5 @@
 import {createUseStyles} from 'react-jss'
 
-import LoaderWhite from './ic_loader_white.gif'
-import LoaderDark from './ic_loader_dark.gif'
-
 interface IStyleProps {
     opacity: string | number,
 }
@@ -33,14 +30,15 @@ const Styles = createUseStyles({
         left: 0,
         height: '100%',
         width: '100%',
-        backgroundColor: 'transparent',
+        backgroundColor: 'red',
         transitionProperty: 'opacity',
         transitionDuration: '1s',
+        zIndex: '10',
         opacity: (props: IStyleProps) => props.opacity,
     },
 
     loaderWhite: {
-        backgroundImage: `url(${LoaderWhite})`,
+        backgroundImage: `url(${require('./ic_loader_white.gif')})`,
         backgroundSize: '100%',
         backgroundRepeat: 'no-repeat',
         width: '100%',
@@ -48,7 +46,7 @@ const Styles = createUseStyles({
     },
 
     loaderDark: {
-        backgroundImage: `url(${LoaderDark})`,
+        backgroundImage: `url(${require('./ic_loader_dark.gif')})`,
         backgroundSize: '100%',
         backgroundRepeat: 'no-repeat',
         width: '100%',

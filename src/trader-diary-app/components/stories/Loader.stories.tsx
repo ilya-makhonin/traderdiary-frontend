@@ -12,7 +12,7 @@ interface IState {
     isVisible: boolean,
 }
 
-export const CheckboxMock: React.FunctionComponent = (): React.ReactElement<Element> => {
+export const LoaderMock: React.FunctionComponent = (): React.ReactElement<Element> => {
     let [state, setState] = React.useState<IState>({
         isVisible: true,
     })
@@ -50,6 +50,7 @@ export const CheckboxMock: React.FunctionComponent = (): React.ReactElement<Elem
                                border: '1px solid black',
                                borderRadius: 16,
                                marginBottom: 10,
+                               zIndex: 1,
                            }}
                            key={`Loader-Component-${item}-${index}-Container`}
                         >

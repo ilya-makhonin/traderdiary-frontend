@@ -2,8 +2,6 @@ import React from 'react'
 
 import { Enums } from 'trader-diary-enums'
 
-import * as util from '../../common/Util'
-
 import { defaultValues } from '../../models/Models'
 import Text from '../shared/Text/Text'
 
