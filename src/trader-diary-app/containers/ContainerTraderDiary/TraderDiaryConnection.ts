@@ -2,7 +2,10 @@ import { Models } from 'trader-diary-models'
 
 import { State } from 'trader-diary-app'
 
-export interface IStateProps {}
+export interface IStateProps {
+    // FIXME - hide tslint error
+    [key: string]: string,
+}
 
 export interface IProps extends IStateProps {
     containerName: string,

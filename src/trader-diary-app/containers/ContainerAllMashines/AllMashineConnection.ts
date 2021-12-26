@@ -5,7 +5,10 @@ import { State } from 'trader-diary-app'
 import * as ThunkAllMashines from '../../redux/thunk/ThunkAllMashines'
 import * as ModelsAllMashines from '../../models/ModelsAllMashines'
 
-interface IStateProps extends State.IAllMashinesState {}
+interface IStateProps extends State.IAllMashinesState {
+    // FIXME - hide tslint error
+    test: string,
+}
 
 export interface IDispatchProps {
     callGetSprinkler: ModelsAllMashines.ICallGetSprinkler,
@@ -22,6 +25,8 @@ export const mapStateToProps = (state: State.IRootState): IStateProps => {
     return {
         /** AllMashines own state - START */
 
+        // FIXME - hide tslint error
+        test: allMashinesState.test,
         /** AllMashines own state - END */
     }
 }

@@ -140,7 +140,10 @@ declare module 'trader-diary-models' {
             message: string,
         }
 
-        export interface ISprinklerResponse {}
+        export interface ISprinklerResponse {
+            // FIXME - hide tslint error
+            [key: string]: string,
+        }
         /** Models - END */
     }
 }

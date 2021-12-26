@@ -12,7 +12,10 @@ declare module 'trader-diary-app' {
     import Schemes from 'trader-diary-schemes'
 
     export namespace State {
-        export interface IAllMashinesState {}
+        export interface IAllMashinesState {
+            // FIXME - hide tslint error
+            test: string,
+        }
 
         export interface IRootState {
             reducerAllMashines: IAllMashinesState,
