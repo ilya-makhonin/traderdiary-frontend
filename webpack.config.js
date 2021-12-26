@@ -2,7 +2,7 @@ let path = require('path')
 let webpack = require('webpack')
 
 let HtmlWebpackPlugin = require('html-webpack-plugin')
-// let CssMinimizerPlugin = require('css-minimizer-webpack-plugin') // "css-minimizer-webpack-plugin": "3.1.3"
+let CssMinimizerPlugin = require('css-minimizer-webpack-plugin') // "css-minimizer-webpack-plugin": "3.1.3"
 // let MiniCssExtractPlugin = require('mini-css-extract-plugin')
 // let CopyWebpackPlugin = require('copy-webpack-plugin')
 // let HtmlWebpackInlineSourcePlugin = require('html-webpack-inline-source-plugin')
@@ -83,11 +83,11 @@ module.exports = {
             }
         ]
     },
-    // optimization: {
-    //     minimizer: [
-    //         new CssMinimizerPlugin(),
-    //     ],
-    // },
+    optimization: {
+        minimizer: [
+            new CssMinimizerPlugin(),
+        ],
+    },
     plugins: [
         new HtmlWebpackPlugin({
             template: './public/index.html',
