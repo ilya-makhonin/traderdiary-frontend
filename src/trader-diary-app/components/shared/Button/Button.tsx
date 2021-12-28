@@ -1,48 +1,143 @@
 import React from 'react'
 import classNames from 'classnames'
 
+import { Text } from 'trader-diary-app'
+
 import { Models } from 'trader-diary-models'
 
-import Icon from '../Icon/Icon'
 import ButtonStyles from './ButtonStyles'
 
-export type ButtonType = (
-    | 'Default'
-    | 'NavBar'
-    | 'FullWidth'
-    | 'FullWidthSlim'
-    | 'Icon'
-)
-
-export interface IButtonProps {
-    type: ButtonType,
-    isEnabled: boolean,
-    onClick: () => void,
-}
-
-const Checkbox: React.FunctionComponent<Models.ICheckboxProps> = (props: Models.ICheckboxProps): React.ReactElement<Models.ICheckboxProps> => {
+const renderDefault = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
     const classes = ButtonStyles()
 
     return (
-        <div
-            className={classNames(
-                classes.baseStyles,
-                !props.isEnabled
-                    ? classes.baseStylesDisabled
-                    : null,
-            )}
-            onClick={() => {
-                if (props.isEnabled) {
-                    props.onTap(props.isSelected)
-                }
-            }}
+        <button
+            className={classes.default}
+            onClick={
+                (!props.isEnabled || props.isLoading)
+                    ? () => null
+                    : props.onClick
+            }
         >
-            <Icon
-                type={props.isSelected && props.isEnabled ? 'CheckboxOn' : 'CheckboxOff'}
-                size={'Small'}
-            />
-        </div>
+            <Text
+                type={'Roboto'}
+                sizeType={'Description'}
+                weightType={'Regular'}
+                color={'Denim'}
+                whiteSpace={'Normal'}
+                align={'Center'}
+            >
+                { props.children }
+            </Text>
+        </button>
     )
 }
 
-export default Checkbox
+const renderFullWidth = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
+    const classes = ButtonStyles()
+
+    return (
+        <button
+            className={classes.fullWidth}
+            onClick={
+                (!props.isEnabled || props.isLoading)
+                    ? () => null
+                    : props.onClick
+            }
+        >
+            <Text
+                type={'Roboto'}
+                sizeType={'Description'}
+                weightType={'Regular'}
+                color={'White'}
+                whiteSpace={'Normal'}
+                align={'Center'}
+            >
+                { props.children }
+            </Text>
+        </button>
+    )
+}
+
+const renderFullWidthSlim = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
+    const classes = ButtonStyles()
+
+    return (
+        <button
+            className={classes.fullWidthSlim}
+            onClick={
+                (!props.isEnabled || props.isLoading)
+                    ? () => null
+                    : props.onClick
+            }
+        >
+            <Text
+                type={'Roboto'}
+                sizeType={'Calibri'}
+                weightType={'Regular'}
+                color={'White'}
+                whiteSpace={'Normal'}
+                align={'Center'}
+            >
+                { props.children }
+            </Text>
+        </button>
+    )
+}
+
+const renderIcon = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
+    const classes = ButtonStyles()
+
+    return (
+        <button
+            className={classes.icon}
+            onClick={
+                (!props.isEnabled || props.isLoading)
+                    ? () => null
+                    : props.onClick
+            }
+        >
+            { props.children }
+        </button>
+    )
+}
+
+const Button: React.FunctionComponent<Models.IButtonProps> = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
+    switch (props.type) {
+        case 'Default': {
+            if (typeof props.children !== 'string') {
+                return <div />
+            }
+            return renderDefault(props)
+        }
+        case 'FullWidth': {
+            if (typeof props.children !== 'string') {
+                return <div />
+            }
+            return renderFullWidth(props)
+        }
+        case 'FullWidthSlim': {
+            if (typeof props.children !== 'string') {
+                return <div />
+            }
+            return renderFullWidthSlim(props)
+        }
+        case 'Icon': {
+            if (
+                typeof props.children !== 'string' &&
+                typeof props.children.type === 'function' &&
+                props.children.type.name !== 'Icon'
+            ) {
+                return <div />
+            }
+            return renderIcon(props)
+        }
+        default:
+            if (typeof props.children !== 'string') {
+                return <div />
+            }
+            return renderDefault(props)
+    }
+}
+
+export default Button

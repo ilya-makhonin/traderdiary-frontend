@@ -7,6 +7,8 @@ const Colors = {
     denim: '#0761B4',
     cobalt: '#0047AB',
     navy: '#1C1E5E',
+    nevada: '#696F79',
+    regentGray: '#8692A6',
 }
 
 const getColorsByType = (type: Enums.ColorType): string => {
@@ -21,6 +23,10 @@ const getColorsByType = (type: Enums.ColorType): string => {
             return Colors.cobalt
         case 'Navy':
             return Colors.navy
+        case 'Nevada':
+            return Colors.nevada
+        case 'RegentGray':
+            return Colors.regentGray
         default:
             return Colors.white
     }
@@ -38,6 +44,10 @@ const getTypeByColor = (color: string): Enums.ColorType => {
             return 'Cobalt'
         case Colors.navy:
             return 'Navy'
+        case Colors.nevada:
+            return 'Nevada'
+        case Colors.regentGray:
+            return 'RegentGray'
         default:
             return 'White'
     }

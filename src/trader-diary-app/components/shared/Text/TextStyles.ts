@@ -44,7 +44,7 @@ const Styles = createUseStyles({
         opacity: 1.0,
     },
     calibri: {
-        fontSize: 10,
+        fontSize: 12,
         letterSpacing: -0.64,
         opacity: 1.0,
     },

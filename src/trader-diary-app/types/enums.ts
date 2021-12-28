@@ -38,6 +38,8 @@ declare module 'trader-diary-enums' {
             | 'Denim'
             | 'Cobalt'
             | 'Navy'
+            | 'Nevada'
+            | 'RegentGray'
         )
 
         export type CheckboxType = (
@@ -99,6 +101,22 @@ declare module 'trader-diary-enums' {
         export type LoaderType = (
             | 'Default'
             | 'Overlay'
+        )
+
+        export type ButtonType = (
+            | 'Default'
+            | 'FullWidth'
+            | 'FullWidthSlim'
+            | 'Icon'
+        )
+
+        export type InputType = (
+            | 'Default'
+            | 'Login'
+            | 'Password'
+            | 'Number'
+            | 'Phone'
+            | 'Email'
         )
     }
 }

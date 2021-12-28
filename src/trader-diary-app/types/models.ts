@@ -125,12 +125,32 @@ declare module 'trader-diary-models' {
             whiteSpace: Enums.TextWrapType,
             title?: string,
             align?: Enums.AlignHorizontalType,
-            children?: React.ReactChildren,
+            children?: React.ReactNode,
         }
 
         export interface ILoaderProps {
             type: Enums.LoaderType,
             isVisible?: boolean,
+        }
+
+        export interface IButtonProps {
+            type: Enums.ButtonType,
+            isEnabled: boolean,
+            isLoading: boolean,
+            children: string | React.ReactElement<IIconProps>
+            onClick: () => void,
+        }
+
+        export interface IInputProps {
+            type: Enums.InputType,
+            value: string,
+            placeholder: string,
+            label: string | null,
+            onChange: (value: string) => void,
+            onFocus?: (value: React.FocusEvent<HTMLInputElement>) => void,
+            onBlur?: (value: React.FocusEvent<HTMLInputElement>) => void,
+            isError: boolean,
+            checkError: (isError: boolean) => void
         }
         /** Components interfaces - END */
 

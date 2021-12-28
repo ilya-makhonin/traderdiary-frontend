@@ -30,7 +30,7 @@ const Styles = createUseStyles({
         left: 0,
         height: '100%',
         width: '100%',
-        backgroundColor: 'red',
+        backgroundColor: 'transparent',
         transitionProperty: 'opacity',
         transitionDuration: '1s',
         zIndex: '10',

@@ -132,3 +132,7 @@ export const getWhiteSpaceByType = (type: Enums.TextWrapType): string => {
             return 'normal'
     }
 }
+
+export const getIsValueForInputLogin = (value: string): boolean => {
+    return /[^\w\d-]/.test(value)
+}

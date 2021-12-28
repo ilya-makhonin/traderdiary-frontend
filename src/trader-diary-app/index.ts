@@ -3,6 +3,7 @@ import GlobalUtil from './modules/global/GlobalUtil'
 import ColorsPlatform from './common/ColorsPlatform'
 import RootReducer from './redux/reducer/RootReducer'
 
+import Button from './components/shared/Button/Button'
 import Checkbox from './components/shared/Checkbox/Checkbox'
 import Icon from './components/shared/Icon/Icon'
 import Loader from './components/shared/Loader/Loader'
@@ -16,6 +17,7 @@ export {
     ColorsPlatform,
     RootReducer,
 
+    Button,
     Checkbox,
     Icon,
     Loader,

@@ -10,6 +10,9 @@ import { connect } from 'react-redux'
 import {
     Config,
     GlobalUtil,
+
+    Button,
+    Icon,
 } from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
@@ -37,7 +40,19 @@ const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
             <Link to="/">Main</Link>
             <Link to="/other">Other</Link>
             <Routes>
-                <Route path="/other" element={<div>Other</div>} />
+                <Route path="/other" element={
+                    <Button
+                        type={'Icon'}
+                        isEnabled
+                        isLoading
+                        onClick={() => null}
+                    >
+                       <Icon
+                           type={'CheckboxOn'}
+                           size={'Large'}
+                       />
+                    </Button>
+                } />
                 <Route path="/" element={<ContainerAllMashines containerName={'ContainerAllMashines'} />} />
             </Routes>
         </div>

@@ -29,6 +29,9 @@ declare module 'trader-diary-app' {
     export const ColorsPlatform: Models.IColorsPlatform
     export const RootReducer: Reducer<State.IRootState, AnyAction>
 
+    export const Button: React.FunctionComponent<Models.IButtonProps>
+    export type Button = React.FunctionComponent<Models.IButtonProps>
+
     export const Checkbox: React.FunctionComponent<Models.ICheckboxProps>
     export type Checkbox = React.FunctionComponent<Models.ICheckboxProps>
 
