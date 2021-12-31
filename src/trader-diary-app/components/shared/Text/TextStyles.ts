@@ -9,7 +9,7 @@ import '../../../common/CommonStyles.css'
 
 const Styles = createUseStyles({
     extra: {
-        fontSize: 26,
+        fontSize: 30,
         letterSpacing: -0.64,
         opacity: 1.0,
     },
@@ -27,6 +27,7 @@ const Styles = createUseStyles({
         fontSize: 20,
         letterSpacing: -0.64,
         opacity: 1.0,
+        lineHeight: '38px',
     },
     subTitle: {
         fontSize: 18,

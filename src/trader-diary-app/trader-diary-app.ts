@@ -17,8 +17,14 @@ declare module 'trader-diary-app' {
             test: string,
         }
 
+        export interface IAuthorizationState {
+            inputLogin: string,
+            inputPassword: string,
+        }
+
         export interface IRootState {
             reducerAllMashines: IAllMashinesState,
+            reducerAuthorization: IAuthorizationState,
         }
     }
 
@@ -37,6 +43,9 @@ declare module 'trader-diary-app' {
 
     export const Icon: React.FunctionComponent<Models.IIconProps>
     export type Icon = React.FunctionComponent<Models.IIconProps>
+
+    export const Input: React.FunctionComponent<Models.IInputProps>
+    export type Input = React.FunctionComponent<Models.IInputProps>
 
     export const Loader: React.FunctionComponent<Models.ILoaderProps>
     export type Loader = React.FunctionComponent<Models.ILoaderProps>

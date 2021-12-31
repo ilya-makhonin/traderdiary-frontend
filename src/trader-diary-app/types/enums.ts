@@ -49,6 +49,11 @@ declare module 'trader-diary-enums' {
         export type IconType = (
             | 'CheckboxOn'
             | 'CheckboxOff'
+            | 'WhiteLogo'
+            | 'BlueLogo'
+            | 'GreenCheck'
+            | 'WhiteLoginCorner'
+            | 'LightBlueQuotes'
         )
 
         export type IconSizeType = (
@@ -60,6 +65,8 @@ declare module 'trader-diary-enums' {
             | 'Loader'
             | 'Regular'
             | 'FullScreen'
+            | 'Logo'
+            | 'LoginQuotes'
         )
 
         export type AlignHorizontalType = (

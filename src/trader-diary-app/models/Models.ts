@@ -45,6 +45,11 @@ export class DefaultValues {
     IconTypeList: Enums.IconType[] = [
         'CheckboxOn',
         'CheckboxOff',
+        'BlueLogo',
+        'WhiteLogo',
+        'GreenCheck',
+        'WhiteLoginCorner',
+        'LightBlueQuotes',
     ]
 
     TextTypeList: Enums.TextType[] = [
@@ -80,6 +85,22 @@ export class DefaultValues {
     LoaderTypeList: Enums.LoaderType[] = [
         'Default',
         'Overlay',
+    ]
+
+    ButtonTypeList: Enums.ButtonType[] = [
+        'Default',
+        'FullWidth',
+        'FullWidthSlim',
+        'Icon',
+    ]
+
+    InputTypeList: Enums.InputType[] = [
+        'Default',
+        'Email',
+        'Login',
+        'Number',
+        'Password',
+        'Phone',
     ]
 
     /** Models - END */

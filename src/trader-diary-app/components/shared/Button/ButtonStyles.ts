@@ -18,6 +18,7 @@ const Styles = createUseStyles({
         borderRadius: 6,
         backgroundColor: ColorsPlatform.getColorsByType('Denim'),
         border: `1px solid ${ColorsPlatform.getColorsByType('Black')}`,
+        boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
         outline: 'none',
     },
 
@@ -26,6 +27,7 @@ const Styles = createUseStyles({
         height: 40,
         borderRadius: 8,
         backgroundColor: ColorsPlatform.getColorsByType('Denim'),
+        boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
         border: 'none',
         outline: 'none',
     },

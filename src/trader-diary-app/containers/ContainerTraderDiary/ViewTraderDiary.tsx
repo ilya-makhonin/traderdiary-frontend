@@ -32,13 +32,35 @@ import {
 
 } from 'react-router-dom'
 
+import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
 import ContainerAllMashines from '../ContainerAllMashines/ViewAllMashines'
+
+const FooterMirasCopyright: React.FunctionComponent = (): React.ReactElement<Element> => {
+    return (
+        <div
+            style={{
+                width: 300,
+                position: 'absolute',
+                right: 0,
+                bottom: 0,
+                display: 'flex',
+                justifyContent: 'flex-end',
+            }}
+        >
+            <img
+                src={require('./copyright.png').default}
+                style={{
+                    width: 300,
+                }}
+            />
+        </div>
+    )
+}
 
 const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
     return (
         <div>
-            <Link to="/">Main</Link>
-            <Link to="/other">Other</Link>
+            {/*<Link to="/">Main</Link>*/}
             <Routes>
                 <Route path="/other" element={
                     <Button
@@ -53,8 +75,9 @@ const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
                        />
                     </Button>
                 } />
-                <Route path="/" element={<ContainerAllMashines containerName={'ContainerAllMashines'} />} />
+                <Route path="/" element={<ContainerAuthorization containerName={'ContainerAllMashines'} />} />
             </Routes>
+            <FooterMirasCopyright/>
         </div>
     )
 }

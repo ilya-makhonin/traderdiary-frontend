@@ -85,7 +85,8 @@ declare module 'trader-diary-models' {
         /** Config interfaces - START */
         interface IMockEnabled {
             /** Mock settings */
-            isEnabledAllMashinesMock: boolean
+            isEnabledAllMashinesMock: boolean,
+            isEnabledAuthorizationMock: boolean,
         }
 
         export interface IConfig {

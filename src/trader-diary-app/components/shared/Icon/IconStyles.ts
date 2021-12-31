@@ -2,13 +2,13 @@ import {createUseStyles} from 'react-jss'
 
 const Styles = createUseStyles({
     extraSmall: {
-        width: '14px',
-        height: '14px',
+        width: '16px',
+        height: '16px',
     },
 
     small: {
-        width: '20px',
-        height: '20px',
+        width: '28px',
+        height: '28px',
     },
 
     large: {
@@ -30,6 +30,16 @@ const Styles = createUseStyles({
         width: '100%',
         height: '100%',
         backgroundSize: 'contain !important',
+    },
+
+    logo: {
+        width: '40px',
+        height: '35px',
+    },
+
+    loginQuotes: {
+        width: '28px',
+        height: '20px',
     },
 
     fullScreen: {

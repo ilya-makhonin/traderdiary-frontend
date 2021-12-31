@@ -44,7 +44,8 @@ const Config: Models.IConfig = {
 
         return {
             // return object
-            isEnabledAllMashinesMock: true
+            isEnabledAllMashinesMock: true,
+            isEnabledAuthorizationMock: true,
         }
     }
 }
