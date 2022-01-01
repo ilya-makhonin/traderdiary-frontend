@@ -85,7 +85,8 @@ declare module 'trader-diary-models' {
         /** Config interfaces - START */
         interface IMockEnabled {
             /** Mock settings */
-            isEnabledAllMashinesMock: boolean
+            isEnabledAllMashinesMock: boolean,
+            isEnabledAuthorizationMock: boolean,
         }
 
         export interface IConfig {
@@ -116,6 +117,42 @@ declare module 'trader-diary-models' {
             isEnabled: boolean,
             onTap: (isSelected: boolean) => void,
         }
+
+        export interface ITextProps {
+            type: Enums.TextType,
+            sizeType: Enums.TextSizeType,
+            weightType: Enums.TextWeightType,
+            color: Enums.ColorType,
+            whiteSpace: Enums.TextWrapType,
+            title?: string,
+            align?: Enums.AlignHorizontalType,
+            children?: React.ReactNode,
+        }
+
+        export interface ILoaderProps {
+            type: Enums.LoaderType,
+            isVisible?: boolean,
+        }
+
+        export interface IButtonProps {
+            type: Enums.ButtonType,
+            isEnabled: boolean,
+            isLoading: boolean,
+            children: string | React.ReactElement<IIconProps>
+            onClick: () => void,
+        }
+
+        export interface IInputProps {
+            type: Enums.InputType,
+            value: string,
+            placeholder: string,
+            label: string | null,
+            onChange: (value: string) => void,
+            onFocus?: (value: React.FocusEvent<HTMLInputElement>) => void,
+            onBlur?: (value: React.FocusEvent<HTMLInputElement>) => void,
+            isError: boolean,
+            checkError: (isError: boolean) => void
+        }
         /** Components interfaces - END */
 
         /** Models - START */
@@ -124,7 +161,10 @@ declare module 'trader-diary-models' {
             message: string,
         }
 
-        export interface ISprinklerResponse {}
+        export interface ISprinklerResponse {
+            // FIXME - hide tslint error
+            [key: string]: string,
+        }
         /** Models - END */
     }
 }

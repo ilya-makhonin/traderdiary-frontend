@@ -39,3 +39,7 @@ src/**/*.map
 src/**/*.d.ts
 
 package-lock.json
+yarn.lock
+
+# Only for prototype. Remove at release version
+!src/**/copyright_image.d.ts

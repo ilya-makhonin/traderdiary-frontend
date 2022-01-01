@@ -1,0 +1,94 @@
+/* Questrial Regular START */
+@font-face {
+    font-family: "Questrial";
+    src: url("./Fonts/Questrial/Questrial-Regular.ttf") format("ttf");
+}
+/* Questrial Regular END */
+
+/* Roboto Regular START */
+@font-face {
+    font-family: 'Roboto';
+    src: url('./Fonts/Roboto/Roboto.ttf') format('truetype'),
+         url('./Fonts/Roboto/Roboto.woff') format('woff'),
+         url('./Fonts/Roboto/Roboto.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Black';
+    src: url('./Fonts/Roboto/Robotoblack.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotoblack.woff') format('woff'),
+         url('./Fonts/Roboto/Robotoblack.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Bold';
+    src: url('./Fonts/Roboto/Robotobold.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotobold.woff') format('woff'),
+         url('./Fonts/Roboto/Robotobold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Light';
+    src: url('./Fonts/Roboto/Robotolight.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotolight.woff') format('woff'),
+         url('./Fonts/Roboto/Robotolight.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Medium';
+    src: url('./Fonts/Roboto/Robotomedium.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotomedium.woff') format('woff'),
+         url('./Fonts/Roboto/Robotomedium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Thin';
+    src: url('./Fonts/Roboto/Robotothin.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotothin.woff') format('woff'),
+         url('./Fonts/Roboto/Robotothin.woff2') format('woff2');
+}
+/* Roboto Regular END */
+
+/* Roboto Italic START */
+@font-face {
+    font-family: 'Roboto-Italic';
+    src: url('./Fonts/Roboto/Robotoitalic.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotoitalic.woff') format('woff'),
+         url('./Fonts/Roboto/Robotoitalic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Black-Italic';
+    src: url('./Fonts/Roboto/Robotoblackitalic.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotoblackitalic.woff') format('woff'),
+         url('./Fonts/Roboto/Robotoblackitalic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Bold-Italic';
+    src: url('./Fonts/Roboto/Robotobolditalic.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotobolditalic.woff') format('woff'),
+         url('./Fonts/Roboto/Robotobolditalic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Light-Italic';
+    src: url('./Fonts/Roboto/Robotolightitalic.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotolightitalic.woff') format('woff'),
+         url('./Fonts/Roboto/Robotolightitalic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Medium-Italic';
+    src: url('./Fonts/Roboto/Robotomediumitalic.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotomediumitalic.woff') format('woff'),
+         url('./Fonts/Roboto/Robotomediumitalic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto-Thin-Italic';
+    src: url('./Fonts/Roboto/Robotothinitalic.ttf') format('truetype'),
+         url('./Fonts/Roboto/Robotothinitalic.woff') format('woff'),
+         url('./Fonts/Roboto/Robotothinitalic.woff2') format('woff2');
+}
+/* Roboto Italic END */

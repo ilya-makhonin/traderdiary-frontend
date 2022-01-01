@@ -19,6 +19,7 @@
         "no-consecutive-blank-lines": false
     },
     "rules": {
+        "no-namespace": false,
         "no-non-null-assertion": true,
         "quotemark": [
             true,
@@ -104,13 +105,14 @@
             "timeStamp",
             "timeline",
             "timelineEnd"
-        ]
+        ],
+        "object-literal-key-quotes": false
+
     },
     "linterOptions": {
         "exclude": [
             "build",
             "node_modules",
-            "ios",
             "src/serviceWorker.ts"
         ]
     },

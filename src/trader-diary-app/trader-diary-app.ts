@@ -12,23 +12,45 @@ declare module 'trader-diary-app' {
     import Schemes from 'trader-diary-schemes'
 
     export namespace State {
-        export interface IAllMashinesState {}
+        export interface IAllMashinesState {
+            // FIXME - hide tslint error
+            test: string,
+        }
+
+        export interface IAuthorizationState {
+            inputLogin: string,
+            inputPassword: string,
+            inputAuthorization: boolean,
+        }
 
         export interface IRootState {
             reducerAllMashines: IAllMashinesState,
+            reducerAuthorization: IAuthorizationState,
         }
     }
 
-    export class ContainerWateringApp extends React.PureComponent<any, any> {}
+    export class ContainerTraderDiary extends React.PureComponent<any, any> {}
 
     export const Config: Models.IConfig
     export const GlobalUtil: Models.IGlobalUtil
     export const ColorsPlatform: Models.IColorsPlatform
     export const RootReducer: Reducer<State.IRootState, AnyAction>
 
-    export const Icon: React.FunctionComponent<Models.IIconProps>
-    export type Icon = React.FunctionComponent<Models.IIconProps>
+    export const Button: React.FunctionComponent<Models.IButtonProps>
+    export type Button = React.FunctionComponent<Models.IButtonProps>
 
     export const Checkbox: React.FunctionComponent<Models.ICheckboxProps>
     export type Checkbox = React.FunctionComponent<Models.ICheckboxProps>
+
+    export const Icon: React.FunctionComponent<Models.IIconProps>
+    export type Icon = React.FunctionComponent<Models.IIconProps>
+
+    export const Input: React.FunctionComponent<Models.IInputProps>
+    export type Input = React.FunctionComponent<Models.IInputProps>
+
+    export const Loader: React.FunctionComponent<Models.ILoaderProps>
+    export type Loader = React.FunctionComponent<Models.ILoaderProps>
+
+    export const Text: React.FunctionComponent<Models.ITextProps>
+    export type Text = React.FunctionComponent<Models.ITextProps>
 }

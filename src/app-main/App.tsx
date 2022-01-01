@@ -17,7 +17,7 @@ import { State } from 'trader-diary-app'
 import { Config } from 'trader-diary-app'
 
 import {
-    ContainerWateringApp,
+    ContainerTraderDiary,
     RootReducer,
 } from 'trader-diary-app'
 
@@ -50,7 +50,7 @@ const App = (): React.ReactElement<Element> => {
     return (
         <Provider store={store}>
             <BrowserRouter>
-                <ContainerWateringApp containerName={'ContainerWateringApp'} />
+                <ContainerTraderDiary containerName={'ContainerTraderDiary'} />
             </BrowserRouter>
         </Provider>
     )

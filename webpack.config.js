@@ -2,7 +2,7 @@ let path = require('path')
 let webpack = require('webpack')
 
 let HtmlWebpackPlugin = require('html-webpack-plugin')
-// let CssMinimizerPlugin = require('css-minimizer-webpack-plugin') // "css-minimizer-webpack-plugin": "3.1.3"
+let CssMinimizerPlugin = require('css-minimizer-webpack-plugin') // "css-minimizer-webpack-plugin": "3.1.3"
 // let MiniCssExtractPlugin = require('mini-css-extract-plugin')
 // let CopyWebpackPlugin = require('copy-webpack-plugin')
 // let HtmlWebpackInlineSourcePlugin = require('html-webpack-inline-source-plugin')
@@ -15,7 +15,7 @@ const srcPath = (subdir) => {
 
 module.exports = {
     mode: 'production',
-    // devtool: 'source-map',
+    devtool: 'source-map',
     entry: [
         '@babel/polyfill',
         './src/index.js'
@@ -30,6 +30,9 @@ module.exports = {
         },
     },
     devServer: {
+        hot: true,
+        port: 3000,
+        historyApiFallback: true,
         headers: {
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, PATCH, OPTIONS",
@@ -55,11 +58,16 @@ module.exports = {
             },
             {
                 test: [/\.bmp$/, /\.gif$/, /\.jpe?g$/, /\.png$/, /\.svg$/],
-                loader: require.resolve('url-loader'),
-                options: {
-                    limit: 10000,
-                    name: 'static/media/[name].[hash:8].[ext]',
-                },
+                use: [
+                    {
+                        loader: 'url-loader',
+                        options: {
+                            limit: 8000,
+                            name: 'static/media/[name].[hash:8].[ext]',
+                        },
+                    }
+                ],
+                
             },
             {
                 test: /\.(woff(2)?|ttf|otf)$/,
@@ -75,11 +83,11 @@ module.exports = {
             }
         ]
     },
-    // optimization: {
-    //     minimizer: [
-    //         new CssMinimizerPlugin(),
-    //     ],
-    // },
+    optimization: {
+        minimizer: [
+            new CssMinimizerPlugin(),
+        ],
+    },
     plugins: [
         new HtmlWebpackPlugin({
             template: './public/index.html',

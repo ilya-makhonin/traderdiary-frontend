@@ -16,7 +16,7 @@ export const initialState = {
         return {
 
             /* START - Reducer Authorization default state values for additional fields. */
-
+            test: '',
             /* END - Reducer Authorization default state values for additional fields. */
         }
     }

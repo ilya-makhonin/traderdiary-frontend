@@ -38,6 +38,8 @@ declare module 'trader-diary-enums' {
             | 'Denim'
             | 'Cobalt'
             | 'Navy'
+            | 'Nevada'
+            | 'RegentGray'
         )
 
         export type CheckboxType = (
@@ -47,6 +49,11 @@ declare module 'trader-diary-enums' {
         export type IconType = (
             | 'CheckboxOn'
             | 'CheckboxOff'
+            | 'WhiteLogo'
+            | 'BlueLogo'
+            | 'GreenCheck'
+            | 'WhiteLoginCorner'
+            | 'LightBlueQuotes'
         )
 
         export type IconSizeType = (
@@ -58,6 +65,65 @@ declare module 'trader-diary-enums' {
             | 'Loader'
             | 'Regular'
             | 'FullScreen'
+            | 'Logo'
+            | 'LoginQuotes'
+        )
+
+        export type AlignHorizontalType = (
+            | 'Left'
+            | 'Center'
+            | 'Right'
+        )
+
+        export type TextType = (
+            | 'Questrial'
+            | 'Roboto'
+        )
+
+        export type TextSizeType = (
+            | 'Extra'
+            | 'H1'
+            | 'H2'
+            | 'Title'
+            | 'SubTitle'
+            | 'Description'
+            | 'Caption'
+            | 'Calibri'
+        )
+
+        export type TextWeightType = (
+            | 'Regular'
+            | 'Black'
+            | 'Bold'
+            | 'Light'
+            | 'Medium'
+            | 'Thin'
+        )
+
+        export type TextWrapType = (
+            | 'Normal'
+            | 'PreWrap'
+        )
+
+        export type LoaderType = (
+            | 'Default'
+            | 'Overlay'
+        )
+
+        export type ButtonType = (
+            | 'Default'
+            | 'FullWidth'
+            | 'FullWidthSlim'
+            | 'Icon'
+        )
+
+        export type InputType = (
+            | 'Default'
+            | 'Login'
+            | 'Password'
+            | 'Number'
+            | 'Phone'
+            | 'Email'
         )
     }
 }

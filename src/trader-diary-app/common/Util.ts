@@ -108,3 +108,31 @@ export const call = <Request, Response>(
             onError(ConverterError(reason))
         })
 }
+
+export const getAlignHorizontalByType = (align: Enums.AlignHorizontalType): string => {
+    switch (align) {
+        case 'Left':
+            return 'left'
+        case 'Center':
+            return 'center'
+        case 'Right':
+            return 'right'
+        default:
+            return 'left'
+    }
+}
+
+export const getWhiteSpaceByType = (type: Enums.TextWrapType): string => {
+    switch (type) {
+        case 'Normal':
+            return 'normal'
+        case 'PreWrap':
+            return 'pre-wrap'
+        default:
+            return 'normal'
+    }
+}
+
+export const getIsValueForInputLogin = (value: string): boolean => {
+    return /[^\w\d-]/.test(value)
+}

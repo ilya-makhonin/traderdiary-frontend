@@ -20,6 +20,7 @@ const Config: Models.IConfig = {
                    : 'Development'
             : 'Production'
 
+        return 'Development'
         return enveroment
     },
 
@@ -44,7 +45,8 @@ const Config: Models.IConfig = {
 
         return {
             // return object
-            isEnabledAllMashinesMock: true
+            isEnabledAllMashinesMock: true,
+            isEnabledAuthorizationMock: true,
         }
     }
 }

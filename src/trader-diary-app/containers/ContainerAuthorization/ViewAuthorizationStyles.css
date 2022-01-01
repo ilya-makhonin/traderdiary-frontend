@@ -1,0 +1,88 @@
+.AuthorizationContainer {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+.AuthorizationAside {
+    max-width: 693px;
+    width: 33%;
+    height: 100%;
+    background-color: #2C74DC;
+    box-sizing: border-box;
+    padding: 60px;
+    padding-right: 0;
+}
+
+.AuthorizationAsideHeader {
+    margin-bottom: 200px;
+}
+
+.AuthorizationAsideHeaderLogo {
+    display: flex;
+    align-items: flex-end;
+}
+
+.AuthorizationAsideHeaderLogoText {
+    margin-left: 10px;
+}
+
+.AuthorizationAsideQuotes {
+    width: 473px;
+}
+
+.AuthorizationAsideIconQuotes {
+    margin-bottom: 40px;
+}
+
+.AuthorizationAsideQuotesText {
+    width: 100%;
+}
+
+.AuthorizationAsideQuotesAuthor {
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.AuthorizationAsideQuotesAuthorText {
+    margin-right: 10px;
+}
+
+.AuthorizationAsideQuotesCorner {
+    width: 440px;
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.AuthorizationLoginContainer {
+    max-width: 1227px;
+    width: 67%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.AuthorizationLoginForm {
+    width: 426px;
+}
+
+.AuthorizationInputContainer {
+    width: 426px;
+    border-top: 1px solid #F5F5F5;
+    margin-top: 10px;
+}
+
+.AuthorizationInputLogin {
+    margin-top: 40px;
+}
+
+.AuthorizationInputPassword {
+    margin-top: 20px;
+}
+
+.AuthorizationButtonLogin {
+    margin-top: 50px;
+}

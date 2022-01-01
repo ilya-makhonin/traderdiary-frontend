@@ -15,6 +15,23 @@ const IconImages = {
             white: require('./Images/Checkbox/white_checkbox_off.png'),
         },
     },
+
+    Logo: {
+        white: require('./Images/Logo/white_logo.png'),
+        blue: require('./Images/Logo/blue_logo.png'),
+    },
+
+    Check: {
+        green: require('./Images/green_check.png'),
+    },
+
+    LoginCorner: {
+        white: require('./Images/white_login_corner.png'),
+    },
+
+    Quotes: {
+        lightBlue: require('./Images/lightblue_quotes.png'),
+    },
 }
 
 const getIconByType = (type: Enums.IconType): string => {
@@ -23,6 +40,16 @@ const getIconByType = (type: Enums.IconType): string => {
             return IconImages.Checkbox.CheckboxOn.white
         case 'CheckboxOff':
             return IconImages.Checkbox.CheckboxOff.white
+        case 'WhiteLogo':
+            return IconImages.Logo.white
+        case 'BlueLogo':
+            return IconImages.Logo.blue
+        case 'GreenCheck':
+            return IconImages.Check.green
+        case 'WhiteLoginCorner':
+            return IconImages.LoginCorner.white
+        case 'LightBlueQuotes':
+            return IconImages.Quotes.lightBlue
         default:
             throw new Error('Error icon type!')
     }
@@ -44,6 +71,10 @@ const getIconSize = (size: Enums.IconSizeType, classes: any): string => {
             return classes.regular
         case 'FullScreen':
             return classes.fullScreen
+        case 'Logo':
+            return classes.logo
+        case 'LoginQuotes':
+            return classes.loginQuotes
         default:
             throw new Error('Error icon size type!')
     }

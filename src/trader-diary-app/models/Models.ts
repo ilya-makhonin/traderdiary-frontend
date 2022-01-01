@@ -31,6 +31,78 @@ export class DefaultValues {
         data: null,
     }
 
+    IconSizeTypeList: Enums.IconSizeType[] = [
+        'ExtraSmall',
+        'Small',
+            /** Add size type for Icon component */
+        'Large',
+        'ExtraLarge',
+        'Loader',
+        'Regular',
+        'FullScreen',
+    ]
+
+    IconTypeList: Enums.IconType[] = [
+        'CheckboxOn',
+        'CheckboxOff',
+        'BlueLogo',
+        'WhiteLogo',
+        'GreenCheck',
+        'WhiteLoginCorner',
+        'LightBlueQuotes',
+    ]
+
+    TextTypeList: Enums.TextType[] = [
+        'Questrial',
+        'Roboto',
+    ]
+
+    TextSizeList: Enums.TextSizeType[] = [
+        'Extra',
+        'H1',
+        'H2',
+        'Title',
+        'SubTitle',
+        'Description',
+        'Caption',
+        'Calibri',
+    ]
+
+    TextWeightTypeList: Enums.TextWeightType[] = [
+        'Regular',
+        'Black',
+        'Bold',
+        'Light',
+        'Medium',
+        'Thin',
+    ]
+
+    TextWrapTypeList: Enums.TextWrapType[] = [
+        'Normal',
+        'PreWrap'
+    ]
+
+    LoaderTypeList: Enums.LoaderType[] = [
+        'Default',
+        'Overlay',
+    ]
+
+    ButtonTypeList: Enums.ButtonType[] = [
+        'Default',
+        'FullWidth',
+        'FullWidthSlim',
+        'Icon',
+    ]
+
+    InputTypeList: Enums.InputType[] = [
+        'Default',
+        'Email',
+        'Login',
+        'Number',
+        'Password',
+        'Phone',
+    ]
+
     /** Models - END */
 }
 
