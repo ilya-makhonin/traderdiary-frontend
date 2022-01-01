@@ -28,6 +28,141 @@ import {
     IProps,
 } from './AuthorizationConnection'
 
+const renderAside = () => {
+    return (
+        <div className={'AuthorizationAside'}>
+            <div className={'AuthorizationAsideHeader'}>
+                <div className={'AuthorizationAsideHeaderLogo'}>
+                    <Icon
+                        type={'WhiteLogo'}
+                        size={'Logo'}
+                    />
+                    <div className={'AuthorizationAsideHeaderLogoText'}>
+                        <Text
+                            type={'Roboto'}
+                            weightType={'Regular'}
+                            whiteSpace={'Normal'}
+                            sizeType={'Description'}
+                            color={'White'}
+                        >
+                            Trading diary
+                        </Text>
+                    </div>
+                </div>
+            </div>
+            <div className={'AuthorizationAsideQuotes'}>
+                <div className={'AuthorizationAsideIconQuotes'}>
+                    <Icon
+                        type={'LightBlueQuotes'}
+                        size={'LoginQuotes'}
+                    />
+                </div>
+                <div className={'AuthorizationAsideQuotesText'}>
+                    <Text
+                        type={'Roboto'}
+                        weightType={'Regular'}
+                        whiteSpace={'PreWrap'}
+                        sizeType={'Title'}
+                        color={'White'}
+                    >
+                        {
+                            'The passage experienced a surge in popularity\n' +
+                            'during the 1960s when Letraset used it on their dry-\n' +
+                            'transfer sheets, and again during the 90s as desktop\n' +
+                            'publishers bundled the text with their software.'
+                        }
+                    </Text>
+                </div>
+                <div className={'AuthorizationAsideQuotesAuthor'}>
+                    <div className={'AuthorizationAsideQuotesAuthorText'}>
+                        <Text
+                            type={'Roboto'}
+                            weightType={'Regular'}
+                            whiteSpace={'Normal'}
+                            sizeType={'SubTitle'}
+                            color={'White'}
+                        >
+                            Vincent Obi
+                        </Text>
+                    </div>
+                    <Icon
+                        type={'GreenCheck'}
+                        size={'ExtraSmall'}
+                    />
+                </div>
+                <div className={'AuthorizationAsideQuotesCorner'}>
+                    <Icon
+                        type={'WhiteLoginCorner'}
+                        size={'Small'}
+                    />
+                </div>
+            </div>
+        </div>
+    )
+}
+
+const renderLoginForm = (props: IProps) => {
+    return (
+        <div className={'AuthorizationLoginContainer'}>
+            <div className={'AuthorizationLoginForm'}>
+                <Text
+                    type={'Roboto'}
+                    weightType={'Bold'}
+                    whiteSpace={'Normal'}
+                    sizeType={'Extra'}
+                    color={'Black'}
+                    align={'Center'}
+                >
+                    Вход
+                </Text>
+                <div className={'AuthorizationInputContainer'}>
+                    <div className={'AuthorizationInputLogin'}>
+                        <Input
+                            type={'Login'}
+                            value={props.inputLogin}
+                            placeholder={'Введите логин'}
+                            label={'Логин'}
+                            onChange={(value: string): void => props.performInputLogin(value)}
+                            isError={false}
+                            checkError={() => null}
+                        />
+                    </div>
+                    <div className={'AuthorizationInputPassword'}>
+                        <Input
+                            type={'Password'}
+                            value={props.inputPassword}
+                            placeholder={'Введите пароль'}
+                            label={'Пароль'}
+                            onChange={(value: string): void => props.performInputPassword(value)}
+                            isError={false}
+                            checkError={() => null}
+                        />
+                    </div>
+                    <div className={'AuthorizationButtonLogin'}>
+                        <Button
+                            type={'FullWidth'}
+                            isEnabled={true}
+                            isLoading={false}
+                            onClick={() => props.performSignIn()}
+                        >
+                            Войти
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+const Content = (props: IProps) => {
+    return (
+        <div className={'AuthorizationContainer'}>
+            { renderAside() }
+            { renderLoginForm(props) }
+        </div>
+    )
+}
+
 class ContainerAuthorization extends React.PureComponent<IProps> {
     setIntervalIndex: number | undefined
     isDev: boolean = Config.getIsDevelopmentMode()
@@ -51,126 +186,7 @@ class ContainerAuthorization extends React.PureComponent<IProps> {
 
         GlobalUtil.checkTime.performanceCheckStart(this.props.containerName)
 
-        const result: React.ReactElement<Element> = (
-            <div className={'AuthorizationContainer'}>
-                <div className={'AuthorizationAside'}>
-                    <div className={'AuthorizationAsideHeader'}>
-                        <div className={'AuthorizationAsideHeaderLogo'}>
-                            <Icon
-                                type={'WhiteLogo'}
-                                size={'Logo'}
-                            />
-                            <div className={'AuthorizationAsideHeaderLogoText'}>
-                                <Text
-                                    type={'Roboto'}
-                                    weightType={'Regular'}
-                                    whiteSpace={'Normal'}
-                                    sizeType={'Description'}
-                                    color={'White'}
-                                >
-                                    Trading diary
-                                </Text>
-                            </div>
-                        </div>
-                    </div>
-                    <div className={'AuthorizationAsideQuotes'}>
-                        <div className={'AuthorizationAsideIconQuotes'}>
-                            <Icon
-                                type={'LightBlueQuotes'}
-                                size={'LoginQuotes'}
-                            />
-                        </div>
-                        <div className={'AuthorizationAsideQuotesText'}>
-                            <Text
-                                type={'Roboto'}
-                                weightType={'Regular'}
-                                whiteSpace={'PreWrap'}
-                                sizeType={'Title'}
-                                color={'White'}
-                            >
-                                {
-                                    'The passage experienced a surge in popularity\n' +
-                                    'during the 1960s when Letraset used it on their dry-\n' +
-                                    'transfer sheets, and again during the 90s as desktop\n' +
-                                    'publishers bundled the text with their software.'
-                                }
-                            </Text>
-                        </div>
-                        <div className={'AuthorizationAsideQuotesAuthor'}>
-                            <div className={'AuthorizationAsideQuotesAuthorText'}>
-                                <Text
-                                    type={'Roboto'}
-                                    weightType={'Regular'}
-                                    whiteSpace={'Normal'}
-                                    sizeType={'SubTitle'}
-                                    color={'White'}
-                                >
-                                    Vincent Obi
-                                </Text>
-                            </div>
-                            <Icon
-                                type={'GreenCheck'}
-                                size={'ExtraSmall'}
-                            />
-                        </div>
-                        <div className={'AuthorizationAsideQuotesCorner'}>
-                            <Icon
-                                type={'WhiteLoginCorner'}
-                                size={'Small'}
-                            />
-                        </div>
-                    </div>
-                </div>
-                <div className={'AuthorizationLoginContainer'}>
-                    <div className={'AuthorizationLoginForm'}>
-                        <Text
-                            type={'Roboto'}
-                            weightType={'Bold'}
-                            whiteSpace={'Normal'}
-                            sizeType={'Extra'}
-                            color={'Black'}
-                            align={'Center'}
-                        >
-                            Вход
-                        </Text>
-                        <div className={'AuthorizationInputContainer'}>
-                            <div className={'AuthorizationInputLogin'}>
-                                <Input
-                                    type={'Login'}
-                                    value={this.props.inputLogin}
-                                    placeholder={'Введите логин'}
-                                    label={'Логин'}
-                                    onChange={(value: string): void => this.props.performInputLogin(value)}
-                                    isError={false}
-                                    checkError={() => null}
-                                />
-                            </div>
-                            <div className={'AuthorizationInputPassword'}>
-                                <Input
-                                    type={'Password'}
-                                    value={this.props.inputPassword}
-                                    placeholder={'Введите пароль'}
-                                    label={'Пароль'}
-                                    onChange={(value: string): void => this.props.performInputPassword(value)}
-                                    isError={false}
-                                    checkError={() => null}
-                                />
-                            </div>
-                            <div className={'AuthorizationButtonLogin'}>
-                                <Button
-                                    type={'FullWidth'}
-                                    isEnabled={true}
-                                    isLoading={false}
-                                    onClick={() => null}
-                                >
-                                    Войти
-                                </Button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        )
+        const result: React.ReactElement<Element> = <Content {...this.props} />
 
         GlobalUtil.checkTime.performanceCheckStop(this.props.containerName, 100, this.isDev)
 

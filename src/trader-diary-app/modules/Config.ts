@@ -20,6 +20,7 @@ const Config: Models.IConfig = {
                    : 'Development'
             : 'Production'
 
+        return 'Development'
         return enveroment
     },
 

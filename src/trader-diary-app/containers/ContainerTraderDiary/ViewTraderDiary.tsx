@@ -33,34 +33,17 @@ import {
 } from 'react-router-dom'
 
 import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
-import ContainerAllMashines from '../ContainerAllMashines/ViewAllMashines'
 
-const FooterMirasCopyright: React.FunctionComponent = (): React.ReactElement<Element> => {
-    return (
-        <div
-            style={{
-                width: 300,
-                position: 'absolute',
-                right: 0,
-                bottom: 0,
-                display: 'flex',
-                justifyContent: 'flex-end',
-            }}
-        >
-            <img
-                src={require('./copyright.png').default}
-                style={{
-                    width: 300,
-                }}
-            />
-        </div>
-    )
-}
+// Only for prototype
+import { FooterMirasCopyright } from '../shared/Copyright/Copyright'
 
 const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
+    if (!props.inputAuthorization) {
+        return <ContainerAuthorization containerName={'ContainerAllMashines'} />
+    }
+
     return (
         <div>
-            {/*<Link to="/">Main</Link>*/}
             <Routes>
                 <Route path="/other" element={
                     <Button
@@ -75,7 +58,9 @@ const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
                        />
                     </Button>
                 } />
-                <Route path="/" element={<ContainerAuthorization containerName={'ContainerAllMashines'} />} />
+                <Route path="/" element={<div>
+                    <button onClick={() => props.performSignOut()}>Sign Out</button>
+                </div>} />
             </Routes>
             <FooterMirasCopyright/>
         </div>

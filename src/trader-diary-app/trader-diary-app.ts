@@ -20,6 +20,7 @@ declare module 'trader-diary-app' {
         export interface IAuthorizationState {
             inputLogin: string,
             inputPassword: string,
+            inputAuthorization: boolean,
         }
 
         export interface IRootState {

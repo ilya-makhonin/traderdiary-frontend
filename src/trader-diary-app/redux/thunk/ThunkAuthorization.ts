@@ -57,6 +57,75 @@ export const performInputPassword = (password: string) => (dispatch: Function, g
 
 }
 
+export const performSignIn = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container All Mashines thunk performSignIn before execute code. */
+    /* END - Container All Mashines thunk performSignIn before execute code. */
+
+    dispatch(actionAuthorization.performSignIn())
+
+    /* START - Container All Mashines thunk performSignIn after execute code. */
+    {
+        GlobalUtil.cookie.setCookie('isUserAuthorization', true)
+        dispatch(performInputAuthorization(true))
+    }
+    /* END - Container All Mashines thunk performSignIn after execute code. */
+
+}
+
+export const performSignOut = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container All Mashines thunk performSignOut before execute code. */
+    /* END - Container All Mashines thunk performSignOut before execute code. */
+
+    dispatch(actionAuthorization.performSignOut())
+
+    /* START - Container All Mashines thunk performSignOut after execute code. */
+    {
+        GlobalUtil.cookie.deleteCookie('isUserAuthorization')
+        dispatch(performInputAuthorization(false))
+    }
+    /* END - Container All Mashines thunk performSignOut after execute code. */
+
+}
+
+export const performInputAuthorization = (isAuthorization: boolean) => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container All Mashines thunk performInputAuthorization before execute code. */
+    /* END - Container All Mashines thunk performInputAuthorization before execute code. */
+
+    dispatch(actionAuthorization.performInputAuthorization(isAuthorization))
+
+    /* START - Container All Mashines thunk performInputAuthorization after execute code. */
+    /* END - Container All Mashines thunk performInputAuthorization after execute code. */
+
+}
+
+export const performCheckUserAuthorization = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container All Mashines thunk performCheckUserAuthorization before execute code. */
+    /* END - Container All Mashines thunk performCheckUserAuthorization before execute code. */
+
+    dispatch(actionAuthorization.performCheckUserAuthorization())
+
+    /* START - Container All Mashines thunk performCheckUserAuthorization after execute code. */
+    const isUserAuthorization: boolean | null = GlobalUtil.cookie.getCookie<boolean>('isUserAuthorization')
+
+    if (isUserAuthorization) {
+        dispatch(performInputAuthorization(true))
+    }
+    /* END - Container All Mashines thunk performCheckUserAuthorization after execute code. */
+
+}
+
 export const performContainerInit = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)
@@ -67,6 +136,9 @@ export const performContainerInit = () => (dispatch: Function, getState: () => S
     dispatch(actionAuthorization.performContainerInit())
 
     /* START - Container All Mashines thunk performContainerInit after execute code. */
+    {
+        dispatch(performCheckUserAuthorization())
+    }
     /* END - Container All Mashines thunk performContainerInit after execute code. */
 
 }

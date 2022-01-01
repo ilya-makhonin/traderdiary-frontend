@@ -12,6 +12,10 @@ interface IStateProps extends State.IAuthorizationState {
 export interface IDispatchProps {
     performInputLogin: ModelsAuthorization.PerformInputLogin,
     performInputPassword: ModelsAuthorization.PerformInputPassword,
+    performSignIn: ModelsAuthorization.PerformSignIn,
+    performSignOut: ModelsAuthorization.PerformSignOut,
+    performInputAuthorization: ModelsAuthorization.PerformInputAuthorization,
+    performCheckUserAuthorization: ModelsAuthorization.PerformCheckUserAuthorization,
     performContainerInit: ModelsAuthorization.IPerformContainerInit,
 }
 
@@ -28,6 +32,7 @@ export const mapStateToProps = (state: State.IRootState): IStateProps => {
         // FIXME - hide tslint error
         inputLogin: authorizationState.inputLogin,
         inputPassword: authorizationState.inputPassword,
+        inputAuthorization: authorizationState.inputAuthorization,
 
         /** Authorization own state - END */
         test: '',
@@ -41,6 +46,18 @@ export const mapDispatchToProps = (dispatch: CallableFunction): IDispatchProps =
         },
         performInputPassword: (password: string): void => {
             dispatch(ThunkAuthorization.performInputPassword(password))
+        },
+        performSignIn: (): void => {
+            dispatch(ThunkAuthorization.performSignIn())
+        },
+        performSignOut: (): void => {
+            dispatch(ThunkAuthorization.performSignOut())
+        },
+        performInputAuthorization: (isAuthorization: boolean): void => {
+            dispatch(ThunkAuthorization.performInputAuthorization(isAuthorization))
+        },
+        performCheckUserAuthorization: (): void => {
+            dispatch(ThunkAuthorization.performCheckUserAuthorization())
         },
         performContainerInit: (): void => {
             dispatch(ThunkAuthorization.performContainerInit())
