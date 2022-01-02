@@ -15,9 +15,6 @@ import {
     Icon,
 } from 'trader-diary-app'
 
-import { Models } from 'trader-diary-models'
-import { State } from 'trader-diary-app'
-
 import {
     mapStateToProps,
     mapDispatchToProps,
@@ -36,6 +33,8 @@ import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
 
 // Only for prototype
 import { FooterMirasCopyright } from '../shared/Copyright/Copyright'
+
+// import TextEditor from '../../components/shared/TextEditor/TextEditor'
 
 const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
     if (!props.inputAuthorization) {
@@ -62,7 +61,7 @@ const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
                     <button onClick={() => props.performSignOut()}>Sign Out</button>
                 </div>} />
             </Routes>
-            <FooterMirasCopyright/>
+            <FooterMirasCopyright />
         </div>
     )
 }
@@ -81,7 +80,7 @@ class ContainerTraderDiary extends React.PureComponent<IProps> {
     }
 
     render() {
-        // TODO - Add routing
+        // return <TextEditor type={'Default'} onExport={(value) => console.log(value)} />
         return renderContainerByRoute(this.props)
     }
 

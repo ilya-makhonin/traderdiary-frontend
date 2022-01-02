@@ -125,5 +125,9 @@ declare module 'trader-diary-enums' {
             | 'Phone'
             | 'Email'
         )
+
+        export type TextEditorType = (
+            | 'Default'
+        )
     }
 }

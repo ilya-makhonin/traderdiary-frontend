@@ -53,4 +53,7 @@ declare module 'trader-diary-app' {
 
     export const Text: React.FunctionComponent<Models.ITextProps>
     export type Text = React.FunctionComponent<Models.ITextProps>
+
+    export const TextEditor: React.FunctionComponent<Models.ITextEditorProps>
+    export type TextEditor = React.FunctionComponent<Models.ITextEditorProps>
 }
