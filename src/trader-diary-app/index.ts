@@ -9,6 +9,7 @@ import Icon from './components/shared/Icon/Icon'
 import Input from './components/shared/Input/Input'
 import Loader from './components/shared/Loader/Loader'
 import Text from './components/shared/Text/Text'
+import TextEditor from './components/shared/TextEditor/TextEditor'
 
 import ContainerTraderDiary from './containers/ContainerTraderDiary/ViewTraderDiary'
 
@@ -24,6 +25,7 @@ export {
     Input,
     Loader,
     Text,
+    TextEditor,
 
     ContainerTraderDiary,
 }

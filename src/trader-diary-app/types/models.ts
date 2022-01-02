@@ -153,6 +153,12 @@ declare module 'trader-diary-models' {
             isError: boolean,
             checkError: (isError: boolean) => void
         }
+
+        export interface ITextEditorProps {
+            type: Enums.TextEditorType,
+            onExport: (value: string) => void,
+            html?: string
+        }
         /** Components interfaces - END */
 
         /** Models - START */
