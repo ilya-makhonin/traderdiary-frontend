@@ -167,6 +167,12 @@ declare module 'trader-diary-models' {
             onChange: (value: boolean) => void,
             isEnabled: boolean,
         }
+
+        export interface IUploaderProps {
+            type: Enums.UploaderType,
+            onSubmit: (formData: FormData) => void,
+            acceptList?: Enums.AcceptUploaderType[],
+        }
         /** Components interfaces - END */
 
         /** Models - START */

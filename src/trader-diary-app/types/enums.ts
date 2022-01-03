@@ -134,5 +134,21 @@ declare module 'trader-diary-enums' {
             | 'Default'
             | 'Small'
         )
+
+        export type UploaderType = (
+            | 'Default'
+        )
+
+        export type AcceptUploaderType = (
+            | 'Image'
+            | 'Audio'
+            | 'Video'
+            | 'PDF'
+            | 'Word'
+            | 'PowerPoint'
+            | 'Excel'
+            | 'Text'
+            | 'All'
+        )
     }
 }
