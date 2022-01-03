@@ -159,6 +159,14 @@ declare module 'trader-diary-models' {
             onExport: (value: string) => void,
             html?: string
         }
+
+        export interface ISwitcherProps {
+            type: Enums.SwitcherType,
+            id: string,
+            isChecked: boolean,
+            onChange: (value: boolean) => void,
+            isEnabled: boolean,
+        }
         /** Components interfaces - END */
 
         /** Models - START */

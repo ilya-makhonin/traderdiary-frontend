@@ -129,5 +129,10 @@ declare module 'trader-diary-enums' {
         export type TextEditorType = (
             | 'Default'
         )
+
+        export type SwitcherType = (
+            | 'Default'
+            | 'Small'
+        )
     }
 }

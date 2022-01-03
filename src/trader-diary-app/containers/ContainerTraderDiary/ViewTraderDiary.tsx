@@ -26,7 +26,6 @@ import {
     Link,
     Route,
     Routes,
-
 } from 'react-router-dom'
 
 import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
@@ -35,6 +34,7 @@ import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
 import { FooterMirasCopyright } from '../shared/Copyright/Copyright'
 
 // import TextEditor from '../../components/shared/TextEditor/TextEditor'
+// import Switcher from '../../components/shared/Switcher/Switcher'
 
 const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
     if (!props.inputAuthorization) {
@@ -81,6 +81,7 @@ class ContainerTraderDiary extends React.PureComponent<IProps> {
 
     render() {
         // return <TextEditor type={'Default'} onExport={(value) => console.log(value)} />
+        // return <Switcher type={'Small'} isEnabled={false} isChecked={false} onChange={() => null} id=";" />
         return renderContainerByRoute(this.props)
     }
 

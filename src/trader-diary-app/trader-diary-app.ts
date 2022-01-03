@@ -51,6 +51,9 @@ declare module 'trader-diary-app' {
     export const Loader: React.FunctionComponent<Models.ILoaderProps>
     export type Loader = React.FunctionComponent<Models.ILoaderProps>
 
+    export const Switcher: React.FunctionComponent<Models.ISwitcherProps>
+    export type Switcher = React.FunctionComponent<Models.ISwitcherProps>
+
     export const Text: React.FunctionComponent<Models.ITextProps>
     export type Text = React.FunctionComponent<Models.ITextProps>
 
