@@ -18,9 +18,8 @@ const Config: Models.IConfig = {
                 : process.env.ENV.toLowerCase() === 'testing'
                    ? 'Testing'
                    : 'Development'
-            : 'Production'
+            : 'Development'
 
-        return 'Development'
         return enveroment
     },
 
@@ -42,11 +41,12 @@ const Config: Models.IConfig = {
 
     getIsMockEnabled(): Models.IMockEnabled {
         const enveroment: Enums.EnveromentType = this.getEnveroment()
+        const isEnabledMock: boolean = enveroment === 'Development'
 
         return {
-            // return object
-            isEnabledAllMashinesMock: true,
-            isEnabledAuthorizationMock: true,
+            isEnabledAllMashinesMock: isEnabledMock,
+            isEnabledAuthorizationMock: isEnabledMock,
+            isEnabledMainMock: isEnabledMock,
         }
     }
 }

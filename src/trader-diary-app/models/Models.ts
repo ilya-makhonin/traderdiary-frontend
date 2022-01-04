@@ -31,15 +31,31 @@ export class DefaultValues {
         data: null,
     }
 
+    ColorTypeList: Enums.ColorType[] = [
+        'White',
+        'Black',
+        'Denim',
+        'Cobalt',
+        'Navy',
+        'Nevada',
+        'RegentGray',
+        'Link',
+        'Signature',
+        'Daintree',
+        'FunBlue',
+    ]
+
     IconSizeTypeList: Enums.IconSizeType[] = [
         'ExtraSmall',
         'Small',
-            /** Add size type for Icon component */
         'Large',
         'ExtraLarge',
         'Loader',
         'Regular',
         'FullScreen',
+        'Logo',
+        'Logout',
+        'LoginQuotes',
     ]
 
     IconTypeList: Enums.IconType[] = [
@@ -50,6 +66,7 @@ export class DefaultValues {
         'GreenCheck',
         'WhiteLoginCorner',
         'LightBlueQuotes',
+        'BlueLogout',
     ]
 
     TextTypeList: Enums.TextType[] = [
@@ -92,6 +109,11 @@ export class DefaultValues {
         'FullWidth',
         'FullWidthSlim',
         'Icon',
+        'Logout',
+    ]
+
+    NavigateButtonTypeList: Enums.NavigateButtonType[] = [
+        'Default',
     ]
 
     InputTypeList: Enums.InputType[] = [
@@ -101,6 +123,23 @@ export class DefaultValues {
         'Number',
         'Password',
         'Phone',
+    ]
+
+    SwitcherTypeList: Enums.SwitcherType[] = [
+        'Default',
+        'Small',
+    ]
+
+    TextEditorTypeList: Enums.TextEditorType[] = [
+        'Default'
+    ]
+
+    UploaderTypeList: Enums.UploaderType[] = [
+        'Default'
+    ]
+
+    HeaderCompositeTypeList: Enums.HeaderCompositeType[] = [
+        'Default'
     ]
 
     /** Models - END */

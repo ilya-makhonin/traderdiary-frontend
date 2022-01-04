@@ -23,9 +23,14 @@ declare module 'trader-diary-app' {
             inputAuthorization: boolean,
         }
 
+        export interface IMainState {
+
+        }
+
         export interface IRootState {
             reducerAllMashines: IAllMashinesState,
             reducerAuthorization: IAuthorizationState,
+            reducerMain: IMainState,
         }
     }
 
@@ -38,6 +43,9 @@ declare module 'trader-diary-app' {
 
     export const Button: React.FunctionComponent<Models.IButtonProps>
     export type Button = React.FunctionComponent<Models.IButtonProps>
+
+    export const NavigateButton: React.FunctionComponent<Models.INavigateButtonProps>
+    export type NavigateButton = React.FunctionComponent<Models.INavigateButtonProps>
 
     export const Checkbox: React.FunctionComponent<Models.ICheckboxProps>
     export type Checkbox = React.FunctionComponent<Models.ICheckboxProps>

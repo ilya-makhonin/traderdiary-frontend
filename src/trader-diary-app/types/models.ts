@@ -87,6 +87,7 @@ declare module 'trader-diary-models' {
             /** Mock settings */
             isEnabledAllMashinesMock: boolean,
             isEnabledAuthorizationMock: boolean,
+            isEnabledMainMock: boolean,
         }
 
         export interface IConfig {
@@ -142,6 +143,11 @@ declare module 'trader-diary-models' {
             onClick: () => void,
         }
 
+        export interface INavigateButtonProps extends Omit<IButtonProps, 'onClick'> {
+            type: Enums.NavigateButtonType,
+            isSelected: boolean,
+        }
+
         export interface IInputProps {
             type: Enums.InputType,
             value: string,
@@ -174,6 +180,21 @@ declare module 'trader-diary-models' {
             acceptList?: Enums.AcceptUploaderType[],
         }
         /** Components interfaces - END */
+
+        /** Composite interfaces - START */
+        export interface IHeaderCompositeSectionItem {
+            title: string,
+            path: string,
+            isSelected: boolean,
+        }
+
+        export interface IHeaderCompositeProps {
+            type: Enums.HeaderCompositeType,
+            sectionList: IHeaderCompositeSectionItem[],
+            connectPath: string,
+            performLogout: () => void,
+        }
+        /** Composite interfaces - END */
 
         /** Models - START */
         export interface IError {

@@ -6,6 +6,11 @@ const Styles = createUseStyles({
         height: '16px',
     },
 
+    logout: {
+        width: '24px',
+        height: '24px',
+    },
+
     small: {
         width: '28px',
         height: '28px',

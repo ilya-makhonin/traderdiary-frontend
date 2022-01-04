@@ -6,7 +6,7 @@ import { Models } from 'trader-diary-models'
 
 import './SwitcherStyles.scss'
 
-const ToggleSwitch: React.FunctionComponent<Models.ISwitcherProps> =
+const Switcher: React.FunctionComponent<Models.ISwitcherProps> =
 (props: Models.ISwitcherProps): React.ReactElement<Models.ISwitcherProps> => {
     return (
         <div className={
@@ -55,4 +55,4 @@ const ToggleSwitch: React.FunctionComponent<Models.ISwitcherProps> =
     )
 }
 
-export default ToggleSwitch
+export default Switcher

@@ -40,6 +40,10 @@ declare module 'trader-diary-enums' {
             | 'Navy'
             | 'Nevada'
             | 'RegentGray'
+            | 'Link'
+            | 'Signature'
+            | 'Daintree'
+            | 'FunBlue'
         )
 
         export type CheckboxType = (
@@ -54,6 +58,7 @@ declare module 'trader-diary-enums' {
             | 'GreenCheck'
             | 'WhiteLoginCorner'
             | 'LightBlueQuotes'
+            | 'BlueLogout'
         )
 
         export type IconSizeType = (
@@ -67,6 +72,7 @@ declare module 'trader-diary-enums' {
             | 'FullScreen'
             | 'Logo'
             | 'LoginQuotes'
+            | 'Logout'
         )
 
         export type AlignHorizontalType = (
@@ -115,6 +121,11 @@ declare module 'trader-diary-enums' {
             | 'FullWidth'
             | 'FullWidthSlim'
             | 'Icon'
+            | 'Logout'
+        )
+
+        export type NavigateButtonType = (
+            | 'Default'
         )
 
         export type InputType = (
@@ -149,6 +160,10 @@ declare module 'trader-diary-enums' {
             | 'Excel'
             | 'Text'
             | 'All'
+        )
+
+        export type HeaderCompositeType = (
+            | 'Default'
         )
     }
 }

@@ -39,7 +39,7 @@ UploaderMock.argTypes = {
     },
     acceptList: {
         control: {
-            type: 'select',
+            type: 'multi-select',
             options: [
                 'PDF',
                 'Image',
@@ -49,8 +49,9 @@ UploaderMock.argTypes = {
                 'PowerPoint',
                 'Excel',
                 'Text',
+                'All'
             ],
         },
-        defaultValue: '',
+        defaultValue: [],
     },
 }

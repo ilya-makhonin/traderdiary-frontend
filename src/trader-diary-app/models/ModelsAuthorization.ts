@@ -14,7 +14,6 @@ import { State } from 'trader-diary-app'
 export const initialState = {
     get state(): State.IAuthorizationState {
         return {
-
             /* START - Reducer Authorization default state values for additional fields. */
             inputLogin: defaultValues.string,
             inputPassword: defaultValues.string,

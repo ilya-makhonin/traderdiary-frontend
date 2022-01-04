@@ -32,6 +32,10 @@ const IconImages = {
     Quotes: {
         lightBlue: require('./Images/lightblue_quotes.png'),
     },
+
+    Logout: {
+        blue: require('./Images/blue_logout.png')
+    },
 }
 
 const getIconByType = (type: Enums.IconType): string => {
@@ -50,6 +54,8 @@ const getIconByType = (type: Enums.IconType): string => {
             return IconImages.LoginCorner.white
         case 'LightBlueQuotes':
             return IconImages.Quotes.lightBlue
+        case 'BlueLogout':
+            return IconImages.Logout.blue
         default:
             throw new Error('Error icon type!')
     }
@@ -75,6 +81,8 @@ const getIconSize = (size: Enums.IconSizeType, classes: any): string => {
             return classes.logo
         case 'LoginQuotes':
             return classes.loginQuotes
+        case 'Logout':
+            return classes.logout
         default:
             throw new Error('Error icon size type!')
     }

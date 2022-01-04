@@ -10,6 +10,7 @@ const Styles = createUseStyles({
         outline: 'none',
         padding: 0,
         margin: 0,
+        cursor: 'pointer',
     },
 
     fullWidth: {
@@ -20,6 +21,7 @@ const Styles = createUseStyles({
         border: `1px solid ${ColorsPlatform.getColorsByType('Black')}`,
         boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
         outline: 'none',
+        cursor: 'pointer',
     },
 
     fullWidthSlim: {
@@ -30,6 +32,7 @@ const Styles = createUseStyles({
         boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
         border: 'none',
         outline: 'none',
+        cursor: 'pointer',
     },
 
     icon: {
@@ -38,6 +41,22 @@ const Styles = createUseStyles({
         outline: 'none',
         padding: 0,
         margin: 0,
+        cursor: 'pointer',
+    },
+
+    logout: {
+        background: 'transparent',
+        display: 'flex',
+        alignItems: 'center',
+        border: 'none',
+        outline: 'none',
+        padding: 0,
+        margin: 0,
+        cursor: 'pointer',
+    },
+
+    iconLogout: {
+        marginRight: 7,
     },
     /** Base styles -END */
 })
