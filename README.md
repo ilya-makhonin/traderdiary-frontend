@@ -22,3 +22,5 @@ HOST='host'
 ENV=production
 ```
 ENV может быть равно production, или development, или testing. Если данное поле не указано то выставляется значение production
+
+https://www.figma.com/file/YxamfGBAVf2mD7Z8IWbAIG/%D0%94%D0%BD%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA-%D1%82%D1%80%D0%B5%D0%B9%D0%B4%D0%B5%D1%80%D0%B0?node-id=50%3A1805
