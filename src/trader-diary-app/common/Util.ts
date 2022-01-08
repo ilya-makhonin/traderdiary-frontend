@@ -189,3 +189,15 @@ export const getAcceptTypeListByType = (acceptList?: Enums.AcceptUploaderType[])
 
     return MimeType.replace(/.$/, '')
 }
+
+export const getImageSrcFromBlob = (blobData: BufferSource | Blob | string, type: string): string => {
+    const blob = new Blob(
+        [ blobData ],
+        { type: `image/${type}`}
+    )
+
+    const urlCreator = window.URL || window.webkitURL
+    const imageUrl = urlCreator.createObjectURL(blob)
+
+    return imageUrl
+}

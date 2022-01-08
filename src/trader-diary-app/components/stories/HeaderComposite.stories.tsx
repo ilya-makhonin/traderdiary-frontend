@@ -1,6 +1,7 @@
 import React from 'react'
 
 import HeaderComposite from '../composite/HeaderComposite/HeaderComposite'
+import { linkContact } from '../../modules/Routes'
 
 import { Models } from 'trader-diary-models'
 
@@ -33,35 +34,29 @@ HeaderCompositeMock.args = {
         {
             title: 'Main',
             path: '/',
-            isSelected: true,
         },
         {
             title: 'Notice',
-            path: '/',
-            isSelected: false,
+            path: 'n',
         },
         {
             title: 'Library',
-            path: '/',
-            isSelected: false,
+            path: '/l',
         },
         {
             title: 'Goal',
-            path: '/',
-            isSelected: false,
+            path: '/g',
         },
         {
             title: 'Statistic',
-            path: '/',
-            isSelected: false,
+            path: '/s',
         },
         {
             title: 'Watch list',
-            path: '/',
-            isSelected: false,
+            path: '/w',
         },
     ],
-    connectPath: '',
+    connectLink: linkContact,
     performLogout: () => null,
 }
 

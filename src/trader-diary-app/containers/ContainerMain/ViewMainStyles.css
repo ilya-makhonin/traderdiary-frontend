@@ -1,0 +1,126 @@
+.MainContainer {
+    width: 100%;
+    max-width: 1920px;
+    min-width: 1500px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.MainHeaderContainer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 25px;
+}
+
+.MainHeaderLogo {
+    padding-left: 83px;
+}
+
+.MainHeaderControl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.MainHeaderContact {
+    margin-right: 55px;
+}
+
+.MainHeaderLogout {
+    padding-right: 67px;
+}
+
+.MainContentContainer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.MainBillListContainer {
+    width: 26%;
+    box-sizing: border-box;
+    padding-left: 80px;
+}
+
+.MainBillListTitle {
+    display: flex;
+    align-items: center;
+    margin-bottom: 53px;
+}
+
+.MainBillListAddBill {
+    width: 33px;
+    height: 33px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #F9F9F9;
+    box-shadow: 4px 3px 4px rgba(0, 0, 0, 0.25);
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.MainGoalContainer {
+    width: 48%;
+}
+
+.MainGoalTitleContainer {
+    margin-bottom: 50px;
+}
+
+.MainGoalTitle {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.MainGoalDescription {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.MainGoalIcon {
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    padding: 0;
+    margin: 0;
+}
+
+.MainNavigationContainer {
+    width: 26%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.MainNavigationListContainer {
+    width: 234px;
+    min-width: 160px;
+}
+
+.MainFooterContainer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 70px;
+}
+
+.MainFooterArchive {
+    padding-left: 80px;
+}
+
+.MainFooterFaq {
+    padding-right: 80px;
+}

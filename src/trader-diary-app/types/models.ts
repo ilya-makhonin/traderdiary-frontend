@@ -36,9 +36,26 @@ declare module 'trader-diary-models' {
             phase: Enums.StatusType,
             error: IError | null,
             date: Date | null,
-            data: T,
+            data: T | null,
         }
         /** Service wrapper interfaces - END */
+
+        /** Navigation interfaces - START */
+        export interface ILinkItem {
+            title: string,
+            path: string,
+        }
+
+        export interface IRouteItem {
+            path: string,
+            Component: React.ReactElement<Element>,
+        }
+
+        export interface IRouteBillItem {
+            path: string,
+            getBillPage: () => React.ReactElement<Element>,
+        }
+        /** Navigation interfaces - END */
 
         /** GlobalUtil interfaces - START */
         export interface IOptionsCookie {
@@ -143,9 +160,9 @@ declare module 'trader-diary-models' {
             onClick: () => void,
         }
 
-        export interface INavigateButtonProps extends Omit<IButtonProps, 'onClick'> {
+        export interface INavigateButtonProps extends Omit<Omit<IButtonProps, 'onClick'>, 'type'> {
             type: Enums.NavigateButtonType,
-            isSelected: boolean,
+            isSelected?: boolean,
         }
 
         export interface IInputProps {
@@ -179,19 +196,23 @@ declare module 'trader-diary-models' {
             onSubmit: (formData: FormData) => void,
             acceptList?: Enums.AcceptUploaderType[],
         }
+
+        export interface IListProps {
+            type: Enums.ListType,
+            dataList: ILinkItem[],
+        }
+
+        export interface IPointProps {
+            type: Enums.PointType,
+            colorType: Enums.ColorType,
+        }
         /** Components interfaces - END */
 
         /** Composite interfaces - START */
-        export interface IHeaderCompositeSectionItem {
-            title: string,
-            path: string,
-            isSelected: boolean,
-        }
-
         export interface IHeaderCompositeProps {
             type: Enums.HeaderCompositeType,
-            sectionList: IHeaderCompositeSectionItem[],
-            connectPath: string,
+            sectionList: ILinkItem[],
+            connectLink: ILinkItem,
             performLogout: () => void,
         }
         /** Composite interfaces - END */
@@ -205,6 +226,12 @@ declare module 'trader-diary-models' {
         export interface ISprinklerResponse {
             // FIXME - hide tslint error
             [key: string]: string,
+        }
+
+        export interface IMainResponse {
+            mainGoal: string,
+            billList: ILinkItem[],
+            image: string,
         }
         /** Models - END */
     }

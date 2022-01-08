@@ -24,7 +24,10 @@ declare module 'trader-diary-app' {
         }
 
         export interface IMainState {
-
+            inputMainGoal: string,
+            inputNewBillName: string,
+            inputMainImage: File | string | null,
+            main: Models.IServiceResponse<Models.IMainResponse | null>,
         }
 
         export interface IRootState {
@@ -56,8 +59,14 @@ declare module 'trader-diary-app' {
     export const Input: React.FunctionComponent<Models.IInputProps>
     export type Input = React.FunctionComponent<Models.IInputProps>
 
+    export const List: React.FunctionComponent<Models.IListProps>
+    export type List = React.FunctionComponent<Models.IListProps>
+
     export const Loader: React.FunctionComponent<Models.ILoaderProps>
     export type Loader = React.FunctionComponent<Models.ILoaderProps>
+
+    export const Point: React.FunctionComponent<Models.IPointProps>
+    export type Point = React.FunctionComponent<Models.IPointProps>
 
     export const Switcher: React.FunctionComponent<Models.ISwitcherProps>
     export type Switcher = React.FunctionComponent<Models.ISwitcherProps>

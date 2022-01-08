@@ -8,7 +8,7 @@ import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
 
 const host: string = process.env.HOST || 'http://194.32.77.67'
-const port: string = '5010'
+const port: string = process.env.PORT || '5010'
 
 const Config: Models.IConfig = {
     getEnveroment(): Enums.EnveromentType {

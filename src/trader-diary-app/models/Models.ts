@@ -142,6 +142,12 @@ export class DefaultValues {
         'Default'
     ]
 
+    MainResponse: Models.IMainResponse = {
+        mainGoal: '',
+        billList: [],
+        image: '',
+    }
+
     /** Models - END */
 }
 

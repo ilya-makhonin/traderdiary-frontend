@@ -59,6 +59,7 @@ declare module 'trader-diary-enums' {
             | 'WhiteLoginCorner'
             | 'LightBlueQuotes'
             | 'BlueLogout'
+            | 'BluePlus'
         )
 
         export type IconSizeType = (
@@ -87,6 +88,7 @@ declare module 'trader-diary-enums' {
         )
 
         export type TextSizeType = (
+            | 'XXLarge'
             | 'Extra'
             | 'H1'
             | 'H2'
@@ -126,6 +128,8 @@ declare module 'trader-diary-enums' {
 
         export type NavigateButtonType = (
             | 'Default'
+            | 'Big'
+            | 'Small'
         )
 
         export type InputType = (
@@ -164,6 +168,15 @@ declare module 'trader-diary-enums' {
 
         export type HeaderCompositeType = (
             | 'Default'
+        )
+
+        export type ListType = (
+            | 'NavigationHeader'
+            | 'NavigationList'
+        )
+
+        export type PointType = (
+            | 'Small'
         )
     }
 }

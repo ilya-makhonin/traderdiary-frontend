@@ -6,6 +6,7 @@ import {
     NavigateButton,
 } from 'trader-diary-app'
 
+import { List } from 'trader-diary-app'
 import { Models } from 'trader-diary-models'
 
 import {
@@ -18,7 +19,7 @@ const HeaderComposite: React.FunctionComponent<Models.IHeaderCompositeProps> = (
     const classes = HeaderCompositeStyles()
 
     return (
-        <div className={classes.container}>
+        <header className={classes.container}>
             <div className={classes.logo}>
                 <Link to={'/'}>
                     <Icon
@@ -27,41 +28,19 @@ const HeaderComposite: React.FunctionComponent<Models.IHeaderCompositeProps> = (
                     />
                 </Link>
             </div>
-            <div className={classes.sectionList}>
-                {
-                    props.sectionList.map((value: Models.IHeaderCompositeSectionItem, index: number) => {
-                        const strData = JSON.stringify(value)
-
-                        return (
-                            <div className={classes.sectionItem}>
-                                <Link
-                                    to={value.path}
-                                    key={`HeaderComposite-SectionItem-Link-${strData}-${index}`}
-                                >
-                                    <NavigateButton
-                                        type={'Default'}
-                                        isEnabled={true}
-                                        isLoading={false}
-                                        isSelected={value.isSelected}
-                                        key={`HeaderComposite-SectionItem-NavigateButton-${strData}-${index}`}
-                                    >
-                                        { value.title }
-                                    </NavigateButton>
-                                </Link>
-                            </div>
-                        )
-                    })
-                }
-            </div>
+            <List
+                type={'NavigationHeader'}
+                dataList={props.sectionList}
+            />
             <div className={classes.rightControls}>
-                <Link to={props.connectPath}>
+                <Link to={props.connectLink.path}>
                     <NavigateButton
                         type={'Default'}
                         isEnabled={true}
                         isLoading={false}
                         isSelected={false}
                     >
-                        Обратная связь
+                        { props.connectLink.title }
                     </NavigateButton>
                 </Link>
                 <div className={classes.logout}>
@@ -75,7 +54,7 @@ const HeaderComposite: React.FunctionComponent<Models.IHeaderCompositeProps> = (
                     </Button>
                 </div>
             </div>
-        </div>
+        </header>
     )
 }
 

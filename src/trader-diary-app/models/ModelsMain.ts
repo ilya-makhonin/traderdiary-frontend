@@ -15,10 +15,16 @@ export const initialState = {
     get state(): State.IMainState {
         return {
             /* START - Reducer Main default state values for additional fields. */
-
+            inputMainGoal: defaultValues.string,
+            inputNewBillName: defaultValues.string,
+            inputMainImage: null,
+            main: defaultValues.ServiceStatus,
             /* END - Reducer Main default state values for additional fields. */
         }
     }
 }
 
+export type IPerformInputMainGoal = (goal: string) => void
+export type IPerformInputNewBillName = (billName: string) => void
+export type IPerformInputMainImage = (image: File | string) => void
 export type IPerformContainerInit = () => void

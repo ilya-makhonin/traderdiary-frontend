@@ -36,6 +36,10 @@ const IconImages = {
     Logout: {
         blue: require('./Images/blue_logout.png')
     },
+
+    Plus: {
+        blue: require('./Images/blue_plus.png')
+    },
 }
 
 const getIconByType = (type: Enums.IconType): string => {
@@ -56,6 +60,8 @@ const getIconByType = (type: Enums.IconType): string => {
             return IconImages.Quotes.lightBlue
         case 'BlueLogout':
             return IconImages.Logout.blue
+        case 'BluePlus':
+            return IconImages.Plus.blue
         default:
             throw new Error('Error icon type!')
     }

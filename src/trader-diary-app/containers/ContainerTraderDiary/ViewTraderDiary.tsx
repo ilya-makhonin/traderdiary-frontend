@@ -10,10 +10,9 @@ import { connect } from 'react-redux'
 import {
     Config,
     GlobalUtil,
-
-    Button,
-    Icon,
 } from 'trader-diary-app'
+
+import { Models } from 'trader-diary-models'
 
 import {
     mapStateToProps,
@@ -23,10 +22,14 @@ import {
 } from './TraderDiaryConnection'
 
 import {
-    Link,
     Route,
     Routes,
 } from 'react-router-dom'
+
+import {
+    allRouteList,
+    routeBill,
+} from '../../modules/Routes'
 
 import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
 
@@ -41,22 +44,17 @@ const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
     return (
         <div>
             <Routes>
-                <Route path="/other" element={
-                    <Button
-                        type={'Icon'}
-                        isEnabled
-                        isLoading
-                        onClick={() => null}
-                    >
-                       <Icon
-                           type={'CheckboxOn'}
-                           size={'Large'}
-                       />
-                    </Button>
-                } />
-                <Route path="/" element={<div>
-                    <button onClick={() => props.performSignOut()}>Sign Out</button>
-                </div>} />
+                {
+                    allRouteList.map((item: Models.IRouteItem, index: number) => {
+                        return (
+                            <Route
+                                path={item.path}
+                                element={item.Component}
+                                key={`ViewTraderDiary-Route-Path[${item.path}]-${index}`}
+                            />
+                        )
+                    })
+                }
             </Routes>
             <FooterMirasCopyright />
         </div>

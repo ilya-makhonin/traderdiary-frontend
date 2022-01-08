@@ -36,6 +36,9 @@ const Styles = createUseStyles({
     },
 
     icon: {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
         background: 'transparent',
         border: 'none',
         outline: 'none',

@@ -6,6 +6,11 @@ import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
 
 import { ErrorResponse } from 'trader-diary-schemes'
+import { defaultValues } from '../models/Models'
+
+export const ConverterMain = (data: any): Models.IMainResponse => {
+    return defaultValues.MainResponse
+}
 
 export const ConverterError = (data: ErrorResponse.IError): Models.IError  => {
     let message: string = ''

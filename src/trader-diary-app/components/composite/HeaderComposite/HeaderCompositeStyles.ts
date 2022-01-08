@@ -20,15 +20,6 @@ const Styles = createUseStyles({
         paddingLeft: 80,
     },
 
-    sectionList: {
-        display: 'flex',
-        alignItems: 'center',
-    },
-
-    sectionItem: {
-        margin: '0 37px',
-    },
-
     rightControls: {
         display: 'flex',
         alignItems: 'center',
