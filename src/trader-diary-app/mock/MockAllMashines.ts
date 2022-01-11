@@ -6,7 +6,7 @@
 
 import { Models } from 'trader-diary-models'
 
-import { defaultValues } from '../models/Models'
+import { defaultValues } from '../common/DefaultValues'
 
 import { Config } from 'trader-diary-app'
 

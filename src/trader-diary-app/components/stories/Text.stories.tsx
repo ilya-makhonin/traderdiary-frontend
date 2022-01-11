@@ -2,7 +2,7 @@ import React from 'react'
 
 import { Enums } from 'trader-diary-enums'
 
-import { defaultValues } from '../../models/Models'
+import { defaultValues } from '../../common/DefaultValues'
 import Text from '../shared/Text/Text'
 
 export default { title: 'Text' }

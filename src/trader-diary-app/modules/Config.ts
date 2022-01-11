@@ -8,7 +8,7 @@ import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
 
 const host: string = process.env.HOST || 'http://194.32.77.67'
-const port: string = '5010'
+const port: string = process.env.PORT || '5010'
 
 const Config: Models.IConfig = {
     getEnveroment(): Enums.EnveromentType {
@@ -18,9 +18,8 @@ const Config: Models.IConfig = {
                 : process.env.ENV.toLowerCase() === 'testing'
                    ? 'Testing'
                    : 'Development'
-            : 'Production'
+            : 'Development'
 
-        return 'Development'
         return enveroment
     },
 
@@ -42,11 +41,16 @@ const Config: Models.IConfig = {
 
     getIsMockEnabled(): Models.IMockEnabled {
         const enveroment: Enums.EnveromentType = this.getEnveroment()
+        const isEnabledMock: boolean = enveroment === 'Development'
 
         return {
-            // return object
-            isEnabledAllMashinesMock: true,
-            isEnabledAuthorizationMock: true,
+            isEnabledAllMashinesMock: isEnabledMock,
+            isEnabledAuthorizationMock: isEnabledMock,
+            isEnabledMainMock: isEnabledMock,
+            isEnabledNoteMock: isEnabledMock,
+            isEnabledLibraryMock: isEnabledMock,
+            isEnabledGoalMock: isEnabledMock,
+            isEnabledWatchMock: isEnabledMock,
         }
     }
 }

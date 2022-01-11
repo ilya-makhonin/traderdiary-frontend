@@ -4,7 +4,7 @@ import { Enums } from 'trader-diary-enums'
 
 import Loader from '../shared/Loader/Loader'
 
-import { defaultValues } from '../../models/Models'
+import { defaultValues } from '../../common/DefaultValues'
 
 export default { title: 'Loader' }
 

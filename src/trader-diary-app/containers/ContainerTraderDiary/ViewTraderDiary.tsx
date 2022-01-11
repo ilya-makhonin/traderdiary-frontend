@@ -10,10 +10,9 @@ import { connect } from 'react-redux'
 import {
     Config,
     GlobalUtil,
-
-    Button,
-    Icon,
 } from 'trader-diary-app'
+
+import { Models } from 'trader-diary-models'
 
 import {
     mapStateToProps,
@@ -23,18 +22,18 @@ import {
 } from './TraderDiaryConnection'
 
 import {
-    Link,
     Route,
     Routes,
-
 } from 'react-router-dom'
+
+import {
+    allRouteList,
+} from '../../modules/Routes'
 
 import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
 
 // Only for prototype
 import { FooterMirasCopyright } from '../shared/Copyright/Copyright'
-
-// import TextEditor from '../../components/shared/TextEditor/TextEditor'
 
 const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
     if (!props.inputAuthorization) {
@@ -44,22 +43,17 @@ const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
     return (
         <div>
             <Routes>
-                <Route path="/other" element={
-                    <Button
-                        type={'Icon'}
-                        isEnabled
-                        isLoading
-                        onClick={() => null}
-                    >
-                       <Icon
-                           type={'CheckboxOn'}
-                           size={'Large'}
-                       />
-                    </Button>
-                } />
-                <Route path="/" element={<div>
-                    <button onClick={() => props.performSignOut()}>Sign Out</button>
-                </div>} />
+                {
+                    allRouteList.map((item: Models.IRouteItem, index: number) => {
+                        return (
+                            <Route
+                                path={item.path}
+                                element={item.getComponent()}
+                                key={`ViewTraderDiary-Route-Path[${item.path}]-${index}`}
+                            />
+                        )
+                    })
+                }
             </Routes>
             <FooterMirasCopyright />
         </div>
@@ -80,7 +74,6 @@ class ContainerTraderDiary extends React.PureComponent<IProps> {
     }
 
     render() {
-        // return <TextEditor type={'Default'} onExport={(value) => console.log(value)} />
         return renderContainerByRoute(this.props)
     }
 

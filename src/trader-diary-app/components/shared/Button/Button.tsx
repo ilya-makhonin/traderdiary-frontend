@@ -1,7 +1,10 @@
 import React from 'react'
 import classNames from 'classnames'
 
-import { Text } from 'trader-diary-app'
+import {
+    Icon,
+    Text,
+} from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
 
@@ -21,7 +24,7 @@ const renderDefault = (props: Models.IButtonProps): React.ReactElement<Models.IB
         >
             <Text
                 type={'Roboto'}
-                sizeType={'Description'}
+                sizeType={'SubTitle'}
                 weightType={'Regular'}
                 color={'Denim'}
                 whiteSpace={'Normal'}
@@ -102,6 +105,38 @@ const renderIcon = (props: Models.IButtonProps): React.ReactElement<Models.IButt
     )
 }
 
+const renderLogout = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
+    const classes = ButtonStyles()
+
+    return (
+        <button
+            className={classes.logout}
+            onClick={
+                (!props.isEnabled || props.isLoading)
+                    ? () => null
+                    : props.onClick
+            }
+        >
+            <div className={classes.iconLogout}>
+                <Icon
+                    type={'BlueLogout'}
+                    size={'Logout'}
+                />
+            </div>
+            <Text
+                type={'Roboto'}
+                sizeType={'SubTitle'}
+                weightType={'Regular'}
+                color={'Denim'}
+                whiteSpace={'Normal'}
+                align={'Center'}
+            >
+                { props.children }
+            </Text>
+        </button>
+    )
+}
+
 const Button: React.FunctionComponent<Models.IButtonProps> = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
     switch (props.type) {
         case 'Default': {
@@ -131,6 +166,12 @@ const Button: React.FunctionComponent<Models.IButtonProps> = (props: Models.IBut
                 return <div />
             }
             return renderIcon(props)
+        }
+        case 'Logout': {
+            if (typeof props.children !== 'string') {
+                return <div />
+            }
+            return renderLogout(props)
         }
         default:
             if (typeof props.children !== 'string') {
