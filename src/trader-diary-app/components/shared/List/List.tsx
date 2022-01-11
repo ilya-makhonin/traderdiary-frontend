@@ -31,7 +31,7 @@ const renderNavigationHeader = (props: Models.IListProps): React.ReactElement<Mo
                                         type={'Default'}
                                         isEnabled={true}
                                         isLoading={false}
-                                        isSelected={window.location.pathname.slice(1) === value.path}
+                                        isSelected={window.location.pathname === value.path}
                                         key={`List-SectionItem-NavigateButton-${strData}-${index}`}
                                     >
                                         { value.title }

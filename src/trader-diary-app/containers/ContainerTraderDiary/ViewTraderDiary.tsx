@@ -28,7 +28,6 @@ import {
 
 import {
     allRouteList,
-    routeBill,
 } from '../../modules/Routes'
 
 import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
@@ -49,7 +48,7 @@ const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
                         return (
                             <Route
                                 path={item.path}
-                                element={item.Component}
+                                element={item.getComponent()}
                                 key={`ViewTraderDiary-Route-Path[${item.path}]-${index}`}
                             />
                         )

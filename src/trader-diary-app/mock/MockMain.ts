@@ -6,13 +6,15 @@
 
 import { Models } from 'trader-diary-models'
 
-import { defaultValues } from '../models/Models'
+import { defaultValues } from '../common/DefaultValues'
+
+import { mainData } from './DataMock'
 
 import { Config } from 'trader-diary-app'
 
 const isDev: boolean = Config.getIsDevelopmentMode()
 
-const callGetSprinklerTimeout: number = 200
+const callGetMainTimeout: number = 200
 
 export const callGetMain = (
     success: (response: Models.IResponseData<Models.IMainResponse>) => void,
@@ -20,30 +22,9 @@ export const callGetMain = (
 ): void => {
 
     let mockData: Models.IMainResponse = {
-        mainGoal: 'К Марту 2024 купить дом у воды. Площадь не менее 260кв. 2 этажа, в холле “второй свет”',
-        billList: [
-            {
-                title: 'Основной',
-                path: 'bill/1',
-            },
-            {
-                title: 'ИИС',
-                path: 'bill/2',
-            },
-            {
-                title: 'LI Auto',
-                path: 'bill/3',
-            },
-            {
-                title: 'Резервный',
-                path: 'bill/4',
-            },
-            {
-                title: 'EUR',
-                path: 'bill/5',
-            },
-        ],
-        image: require('./resource/image.png').default,
+        mainGoal: mainData.goal,
+        billList: mainData.billList,
+        image: mainData.image,
     }
     let mockErrorData: Models.IError = { ...defaultValues.Error }
     let isMockError: boolean = false
@@ -57,5 +38,5 @@ export const callGetMain = (
         } else {
             failure(mockErrorData)
         }
-    }, isDev ? callGetSprinklerTimeout : Math.random() * (500) + 500)
+    }, isDev ? callGetMainTimeout : Math.random() * (500) + 500)
 }

@@ -4,7 +4,7 @@
  * @author Makhonin I.V.
  */
 
-import {defaultValues} from './Models'
+import {defaultValues} from '../common/DefaultValues'
 
 import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
@@ -27,4 +27,5 @@ export const initialState = {
 export type IPerformInputMainGoal = (goal: string) => void
 export type IPerformInputNewBillName = (billName: string) => void
 export type IPerformInputMainImage = (image: File | string) => void
+export type ICallGetMain = () => void
 export type IPerformContainerInit = () => void

@@ -16,6 +16,14 @@ import Text from './components/shared/Text/Text'
 import TextEditor from './components/shared/TextEditor/TextEditor'
 import Uploader from './components/shared/Uploader/Uploader'
 
+import HeaderComposite from './components/composite/HeaderComposite/HeaderComposite'
+
+import ContainerNote from './containers/ContainerNote/ViewNote'
+import ContainerLibrary from './containers/ContainerLibrary/ViewLibrary'
+import ContainerGoal from './containers/ContainerGoal/ViewGoal'
+import ContainerWatch from './containers/ContainerWatch/ViewWatch'
+import ContainerMain from './containers/ContainerMain/ViewMain'
+import ContainerPage from './containers/shared/Page/Page'
 import ContainerTraderDiary from './containers/ContainerTraderDiary/ViewTraderDiary'
 
 export {
@@ -37,5 +45,13 @@ export {
     TextEditor,
     Uploader,
 
+    HeaderComposite,
+
+    ContainerNote,
+    ContainerLibrary,
+    ContainerGoal,
+    ContainerWatch,
+    ContainerMain,
+    ContainerPage,
     ContainerTraderDiary,
 }

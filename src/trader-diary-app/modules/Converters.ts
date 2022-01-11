@@ -6,10 +6,26 @@ import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
 
 import { ErrorResponse } from 'trader-diary-schemes'
-import { defaultValues } from '../models/Models'
+import { defaultValues } from '../common/DefaultValues'
 
 export const ConverterMain = (data: any): Models.IMainResponse => {
     return defaultValues.MainResponse
+}
+
+export const ConverterNote = (data: any): Models.INoteResponse => {
+    return defaultValues.NoteResponse
+}
+
+export const ConverterLibrary = (data: any): Models.ILibraryResponse => {
+    return defaultValues.LibraryResponse
+}
+
+export const ConverterGoal = (data: any): Models.IGoalResponse => {
+    return defaultValues.GoalResponse
+}
+
+export const ConverterWatch = (data: any): Models.IWatchResponse => {
+    return defaultValues.WatchResponse
 }
 
 export const ConverterError = (data: ErrorResponse.IError): Models.IError  => {

@@ -13,7 +13,7 @@ import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
 import { State } from 'trader-diary-app'
 
-import { defaultValues } from '../../models/Models'
+import { defaultValues } from '../../common/DefaultValues'
 
 import * as Converters from '../../modules/Converters'
 
@@ -71,16 +71,16 @@ export const performInputNewBillName = (newBill: string) => (dispatch: Function,
 
 }
 
-export const performCallGetMain = () => (dispatch: Function, getState: () => State.IRootState): void => {
+export const callGetMain = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)
 
-    /* START - Container Main thunk performCallGetMain before execute code. */
-    /* END - Container Main thunk performCallGetMain before execute code. */
+    /* START - Container Main thunk callGetMain before execute code. */
+    /* END - Container Main thunk callGetMain before execute code. */
 
-    dispatch(actionMain.performCallGetMain())
+    dispatch(actionMain.callGetMain())
 
-    /* START - Container Main thunk performCallGetMain after execute code. */
+    /* START - Container Main thunk callGetMain after execute code. */
     util.call<any, Models.IMainResponse>(
         'GET',
         {},
@@ -90,7 +90,7 @@ export const performCallGetMain = () => (dispatch: Function, getState: () => Sta
         Converters.ConverterMain,
         isMockEnabled ? MainMock.callGetMain : null,
         (response: Models.IResponseData<Models.IMainResponse>) => {
-            dispatch(actionMain.performCallGetMainSuccess(response.data))
+            dispatch(actionMain.callGetMainSuccess(response.data))
 
             {
                 dispatch(performInputMainGoal(response.data.mainGoal))
@@ -98,10 +98,10 @@ export const performCallGetMain = () => (dispatch: Function, getState: () => Sta
             }
         },
         (error: Models.IError) => {
-            dispatch(actionMain.performCallGetMainFailure(error))
+            dispatch(actionMain.callGetMainFailure(error))
         },
     )
-    /* END - Container Main thunk performCallGetMain after execute code. */
+    /* END - Container Main thunk callGetMain after execute code. */
 
 }
 
@@ -116,7 +116,7 @@ export const performContainerInit = () => (dispatch: Function, getState: () => S
 
     /* START - Container Main thunk performContainerInit after execute code. */
     {
-        dispatch(performCallGetMain())
+        dispatch(callGetMain())
     }
     /* END - Container Main thunk performContainerInit after execute code. */
 

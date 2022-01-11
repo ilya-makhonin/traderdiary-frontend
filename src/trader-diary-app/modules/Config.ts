@@ -47,6 +47,10 @@ const Config: Models.IConfig = {
             isEnabledAllMashinesMock: isEnabledMock,
             isEnabledAuthorizationMock: isEnabledMock,
             isEnabledMainMock: isEnabledMock,
+            isEnabledNoteMock: isEnabledMock,
+            isEnabledLibraryMock: isEnabledMock,
+            isEnabledGoalMock: isEnabledMock,
+            isEnabledWatchMock: isEnabledMock,
         }
     }
 }

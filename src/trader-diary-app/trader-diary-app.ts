@@ -12,32 +12,62 @@ declare module 'trader-diary-app' {
     import Schemes from 'trader-diary-schemes'
 
     export namespace State {
-        export interface IAllMashinesState {
+        interface IAllMashinesState {
             // FIXME - hide tslint error
             test: string,
         }
 
-        export interface IAuthorizationState {
+        interface IAuthorizationState {
             inputLogin: string,
             inputPassword: string,
             inputAuthorization: boolean,
         }
 
-        export interface IMainState {
+        interface IMainState {
             inputMainGoal: string,
             inputNewBillName: string,
             inputMainImage: File | string | null,
             main: Models.IServiceResponse<Models.IMainResponse | null>,
         }
 
-        export interface IRootState {
+        interface INoteState {
+            note: Models.IServiceResponse<Models.INoteResponse | null>,
+        }
+
+        interface ILibraryState {
+            library: Models.IServiceResponse<Models.ILibraryResponse | null>,
+        }
+
+        interface IGoalState {
+            goal: Models.IServiceResponse<Models.IGoalResponse | null>,
+        }
+
+        interface IWatchState {
+            watch: Models.IServiceResponse<Models.IWatchResponse | null>,
+        }
+
+        interface IRootState {
             reducerAllMashines: IAllMashinesState,
             reducerAuthorization: IAuthorizationState,
             reducerMain: IMainState,
+            reducerNote: INoteState,
+            reducerLibrary: ILibraryState,
+            reducerGoal: IGoalState,
+            reducerWatch: IWatchState,
         }
     }
 
-    export class ContainerTraderDiary extends React.PureComponent<any, any> {}
+    interface IContainerProps {
+        containerName: string,
+    }
+
+    export class ContainerNote extends React.PureComponent<IContainerProps> {}
+    export class ContainerLibrary extends React.PureComponent<IContainerProps> {}
+    export class ContainerGoal extends React.PureComponent<IContainerProps> {}
+    export class ContainerWatch extends React.PureComponent<IContainerProps> {}
+    export class ContainerMain extends React.PureComponent<IContainerProps> {}
+    export class ContainerPage extends React.PureComponent<Models.IContainerPageProps> {}
+    export class ContainerTraderDiary extends React.PureComponent<IContainerProps> {}
 
     export const Config: Models.IConfig
     export const GlobalUtil: Models.IGlobalUtil
@@ -76,4 +106,7 @@ declare module 'trader-diary-app' {
 
     export const TextEditor: React.FunctionComponent<Models.ITextEditorProps>
     export type TextEditor = React.FunctionComponent<Models.ITextEditorProps>
+
+    export const HeaderComposite: React.FunctionComponent<Models.IHeaderCompositeProps>
+    export type HeaderComposite = React.FunctionComponent<Models.IHeaderCompositeProps>
 }

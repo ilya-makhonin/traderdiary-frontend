@@ -13,7 +13,7 @@ import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
 import { State } from 'trader-diary-app'
 
-import { defaultValues } from '../../models/Models'
+import { defaultValues } from '../../common/DefaultValues'
 
 import * as Converters from '../../modules/Converters'
 

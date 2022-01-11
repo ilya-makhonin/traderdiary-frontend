@@ -13,6 +13,7 @@ interface IStateProps extends State.IMainState {
 }
 
 export interface IDispatchProps {
+    callGetMain: ModelsMain.ICallGetMain,
     performInputMainGoal: ModelsMain.IPerformInputMainGoal,
     performInputMainImage: ModelsMain.IPerformInputMainImage,
     performInputNewBillName: ModelsMain.IPerformInputNewBillName,
@@ -40,6 +41,9 @@ export const mapStateToProps = (state: State.IRootState): IStateProps => {
 
 export const mapDispatchToProps = (dispatch: CallableFunction): IDispatchProps => {
     return {
+        callGetMain: (): void => {
+            dispatch(ThunkMain.callGetMain())
+        },
         performInputMainGoal: (goal: string): void => {
             dispatch(ThunkMain.performInputMainGoal(goal))
         },

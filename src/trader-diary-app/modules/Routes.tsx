@@ -1,21 +1,23 @@
 import React from 'react'
 
+import {
+    ContainerMain,
+    ContainerPage,
+} from 'trader-diary-app'
 import { Models } from 'trader-diary-models'
-
-import Main from '../containers/ContainerMain/ViewMain'
 
 // App Path - START
 const pathMain = '/'
-const pathContanct = 'contact'
-const pathArchive = 'archive'
-const pathFaq = 'faq'
-const pathSettings = 'settings'
-const pathBill = 'bill/:billid'
-const pathNote = 'note'
-const pathGoal = 'goal'
-const pathLibrary = 'library'
-const pathWatchList = 'watch'
-const pathStatistic = 'statistic'
+const pathContanct = '/contact'
+const pathArchive = '/archive'
+const pathFaq = '/faq'
+const pathSettings = '/settings'
+const pathBill = '/bill/:billid'
+const pathNote = '/note'
+const pathGoal = '/goal'
+const pathLibrary = '/library'
+const pathWatchList = '/watch'
+const pathStatistic = '/statistic'
 // App Path - END
 
 // App Link - START
@@ -96,59 +98,54 @@ export const allLinkList = (billTitleList: string[]): Models.ILinkItem[] => [
 // App Route - START
 export const routeMain: Models.IRouteItem = {
     path: pathMain,
-    Component: <Main containerName={'ContainerMain'} />
+    getComponent: () => <ContainerMain containerName={'ContainerMain'} />
 }
 
 export const routeContact: Models.IRouteItem = {
     path: pathContanct,
-    Component: <div></div>
+    getComponent: () => <div></div>
 }
 
 export const routeArchive: Models.IRouteItem = {
     path: pathArchive,
-    Component: <div></div>
+    getComponent: () => <div></div>
 }
 
 export const routeFaq: Models.IRouteItem = {
     path: pathFaq,
-    Component: <div></div>,
+    getComponent: () => <div></div>,
 }
 
 export const routeSettings: Models.IRouteItem = {
     path: pathSettings,
-    Component: <div></div>,
+    getComponent: () => <div></div>,
 }
 
 export const routeBill: Models.IRouteItem = {
     path: pathBill,
-    Component: <div></div>,
+    getComponent: () => <div></div>,
 }
-
-// export const routeBill: Models.IRouteBillItem = {
-//     path: 'bill/:billid',
-//     getBillPage: () => <div></div>,
-// }
 
 export const pageRouteList: Models.IRouteItem[] = [
     {
         path: pathNote,
-        Component: <div></div>,
+        getComponent: () => <ContainerPage type={'Note'} />,
     },
     {
         path: pathGoal,
-        Component: <div></div>,
+        getComponent: () => <ContainerPage type={'Goal'} />,
     },
     {
         path: pathLibrary,
-        Component: <div></div>,
+        getComponent: () => <ContainerPage type={'Library'} />,
     },
     {
         path: pathWatchList,
-        Component: <div></div>,
+        getComponent: () => <ContainerPage type={'Watch'} />,
     },
     {
         path: pathStatistic,
-        Component: <div></div>,
+        getComponent: () => <ContainerPage type={'Statistic'} />,
     },
 ]
 

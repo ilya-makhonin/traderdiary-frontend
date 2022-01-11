@@ -4,7 +4,7 @@
  * @author Makhonin I.V.
  */
 
-import {defaultValues} from './Models'
+import {defaultValues} from '../common/DefaultValues'
 
 import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'

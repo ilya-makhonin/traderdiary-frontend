@@ -1,17 +1,17 @@
 declare module 'trader-diary-enums' {
     export namespace Enums {
-        export type RequestMethodType = (
+        type RequestMethodType = (
             | 'GET'
             | 'POST'
             | 'DELETE'
         )
 
-        export type OffsetDirectionType = (
+        type OffsetDirectionType = (
             | 'Forward'
             | 'Back'
         )
 
-        export type ErrorType = (
+        type ErrorType = (
             | 'WrongJWTToken'
             | 'PermissionDenied'
             | 'ValuesNotFound'
@@ -19,24 +19,25 @@ declare module 'trader-diary-enums' {
             | 'UnknownError'
         )
 
-        export type StatusType = (
+        type StatusType = (
             | 'InProgress'
             | 'Success'
             | 'Failure'
             | 'Never'
         )
 
-        export type EnveromentType = (
+        type EnveromentType = (
             | 'Development'
             | 'Production'
             | 'Testing'
         )
 
-        export type ColorType = (
+        type ColorType = (
             | 'White'
             | 'Black'
             | 'Denim'
             | 'Cobalt'
+            | 'LightCobalt'
             | 'Navy'
             | 'Nevada'
             | 'RegentGray'
@@ -46,11 +47,11 @@ declare module 'trader-diary-enums' {
             | 'FunBlue'
         )
 
-        export type CheckboxType = (
+        type CheckboxType = (
             | 'Default'
         )
 
-        export type IconType = (
+        type IconType = (
             | 'CheckboxOn'
             | 'CheckboxOff'
             | 'WhiteLogo'
@@ -62,7 +63,7 @@ declare module 'trader-diary-enums' {
             | 'BluePlus'
         )
 
-        export type IconSizeType = (
+        type IconSizeType = (
             | 'ExtraSmall'
             | 'Small'
             /** Add size type for Icon component */
@@ -76,18 +77,18 @@ declare module 'trader-diary-enums' {
             | 'Logout'
         )
 
-        export type AlignHorizontalType = (
+        type AlignHorizontalType = (
             | 'Left'
             | 'Center'
             | 'Right'
         )
 
-        export type TextType = (
+        type TextType = (
             | 'Questrial'
             | 'Roboto'
         )
 
-        export type TextSizeType = (
+        type TextSizeType = (
             | 'XXLarge'
             | 'Extra'
             | 'H1'
@@ -99,7 +100,7 @@ declare module 'trader-diary-enums' {
             | 'Calibri'
         )
 
-        export type TextWeightType = (
+        type TextWeightType = (
             | 'Regular'
             | 'Black'
             | 'Bold'
@@ -108,17 +109,17 @@ declare module 'trader-diary-enums' {
             | 'Thin'
         )
 
-        export type TextWrapType = (
+        type TextWrapType = (
             | 'Normal'
             | 'PreWrap'
         )
 
-        export type LoaderType = (
+        type LoaderType = (
             | 'Default'
             | 'Overlay'
         )
 
-        export type ButtonType = (
+        type ButtonType = (
             | 'Default'
             | 'FullWidth'
             | 'FullWidthSlim'
@@ -126,13 +127,13 @@ declare module 'trader-diary-enums' {
             | 'Logout'
         )
 
-        export type NavigateButtonType = (
+        type NavigateButtonType = (
             | 'Default'
             | 'Big'
             | 'Small'
         )
 
-        export type InputType = (
+        type InputType = (
             | 'Default'
             | 'Login'
             | 'Password'
@@ -141,20 +142,20 @@ declare module 'trader-diary-enums' {
             | 'Email'
         )
 
-        export type TextEditorType = (
+        type TextEditorType = (
             | 'Default'
         )
 
-        export type SwitcherType = (
+        type SwitcherType = (
             | 'Default'
             | 'Small'
         )
 
-        export type UploaderType = (
+        type UploaderType = (
             | 'Default'
         )
 
-        export type AcceptUploaderType = (
+        type AcceptUploaderType = (
             | 'Image'
             | 'Audio'
             | 'Video'
@@ -166,17 +167,25 @@ declare module 'trader-diary-enums' {
             | 'All'
         )
 
-        export type HeaderCompositeType = (
+        type HeaderCompositeType = (
             | 'Default'
         )
 
-        export type ListType = (
+        type ListType = (
             | 'NavigationHeader'
             | 'NavigationList'
         )
 
-        export type PointType = (
+        type PointType = (
             | 'Small'
+        )
+
+        type ContainerPageType = (
+            | 'Note'
+            | 'Goal'
+            | 'Library'
+            | 'Watch'
+            | 'Statistic'
         )
     }
 }

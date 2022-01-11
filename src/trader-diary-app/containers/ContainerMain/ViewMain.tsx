@@ -21,6 +21,8 @@ import {
 
 } from 'trader-diary-app'
 
+import { Models } from 'trader-diary-models'
+
 import {
     linkContact,
     linkArchive,
@@ -107,7 +109,12 @@ const renderBillList = (props: IProps) => {
                     props.main.data && props.main.data.billList.length
                         ? <List
                             type={'NavigationList'}
-                            dataList={props.main.data.billList}
+                            dataList={
+                                props.main.data.billList.map((item: Models.IMainBillItem): Models.ILinkItem => ({
+                                    title: item.title,
+                                    path: 'bill/' + item.id,
+                                }))
+                            }
                         />
                         : null
                 }

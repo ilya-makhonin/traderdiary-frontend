@@ -42,13 +42,13 @@ export const performInputNewBillName = (billName: string): Models.IAction<PERFOR
 })
 
 export type PERFORM_CALL_GET_MAIN_PAYLOAD = {}
-export const performCallGetMain = (): Models.IAction<PERFORM_CALL_GET_MAIN_PAYLOAD> => ({
+export const callGetMain = (): Models.IAction<PERFORM_CALL_GET_MAIN_PAYLOAD> => ({
     type: PERFORM_CALL_GET_MAIN,
     payload: {},
 })
 
 export type PERFORM_CALL_GET_MAIN_SUCCESS_PAYLOAD = { data: Models.IMainResponse }
-export const performCallGetMainSuccess = (data: Models.IMainResponse): Models.IAction<PERFORM_CALL_GET_MAIN_SUCCESS_PAYLOAD> => ({
+export const callGetMainSuccess = (data: Models.IMainResponse): Models.IAction<PERFORM_CALL_GET_MAIN_SUCCESS_PAYLOAD> => ({
     type: PERFORM_CALL_GET_MAIN_SUCCESS,
     payload: {
         data: data,
@@ -56,7 +56,7 @@ export const performCallGetMainSuccess = (data: Models.IMainResponse): Models.IA
 })
 
 export type PERFORM_CALL_GET_MAIN_FAILURE_PAYLOAD = { error: Models.IError }
-export const performCallGetMainFailure = (error: Models.IError): Models.IAction<PERFORM_CALL_GET_MAIN_FAILURE_PAYLOAD> => ({
+export const callGetMainFailure = (error: Models.IError): Models.IAction<PERFORM_CALL_GET_MAIN_FAILURE_PAYLOAD> => ({
     type: PERFORM_CALL_GET_MAIN_FAILURE,
     payload: {
         error: error,

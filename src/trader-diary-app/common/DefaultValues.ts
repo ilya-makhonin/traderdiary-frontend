@@ -148,6 +148,22 @@ export class DefaultValues {
         image: '',
     }
 
+    NoteResponse: Models.INoteResponse = {
+        data: [],
+    }
+
+    LibraryResponse: Models.ILibraryResponse = {
+        data: [],
+    }
+
+    GoalResponse: Models.IGoalResponse = {
+        data: [],
+    }
+
+    WatchResponse: Models.IWatchResponse = {
+        data: [],
+    }
+
     /** Models - END */
 }
 
