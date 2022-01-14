@@ -7,7 +7,7 @@ interface IStylesProps {
     isColor: boolean
 }
 
-const Styles = createUseStyles({
+export const NoteRowStyles = createUseStyles({
     /** Base styles -START */
     rowContainer: {
         width: '100%',
@@ -39,4 +39,27 @@ const Styles = createUseStyles({
     /** Base styles -END */
 })
 
-export default Styles
+export const NoteStyles = createUseStyles({
+    /** Base styles -START */
+    container: {
+        width: '100%',
+    },
+
+    headerContainer: {
+        width: '100%',
+        height: 105,
+        display: 'flex',
+        alignItems: 'center',
+        backgroundColor: ColorsPlatform.getColorsByType('Denim'),
+    },
+
+    headerDate: {
+        width: 119,
+        paddingLeft: 10,
+    },
+
+    headerTitle: {
+        paddingLeft: 21,
+    },
+    /** Base styles -END */
+})

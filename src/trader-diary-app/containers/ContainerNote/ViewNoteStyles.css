@@ -3,9 +3,10 @@
     max-width: 1920px;
     min-width: 1500px;
     height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow-x: hidden;
+}
+
+.NoteTableContainer {
+    width: 100%;
     box-sizing: border-box;
+    padding: 0 50px;
 }

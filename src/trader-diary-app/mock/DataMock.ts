@@ -159,22 +159,22 @@ export const archiveData = []
 export const noteData: Array<INoteItem> = [
     {
         id: `${UUID}-NoteItem-1`,
-        date: new Date('02.11.2021'),
+        date: new Date('11.02.2021'),
         note: 'Что такое трежерис',
     },
     {
         id: `${UUID}-NoteItem-2`,
-        date: new Date('10.11.2021'),
+        date: new Date('11.10.2021'),
         note: 'Облигации',
     },
     {
         id: `${UUID}-NoteItem-3`,
-        date: new Date('12.11.2021'),
+        date: new Date('11.12.2021'),
         note: 'Фьючерсы',
     },
     {
         id: `${UUID}-NoteItem-4`,
-        date: new Date('15.11.2021'),
+        date: new Date('11.15.2021'),
         note: 'Цитаты',
     },
 ]

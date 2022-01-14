@@ -16,6 +16,10 @@ import {
 import HeaderCompositeStyles from './HeaderCompositeStyles'
 
 const HeaderComposite: React.FunctionComponent<Models.IHeaderCompositeProps> = (props: Models.IHeaderCompositeProps): React.ReactElement<Models.IHeaderCompositeProps> => {
+    if (props.type !== 'Default') {
+        return <div />
+    }
+
     const classes = HeaderCompositeStyles()
 
     return (

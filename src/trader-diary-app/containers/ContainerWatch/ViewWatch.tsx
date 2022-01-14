@@ -9,6 +9,8 @@ import { connect } from 'react-redux'
 
 import {
 
+    TitleComposite,
+
     Config,
     GlobalUtil,
 
@@ -27,7 +29,12 @@ import {
 
 const Content = (props: IProps) => {
     return (
-        <div className={'WatchContainer'}></div>
+        <div className={'WatchContainer'}>
+            <TitleComposite
+                type={'Default'}
+                title={'Наблюдения'}
+            />
+        </div>
     )
 }
 

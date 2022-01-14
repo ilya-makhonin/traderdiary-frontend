@@ -99,7 +99,7 @@ const Styles = createUseStyles({
     },
 
     baseTextStyles: (props: Models.ITextProps) => ({
-        display: 'inline',
+        display: 'inline-block',
         color: ColorsPlatform.getColorsByType(props.color),
 
         textAlign: props.align ? util.getAlignHorizontalByType(props.align) : 'left',

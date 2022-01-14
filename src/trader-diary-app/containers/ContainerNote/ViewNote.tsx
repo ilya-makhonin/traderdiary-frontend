@@ -9,12 +9,16 @@ import { connect } from 'react-redux'
 
 import {
 
+    TitleComposite,
+
     Config,
     GlobalUtil,
 
 } from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
+
+import { Note, Type } from '../../components/shared/Table'
 
 import './ViewNoteStyles.css'
 
@@ -27,7 +31,18 @@ import {
 
 const Content = (props: IProps) => {
     return (
-        <div className={'NoteContainer'}></div>
+        <div className={'NoteContainer'}>
+            <TitleComposite
+                type={'Default'}
+                title={'Общие заметки'}
+            />
+            <div className={'NoteTableContainer'}>
+                <Note
+                    type={'Default'}
+                    dataList={props.note.data ? props.note.data.data : []}
+                />
+            </div>
+        </div>
     )
 }
 

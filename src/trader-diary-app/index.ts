@@ -17,6 +17,7 @@ import TextEditor from './components/shared/TextEditor/TextEditor'
 import Uploader from './components/shared/Uploader/Uploader'
 
 import HeaderComposite from './components/composite/HeaderComposite/HeaderComposite'
+import TitleComposite from './components/composite/TitleComposite/TitleComposite'
 
 import ContainerNote from './containers/ContainerNote/ViewNote'
 import ContainerLibrary from './containers/ContainerLibrary/ViewLibrary'
@@ -46,6 +47,7 @@ export {
     Uploader,
 
     HeaderComposite,
+    TitleComposite,
 
     ContainerNote,
     ContainerLibrary,

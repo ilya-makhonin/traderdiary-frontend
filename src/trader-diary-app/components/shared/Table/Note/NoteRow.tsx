@@ -3,13 +3,9 @@ import moment from 'moment'
 
 import { Input } from '../Input/Input'
 
-import NoteRowStyles from './NoteStyles'
+import { NoteRowProps } from '../type'
 
-export type NoteRowProps = {
-    isColor: boolean,
-    date: Date,
-    note: string,
-}
+import { NoteRowStyles } from './NoteStyles'
 
 interface IState {
     note: string,
@@ -18,7 +14,7 @@ interface IState {
 export const NoteRow: React.FunctionComponent<NoteRowProps> = (props: NoteRowProps) => {
     const classes = NoteRowStyles({ isColor: props.isColor })
     const [state, setState] = React.useState<IState>({
-        note: props.note,
+        note: props.noteText,
     })
 
     return (

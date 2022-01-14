@@ -187,5 +187,9 @@ declare module 'trader-diary-enums' {
             | 'Watch'
             | 'Statistic'
         )
+
+        type TitleCompositeType = (
+            | 'Default'
+        )
     }
 }

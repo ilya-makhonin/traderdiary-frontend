@@ -101,6 +101,9 @@ declare module 'trader-diary-app' {
     export const Switcher: React.FunctionComponent<Models.ISwitcherProps>
     export type Switcher = React.FunctionComponent<Models.ISwitcherProps>
 
+    export const TableNote: React.FunctionComponent<Models.ITextProps>
+    export type TableNote = React.FunctionComponent<Models.ITextProps>
+
     export const Text: React.FunctionComponent<Models.ITextProps>
     export type Text = React.FunctionComponent<Models.ITextProps>
 
@@ -109,4 +112,7 @@ declare module 'trader-diary-app' {
 
     export const HeaderComposite: React.FunctionComponent<Models.IHeaderCompositeProps>
     export type HeaderComposite = React.FunctionComponent<Models.IHeaderCompositeProps>
+
+    export const TitleComposite: React.FunctionComponent<Models.ITitleCompositeProps>
+    export type TitleComposite = React.FunctionComponent<Models.ITitleCompositeProps>
 }

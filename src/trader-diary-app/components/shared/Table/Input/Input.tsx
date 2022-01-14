@@ -1,29 +1,29 @@
 import React from 'react'
 
+import { InputProps } from '../type'
+
 import InputStyles from './InputStyles'
-
-export type InputType = (
-    | 'Default'
-)
-
-export type InputEvent = (value: React.FocusEvent<HTMLInputElement>) => void
-
-export type InputProps = {
-    // TODO added types for diff inputs
-    type: InputType,
-    value: string,
-    placeholder: string,
-    onChange: (value: string) => void,
-    onFocus: InputEvent,
-    onBlur: InputEvent,
-}
 
 const renderDefault = (props: InputProps): React.ReactElement<InputProps> => {
     const classes = InputStyles()
+    const ref = React.useRef<HTMLInputElement | null>(null)
+
+    React.useEffect(() => {
+        const current = ref.current
+
+        if (current) {
+            current.addEventListener('keyup', (event: KeyboardEvent) => {
+                if (event.keyCode === 13) {
+                    current.blur()
+                }
+            })
+        }
+    }, [props.type])
 
     return (
         <label className={classes.default}>
             <input
+                ref={ref}
                 className={classes.defaultInput}
                 type={'text'}
                 value={props.value}

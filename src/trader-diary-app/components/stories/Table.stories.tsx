@@ -1,14 +1,14 @@
 import React from 'react'
 
-import { NoteRow, NoteRowProps } from '../shared/Table/Note/NoteRow'
-
 import { Models } from 'trader-diary-models'
+
+import { Note, Type } from '../shared/Table'
 
 import { Story } from '@storybook/react'
 
 export default { title: 'Table' }
 
-export const NoteTableMock: Story<NoteRowProps> = (args: NoteRowProps): React.ReactElement<Element> => {
+export const NoteTableMock: Story<Type.NoteProps> = (args: Type.NoteProps): React.ReactElement<Element> => {
     return (
         <div
             style={{
@@ -18,15 +18,63 @@ export const NoteTableMock: Story<NoteRowProps> = (args: NoteRowProps): React.Re
                 paddingLeft: 20,
             }}
         >
-            <NoteRow {...args} />
+            <Note {...args} />
         </div>
     )
 }
 
 NoteTableMock.args = {
-    date: new Date(),
-    note: '',
-    isColor: true,
+    type: 'Default',
+    dataList: [
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            date: new Date(),
+            noteText: 'Text',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-1',
+            date: new Date(),
+            noteText: 'Text',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-2',
+            date: new Date(),
+            noteText: 'Text',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-3',
+            date: new Date(),
+            noteText: 'Text',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-4',
+            date: new Date(),
+            noteText: 'Text',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-5',
+            date: new Date(),
+            noteText: 'Text',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-6',
+            date: new Date(),
+            noteText: 'Text',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-7',
+            date: new Date(),
+            noteText: 'Text',
+        },
+    ],
 }
 
-NoteTableMock.argTypes = {}
+NoteTableMock.argTypes = {
+    type: {
+        control: {
+            type: 'select',
+            options: [ 'Default' ],
+        },
+        defaultValue: 'Default',
+    },
+}

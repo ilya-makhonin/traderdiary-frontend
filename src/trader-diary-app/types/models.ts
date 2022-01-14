@@ -223,6 +223,11 @@ declare module 'trader-diary-models' {
             connectLink: ILinkItem,
             performLogout: () => void,
         }
+
+        interface ITitleCompositeProps {
+            type: Enums.TitleCompositeType,
+            title: string,
+        }
         /** Composite interfaces - END */
 
         /** Models - START */
