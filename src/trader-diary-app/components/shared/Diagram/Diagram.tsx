@@ -44,7 +44,7 @@ const renderDefault = (props: Models.IDiagramProps): React.ReactElement<Models.I
         <div className={classes.legend}>
             {formattedData.reverse().map((value) => {
                 return <div className={classes.legendRow}>
-                    <img className={classes.legendSquare} style={{backgroundColor: value.color}}/>
+                    <div className={classes.legendSquare} style={{backgroundColor: value.color}}/>
                     <Text
                     type={'Roboto'}
                     sizeType={'Title'}
