@@ -129,5 +129,9 @@ declare module 'trader-diary-enums' {
         export type TextEditorType = (
             | 'Default'
         )
+
+        export type DiagramType = (
+            | 'Default'
+        )
     }
 }

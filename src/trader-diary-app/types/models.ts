@@ -159,6 +159,22 @@ declare module 'trader-diary-models' {
             onExport: (value: string) => void,
             html?: string
         }
+
+        interface IDiagramData {
+            title: string,
+            value: number
+        }
+
+        export interface  IDiagramDataFormatted {
+            title: string,
+            value: number,
+            color: string
+        }
+
+        export interface IDiagramProps {
+            type: Enums.DiagramType,
+            data: IDiagramData[]
+        }
         /** Components interfaces - END */
 
         /** Models - START */
