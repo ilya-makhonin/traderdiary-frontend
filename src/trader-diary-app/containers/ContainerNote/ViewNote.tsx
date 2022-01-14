@@ -18,7 +18,7 @@ import {
 
 import { Models } from 'trader-diary-models'
 
-import { Note, Type } from '../../components/shared/Table'
+import { Note } from '../../components/shared/Table'
 
 import './ViewNoteStyles.css'
 

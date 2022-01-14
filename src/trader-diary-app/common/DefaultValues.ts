@@ -74,7 +74,8 @@ export class DefaultValues {
         'Roboto',
     ]
 
-    TextSizeList: Enums.TextSizeType[] = [
+    TextSizeTypeList: Enums.TextSizeType[] = [
+        'XXLarge',
         'Extra',
         'H1',
         'H2',
@@ -97,6 +98,12 @@ export class DefaultValues {
     TextWrapTypeList: Enums.TextWrapType[] = [
         'Normal',
         'PreWrap'
+    ]
+
+    TextAlignTypeList: Enums.AlignHorizontalType[] = [
+        'Left',
+        'Center',
+        'Right',
     ]
 
     LoaderTypeList: Enums.LoaderType[] = [
@@ -138,7 +145,27 @@ export class DefaultValues {
         'Default'
     ]
 
+    UploaderAcceptFileTypeList: Enums.AcceptUploaderType[] = [
+        'Image',
+        'Audio',
+        'Video',
+        'PDF',
+        'Word',
+        'PowerPoint',
+        'Excel',
+        'Text',
+        'All',
+    ]
+
+    CheckboxTypeList: Enums.CheckboxType[] = [
+        'Default'
+    ]
+
     HeaderCompositeTypeList: Enums.HeaderCompositeType[] = [
+        'Default'
+    ]
+
+    TitleCompositeTypeList: Enums.TitleCompositeType[] = [
         'Default'
     ]
 

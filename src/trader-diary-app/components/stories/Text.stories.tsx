@@ -1,124 +1,83 @@
 import React from 'react'
 
-import { Enums } from 'trader-diary-enums'
+import { Models } from 'trader-diary-models'
+
+import { Story } from '@storybook/react'
 
 import { defaultValues } from '../../common/DefaultValues'
 import Text from '../shared/Text/Text'
 
 export default { title: 'Text' }
 
-interface IState {
-    type: Enums.TextType,
-    whiteSpace: Enums.TextWrapType,
-}
-
-export const TextMock: React.FunctionComponent = (): React.ReactElement<Element> => {
-    let [state, setState] = React.useState<IState>({
-        type: 'Roboto',
-        whiteSpace: 'Normal',
-    })
-
-    const title: string = 'Text-Component'
-
+export const TextMock: Story<Models.ITextProps> = (args: Models.ITextProps): React.ReactElement<Element> => {
     return (
         <div
             style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
+                width: '100%',
             }}
         >
-            <div
-                style={{
-                    width: '100%',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                }}
-            >
-                {
-                    defaultValues.TextTypeList.map((value: Enums.TextType, index: number): React.ReactElement<Element> => {
-                        return (
-                            <button
-                               key={`${title}-${value}-${index}-Button`}
-                               onClick={() => setState({ ...state, type: value })}
-                               style={{
-                                   border: state.type === value ? '1px solid red' : '1px solid black',
-                               }}
-                            >
-                                { value }
-                            </button>
-                        )
-                    })
-                }
-            </div>
-            <div
-                style={{
-                    width: '100%',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                }}
-            >
-                {
-                    defaultValues.TextWrapTypeList.map((value: Enums.TextWrapType, index: number): React.ReactElement<Element> => {
-                        return (
-                            <button
-                               key={`${title}-${value}-${index}-Button`}
-                               onClick={() => setState({ ...state, whiteSpace: value })}
-                               style={{
-                                   border: state.whiteSpace === value ? '1px solid red' : '1px solid black',
-                               }}
-                            >
-                                { value }
-                            </button>
-                        )
-                    })
-                }
-            </div>
-            {
-                defaultValues.TextSizeList.map((item: Enums.TextSizeType, index: number): React.ReactElement<Element> => {
-                    return (
-                        <div
-                            key={`${title}-${item}-${index}-Container`}
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                flexWrap: 'wrap',
-                                borderBottom: '1px solid black',
-                                marginTop: 8,
-                                marginBottom: 8,
-                            }}
-                        >
-                            <div style={{ width: '100%' }} >{ item }</div>
-                            {
-                                defaultValues.TextWeightTypeList.map((itemWeight: Enums.TextWeightType, indexWeight: number): React.ReactElement<Element> => {
-                                    return (
-                                        <div
-                                            key={`${title}-${item}-${index}-${itemWeight}-${indexWeight}-Container`}
-                                            style={{
-                                                marginTop: 0,
-                                                padding: '0 10px',
-                                            }}
-                                        >
-                                            <Text
-                                                type={state.type}
-                                                sizeType={item}
-                                                weightType={itemWeight}
-                                                title={`[${item}\n${itemWeight}]`}
-                                                color={'Black'}
-                                                align={'Left'}
-                                                whiteSpace={state.whiteSpace}
-                                                key={`${title}-${item}-${index}-${itemWeight}-${indexWeight}`}
-                                            />
-                                        </div>
-                                    )
-                                })
-                            }
-                        </div>
-                    )
-                })
-            }
+            <Text {...args} />
         </div>
     )
+}
+
+TextMock.args = {
+    type: 'Roboto',
+    sizeType: 'XXLarge',
+    weightType: 'Regular',
+    color: 'Black',
+    whiteSpace: 'Normal',
+    title: undefined,
+    align: 'Left',
+    children: 'Text Mock',
+}
+
+TextMock.argTypes = {
+    type: {
+        control: {
+            type: 'select',
+            options: defaultValues.TextTypeList,
+        },
+        defaultValue: 'Roboto',
+    },
+
+    sizeType: {
+        control: {
+            type: 'select',
+            options: defaultValues.TextSizeTypeList,
+        },
+        defaultValue: 'XXLarge',
+    },
+
+    weightType: {
+        control: {
+            type: 'select',
+            options: defaultValues.TextWeightTypeList,
+        },
+        defaultValue: 'Regular',
+    },
+
+    color: {
+        control: {
+            type: 'select',
+            options: defaultValues.ColorTypeList,
+        },
+        defaultValue: 'Black',
+    },
+
+    whiteSpace: {
+        control: {
+            type: 'select',
+            options: defaultValues.TextWrapTypeList,
+        },
+        defaultValue: 'Normal',
+    },
+
+    align: {
+        control: {
+            type: 'select',
+            options: defaultValues.TextAlignTypeList,
+        },
+        defaultValue: 'Left',
+    },
 }

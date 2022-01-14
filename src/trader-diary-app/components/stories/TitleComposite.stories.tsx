@@ -1,12 +1,13 @@
 import React from 'react'
 
-import TitleComposite from '../composite/TitleComposite/TitleComposite'
-
 import { Models } from 'trader-diary-models'
 
 import { Story } from '@storybook/react'
 
 import { BrowserRouter } from 'react-router-dom'
+
+import { defaultValues } from '../../common/DefaultValues'
+import TitleComposite from '../composite/TitleComposite/TitleComposite'
 
 export default { title: 'TitleComposite' }
 
@@ -36,7 +37,7 @@ TitleCompositeMock.argTypes = {
     type: {
         control: {
             type: 'select',
-            options: [ 'Default' ],
+            options: defaultValues.TitleCompositeTypeList,
         },
         defaultValue: 'Default',
     },

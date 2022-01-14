@@ -1,10 +1,11 @@
 import React from 'react'
 
-import TextEditor from '../shared/TextEditor/TextEditor'
-
 import { Models } from 'trader-diary-models'
 
 import { Story } from '@storybook/react'
+
+import { defaultValues } from '../../common/DefaultValues'
+import TextEditor from '../shared/TextEditor/TextEditor'
 
 export default { title: 'TextEditor' }
 
@@ -36,7 +37,7 @@ TextEditorMock.argTypes = {
     type: {
         control: {
             type: 'select',
-            options: [ 'Default' ],
+            options: defaultValues.TextEditorTypeList,
         },
         defaultValue: 'Default',
     },

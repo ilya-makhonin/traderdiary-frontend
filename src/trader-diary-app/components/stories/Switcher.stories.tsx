@@ -1,10 +1,11 @@
 import React from 'react'
 
-import Switcher from '../shared/Switcher/Switcher'
-
 import { Models } from 'trader-diary-models'
 
 import { Story } from '@storybook/react'
+
+import { defaultValues } from '../../common/DefaultValues'
+import Switcher from '../shared/Switcher/Switcher'
 
 export default { title: 'Switcher' }
 
@@ -47,7 +48,7 @@ SwitcherMock.argTypes = {
     type: {
         control: {
             type: 'select',
-            options: ['Default', 'Small'],
+            options: defaultValues.SwitcherTypeList,
         },
         defaultValue: 'Default',
     },

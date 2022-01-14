@@ -1,7 +1,7 @@
 declare module 'trader-diary-models' {
     import { Enums } from 'trader-diary-enums'
 
-    import {Action} from 'redux-actions'
+    import { Action } from 'redux-actions'
 
     export namespace Models {
         interface IAnyObject {

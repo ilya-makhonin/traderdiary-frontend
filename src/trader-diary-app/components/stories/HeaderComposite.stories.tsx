@@ -1,13 +1,14 @@
 import React from 'react'
 
-import HeaderComposite from '../composite/HeaderComposite/HeaderComposite'
-import { linkContact } from '../../modules/Routes'
-
 import { Models } from 'trader-diary-models'
 
 import { Story } from '@storybook/react'
 
 import { BrowserRouter } from 'react-router-dom'
+
+import { defaultValues } from '../../common/DefaultValues'
+import HeaderComposite from '../composite/HeaderComposite/HeaderComposite'
+import { linkContact } from '../../modules/Routes'
 
 export default { title: 'HeaderComposite' }
 
@@ -64,7 +65,7 @@ HeaderCompositeMock.argTypes = {
     type: {
         control: {
             type: 'select',
-            options: [ 'Default' ],
+            options: defaultValues.HeaderCompositeTypeList,
         },
         defaultValue: 'Default',
     },

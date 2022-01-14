@@ -1,10 +1,11 @@
 import React from 'react'
 
-import Uploader from '../shared/Uploader/Uploader'
-
 import { Models } from 'trader-diary-models'
 
 import { Story } from '@storybook/react'
+
+import { defaultValues } from '../../common/DefaultValues'
+import Uploader from '../shared/Uploader/Uploader'
 
 export default { title: 'Uploader' }
 
@@ -33,24 +34,14 @@ UploaderMock.argTypes = {
     type: {
         control: {
             type: 'select',
-            options: [ 'Default' ],
+            options: defaultValues.UploaderTypeList,
         },
         defaultValue: 'Default',
     },
     acceptList: {
         control: {
             type: 'multi-select',
-            options: [
-                'PDF',
-                'Image',
-                'Audio',
-                'Video',
-                'Word',
-                'PowerPoint',
-                'Excel',
-                'Text',
-                'All'
-            ],
+            options: defaultValues.UploaderAcceptFileTypeList,
         },
         defaultValue: [],
     },

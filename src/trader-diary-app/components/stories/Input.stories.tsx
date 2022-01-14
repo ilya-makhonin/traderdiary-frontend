@@ -1,12 +1,12 @@
 import React from 'react'
 
-import Input from '../shared/Input/Input'
-import Icon from '../shared/Icon/Icon'
-
 import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
 
 import { Story } from '@storybook/react'
+
+import { defaultValues } from '../../common/DefaultValues'
+import Input from '../shared/Input/Input'
 
 export default { title: 'Input' }
 
@@ -92,7 +92,7 @@ InputMock.argTypes = {
     type: {
         control: {
             type: 'select',
-            options: ['Default', 'Login', 'Number', 'Phone', 'Email'],
+            options: defaultValues.InputTypeList.filter((value: Enums.InputType) => value !== 'Password'),
         },
         defaultValue: 'Login',
     },
