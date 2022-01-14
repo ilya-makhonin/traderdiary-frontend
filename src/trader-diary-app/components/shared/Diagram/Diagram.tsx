@@ -21,9 +21,10 @@ const renderDefault = (props: Models.IDiagramProps): React.ReactElement<Models.I
     let i = 0
     let totalValue = getTotalValue(props.data)
     let valuePassed = 0
-    return <div>
+    let formattedData = formatDataDiagram(props)
+    return <div className={classes.diagram}>
         <div className={classes.chart}>
-            {formatDataDiagram(props).map((data) => {
+            {formattedData.map((data) => {
                 i += 1
                 valuePassed += data.value
                 return <div className={classes.chartSegment}>
@@ -41,11 +42,12 @@ const renderDefault = (props: Models.IDiagramProps): React.ReactElement<Models.I
             })}
         </div>
         <div className={classes.legend}>
-            {props.data.map((value) => {
+            {formattedData.reverse().map((value) => {
                 return <div className={classes.legendRow}>
+                    <img className={classes.legendSquare} style={{backgroundColor: value.color}}/>
                     <Text
-                    type={'Questrial'}
-                    sizeType={'Caption'}
+                    type={'Roboto'}
+                    sizeType={'Title'}
                     weightType={'Regular'}
                     color={'Black'}
                     whiteSpace={'Normal'}

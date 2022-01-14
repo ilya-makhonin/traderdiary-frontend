@@ -2,10 +2,15 @@ import {createUseStyles} from 'react-jss'
 
 const Styles = createUseStyles({
     /** Base styles -START */
+    'diagram': {
+        display: 'flex',
+        alignItems: 'center'
+    },
     'chart': {
         position: 'relative',
         height: '440px',
         width: '440px',
+        marginRight: '100px'
     },
     'chartSegment': {
         height: '440px',
@@ -13,8 +18,18 @@ const Styles = createUseStyles({
         position: 'absolute',
         filter: 'drop-shadow( 3px 3px 5px rgba(0, 0, 0, .3));'
     },
-    'legend': {},
-    'legendRow': {}
+    'legend': {
+        display: 'inline-block'
+    },
+    'legendRow': {
+        display: 'flex',
+        alignItems: 'center'
+    },
+    'legendSquare': {
+        width: '20px',
+        height: '20px',
+        marginRight: '20px'
+    }
     /** Base styles -END */
 })
 
