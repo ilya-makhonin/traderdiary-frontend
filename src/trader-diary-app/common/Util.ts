@@ -137,7 +137,8 @@ export const getIsValueForInputLogin = (value: string): boolean => {
     return /[^\w\d-]/.test(value)
 }
 
-export const formatDataDiagram = (props: Models.IDiagramProps): Models.IDiagramDataFormatted[] => {
+export const formatDataDiagram = (dataList: Models.IDiagramData[]): Models.IDiagramDataFormatted[] => {
+    // TODO - Вынести в ColorsPlatform
     const colors = [
         '#36F097',
         '#3DFFDC',
@@ -155,24 +156,25 @@ export const formatDataDiagram = (props: Models.IDiagramProps): Models.IDiagramD
         '#8782E6',
     ]
 
-    let formattedData: Models.IDiagramDataFormatted[] = []
+    let formattedDataList: Models.IDiagramDataFormatted[] = []
 
-    for (let i = 0; i < props.data.length; i++) {
-        formattedData.push({
-            title: props.data[i].title,
-            value: props.data[i].value,
-            color: colors[i % colors.length]
+    dataList.forEach((item: Models.IDiagramData, index: number) => {
+        formattedDataList.push({
+            title: item.title,
+            value: item.value,
+            color: colors[index % colors.length]
         })
-    }
-    return formattedData.reverse()
+    })
+
+    return formattedDataList.sort((a: Models.IDiagramDataFormatted, b: Models.IDiagramDataFormatted) => a.value - b.value)
 }
 
 export const getTotalValue = (dataList: Models.IDiagramData[]): number => {
-    let sum: number = 0
-    dataList.map((el: Models.IDiagramData) => {
-        sum += el.value
-    })
-    return sum
+    const totalValue: number = dataList.reduce((previousValue: number, currentValue: Models.IDiagramData): number => {
+        return previousValue + currentValue.value
+    }, 0)
+
+    return totalValue
 }
 
 export const getAcceptTypeListByType = (acceptList?: Enums.AcceptUploaderType[]): string => {

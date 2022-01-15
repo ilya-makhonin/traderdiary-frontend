@@ -161,6 +161,10 @@ export class DefaultValues {
         'Default'
     ]
 
+    DiagramTypeList: Enums.DiagramType[] = [
+        'Default'
+    ]
+
     HeaderCompositeTypeList: Enums.HeaderCompositeType[] = [
         'Default'
     ]

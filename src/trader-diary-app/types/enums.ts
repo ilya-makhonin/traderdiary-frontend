@@ -192,7 +192,7 @@ declare module 'trader-diary-enums' {
             | 'Default'
         )
 
-        export type DiagramType = (
+        type DiagramType = (
             | 'Default'
         )
     }

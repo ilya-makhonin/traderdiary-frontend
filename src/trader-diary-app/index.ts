@@ -6,6 +6,7 @@ import RootReducer from './redux/reducer/RootReducer'
 import Button from './components/shared/Button/Button'
 import NavigateButton from './components/shared/Button/NavigateButton'
 import Checkbox from './components/shared/Checkbox/Checkbox'
+import Diagram from './components/shared/Diagram/Diagram'
 import Icon from './components/shared/Icon/Icon'
 import Input from './components/shared/Input/Input'
 import List from './components/shared/List/List'
@@ -14,7 +15,6 @@ import Point from './components/shared/Point/Point'
 import Switcher from './components/shared/Switcher/Switcher'
 import Text from './components/shared/Text/Text'
 import TextEditor from './components/shared/TextEditor/TextEditor'
-import Diagram from './components/shared/Diagram/Diagram'
 import Uploader from './components/shared/Uploader/Uploader'
 
 import HeaderComposite from './components/composite/HeaderComposite/HeaderComposite'
@@ -37,6 +37,7 @@ export {
     Button,
     NavigateButton,
     Checkbox,
+    Diagram,
     Icon,
     Input,
     List,
@@ -45,7 +46,6 @@ export {
     Switcher,
     Text,
     TextEditor,
-    Diagram,
     Uploader,
 
     HeaderComposite,

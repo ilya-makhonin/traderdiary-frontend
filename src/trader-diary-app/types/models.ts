@@ -187,22 +187,6 @@ declare module 'trader-diary-models' {
             html?: string,
         }
 
-        interface IDiagramData {
-            title: string,
-            value: number,
-        }
-
-        export interface  IDiagramDataFormatted {
-            title: string,
-            value: number,
-            color: string,
-        }
-
-        export interface IDiagramProps {
-            type: Enums.DiagramType,
-            data: IDiagramData[],
-        }
-
         interface ISwitcherProps {
             type: Enums.SwitcherType,
             id: string,
@@ -225,6 +209,22 @@ declare module 'trader-diary-models' {
         interface IPointProps {
             type: Enums.PointType,
             colorType: Enums.ColorType,
+        }
+
+        interface IDiagramData {
+            title: string,
+            value: number,
+        }
+
+        interface  IDiagramDataFormatted {
+            title: string,
+            value: number,
+            color: string,
+        }
+
+        interface IDiagramProps {
+            type: Enums.DiagramType,
+            dataList: IDiagramData[],
         }
         /** Components interfaces - END */
 
