@@ -16,7 +16,7 @@
     "react": "16.13.1",
     "react-dom": "16.13.1",
     "react-jss": "10.1.1",
-    "react-minimal-pie-chart": "^8.2.0",
+    "react-minimal-pie-chart": "8.2.0",
     "react-redux": "7.2.0",
     "react-router-dom": "6.2.1",
     "redux": "4.0.5",

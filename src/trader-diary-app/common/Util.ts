@@ -167,8 +167,10 @@ export const formatDataDiagram = (props: Models.IDiagramProps): Models.IDiagramD
     return formattedData.reverse()
 }
 
-export const getTotalValue = (data: Models.IDiagramData[]): number => {
-    let sum = 0
-    data.map((el) => {sum += el.value})
+export const getTotalValue = (dataList: Models.IDiagramData[]): number => {
+    let sum: number = 0
+    dataList.map((el: Models.IDiagramData) => {
+        sum += el.value
+    })
     return sum
 }

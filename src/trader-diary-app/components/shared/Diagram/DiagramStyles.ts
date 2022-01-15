@@ -4,31 +4,31 @@ const Styles = createUseStyles({
     /** Base styles -START */
     'diagram': {
         display: 'flex',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     'chart': {
         position: 'relative',
         height: '440px',
         width: '440px',
-        marginRight: '100px'
+        marginRight: '100px',
     },
     'chartSegment': {
         height: '440px',
         width: '440px',
         position: 'absolute',
-        filter: 'drop-shadow( 3px 3px 5px rgba(0, 0, 0, .3));'
+        filter: 'drop-shadow(3px 3px 5px rgba(0, 0, 0, .3))',
     },
     'legend': {
-        display: 'inline-block'
+        display: 'inline-block',
     },
     'legendRow': {
         display: 'flex',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     'legendSquare': {
         width: '20px',
         height: '20px',
-        marginRight: '20px'
+        marginRight: '20px',
     }
     /** Base styles -END */
 })

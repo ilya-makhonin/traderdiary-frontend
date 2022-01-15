@@ -1,6 +1,5 @@
 import React from 'react'
 
-import { Enums } from 'trader-diary-enums'
 import {Models} from 'trader-diary-models'
 
 import { Story } from '@storybook/react'
@@ -8,10 +7,6 @@ import { Story } from '@storybook/react'
 import Diagram from '../shared/Diagram/Diagram'
 
 export default { title: 'Diagram' }
-
-interface IState {
-    value: string,
-}
 
 export const DiagramMock: Story<Models.IDiagramProps> = (args: Models.IDiagramProps): React.ReactElement<Element> => {
 
@@ -44,6 +39,11 @@ DiagramMock.args = {
 
 DiagramMock.argTypes = {
     type: {
-        control: { disable: true }
+        control: {
+            type: 'select',
+            options: [ 'Default' ],
+        },
+        defaultValue: 'Default',
     },
+
 }

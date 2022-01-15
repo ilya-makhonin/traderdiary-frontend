@@ -9,41 +9,35 @@ import DiagramStyles from './DiagramStyles'
 
 const defaultLabelStyle = {
     fontSize: '5px',
-    fill: 'white'
-}
-
-const segmentStyle = {
+    fill: 'white',
 }
 
 const renderDefault = (props: Models.IDiagramProps): React.ReactElement<Models.IDiagramProps> => {
     const classes = DiagramStyles()
 
-    let i = 0
-    let totalValue = getTotalValue(props.data)
-    let valuePassed = 0
-    let formattedData = formatDataDiagram(props)
+    let totalValue: number = getTotalValue(props.data)
+    let valuePassed: number = 0
+    let formattedDataList: Models.IDiagramDataFormatted[] = formatDataDiagram(props)
     return <div className={classes.diagram}>
         <div className={classes.chart}>
-            {formattedData.map((data) => {
-                i += 1
+            {formattedDataList.map((data, index) => {
                 valuePassed += data.value
-                return <div className={classes.chartSegment}>
+                return (<div className={classes.chartSegment}>
                     <PieChart
                         data={[{value: data.value, color: data.color}]}
                         label={({ dataEntry }) => Math.round(dataEntry.percentage) + '%'}
                         labelStyle={defaultLabelStyle}
-                        segmentsStyle={segmentStyle}
                         startAngle={-90 - 360 * (valuePassed - data.value) / totalValue}
                         totalValue={totalValue}
-                        radius={PieChart.defaultProps.radius - 5 * (props.data.length - i )}
+                        radius={PieChart.defaultProps.radius - 5 * (props.data.length - (index + 1))}
                         lengthAngle={-360}
                     />
-                </div>
+                </div>)
             })}
         </div>
         <div className={classes.legend}>
-            {formattedData.reverse().map((value) => {
-                return <div className={classes.legendRow}>
+            {formattedDataList.reverse().map((value) => {
+                return (<div className={classes.legendRow}>
                     <div className={classes.legendSquare} style={{backgroundColor: value.color}}/>
                     <Text
                     type={'Roboto'}
@@ -53,7 +47,7 @@ const renderDefault = (props: Models.IDiagramProps): React.ReactElement<Models.I
                     whiteSpace={'Normal'}
                     title={value.title}
                     />
-                </div>
+                </div>)
             })}
         </div>
     </div>

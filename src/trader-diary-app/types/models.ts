@@ -151,29 +151,29 @@ declare module 'trader-diary-models' {
             onFocus?: (value: React.FocusEvent<HTMLInputElement>) => void,
             onBlur?: (value: React.FocusEvent<HTMLInputElement>) => void,
             isError: boolean,
-            checkError: (isError: boolean) => void
+            checkError: (isError: boolean) => void,
         }
 
-        export interface ITextEditorProps {
+        interface ITextEditorProps {
             type: Enums.TextEditorType,
             onExport: (value: string) => void,
-            html?: string
+            html?: string,
         }
 
         interface IDiagramData {
             title: string,
-            value: number
+            value: number,
         }
 
         export interface  IDiagramDataFormatted {
             title: string,
             value: number,
-            color: string
+            color: string,
         }
 
         export interface IDiagramProps {
             type: Enums.DiagramType,
-            data: IDiagramData[]
+            data: IDiagramData[],
         }
         /** Components interfaces - END */
 
