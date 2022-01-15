@@ -14,6 +14,7 @@ import Point from './components/shared/Point/Point'
 import Switcher from './components/shared/Switcher/Switcher'
 import Text from './components/shared/Text/Text'
 import TextEditor from './components/shared/TextEditor/TextEditor'
+import Diagram from './components/shared/Diagram/Diagram'
 import Uploader from './components/shared/Uploader/Uploader'
 
 import HeaderComposite from './components/composite/HeaderComposite/HeaderComposite'
@@ -44,6 +45,7 @@ export {
     Switcher,
     Text,
     TextEditor,
+    Diagram,
     Uploader,
 
     HeaderComposite,

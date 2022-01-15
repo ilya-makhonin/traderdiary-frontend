@@ -191,5 +191,9 @@ declare module 'trader-diary-enums' {
         type TitleCompositeType = (
             | 'Default'
         )
+
+        export type DiagramType = (
+            | 'Default'
+        )
     }
 }

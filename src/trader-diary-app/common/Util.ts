@@ -137,6 +137,44 @@ export const getIsValueForInputLogin = (value: string): boolean => {
     return /[^\w\d-]/.test(value)
 }
 
+export const formatDataDiagram = (props: Models.IDiagramProps): Models.IDiagramDataFormatted[] => {
+    const colors = [
+        '#36F097',
+        '#3DFFDC',
+        '#1ED6FF',
+        '#268AFF',
+        '#5A3FFF',
+        '#A51EFA',
+        '#10E5E6',
+        '#23FF82',
+        '#0F00E6',
+        '#6963E6',
+        '#4399FA',
+        '#1DFF29',
+        '#05E6BB',
+        '#8782E6',
+    ]
+
+    let formattedData: Models.IDiagramDataFormatted[] = []
+
+    for (let i = 0; i < props.data.length; i++) {
+        formattedData.push({
+            title: props.data[i].title,
+            value: props.data[i].value,
+            color: colors[i % colors.length]
+        })
+    }
+    return formattedData.reverse()
+}
+
+export const getTotalValue = (dataList: Models.IDiagramData[]): number => {
+    let sum: number = 0
+    dataList.map((el: Models.IDiagramData) => {
+        sum += el.value
+    })
+    return sum
+}
+
 export const getAcceptTypeListByType = (acceptList?: Enums.AcceptUploaderType[]): string => {
     if (!acceptList || !acceptList.length) {
         return '.pdf,image/*'
