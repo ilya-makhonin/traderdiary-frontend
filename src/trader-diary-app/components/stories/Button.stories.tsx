@@ -15,10 +15,6 @@ interface IState {
 }
 
 export const ButtonMock: Story<Models.IButtonProps> = (args: Models.IButtonProps): React.ReactElement<Element> => {
-    const [state, setState] = React.useState<IState>({
-        isSelected: false
-    })
-
     return (
         <div
             style={{
@@ -36,10 +32,6 @@ export const ButtonMock: Story<Models.IButtonProps> = (args: Models.IButtonProps
 interface IButtonIconMockType extends Models.IIconProps, Omit<Omit<Models.IButtonProps, 'type'>, 'children'> {}
 
 export const ButtonIconMock: Story<IButtonIconMockType> = (args: IButtonIconMockType): React.ReactElement<Element> => {
-    const [state, setState] = React.useState<IState>({
-        isSelected: false
-    })
-
     return (
         <div
             style={{

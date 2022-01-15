@@ -12,24 +12,62 @@ declare module 'trader-diary-app' {
     import Schemes from 'trader-diary-schemes'
 
     export namespace State {
-        export interface IAllMashinesState {
+        interface IAllMashinesState {
             // FIXME - hide tslint error
             test: string,
         }
 
-        export interface IAuthorizationState {
+        interface IAuthorizationState {
             inputLogin: string,
             inputPassword: string,
             inputAuthorization: boolean,
         }
 
-        export interface IRootState {
+        interface IMainState {
+            inputMainGoal: string,
+            inputNewBillName: string,
+            inputMainImage: File | string | null,
+            main: Models.IServiceResponse<Models.IMainResponse | null>,
+        }
+
+        interface INoteState {
+            note: Models.IServiceResponse<Models.INoteResponse | null>,
+        }
+
+        interface ILibraryState {
+            library: Models.IServiceResponse<Models.ILibraryResponse | null>,
+        }
+
+        interface IGoalState {
+            goal: Models.IServiceResponse<Models.IGoalResponse | null>,
+        }
+
+        interface IWatchState {
+            watch: Models.IServiceResponse<Models.IWatchResponse | null>,
+        }
+
+        interface IRootState {
             reducerAllMashines: IAllMashinesState,
             reducerAuthorization: IAuthorizationState,
+            reducerMain: IMainState,
+            reducerNote: INoteState,
+            reducerLibrary: ILibraryState,
+            reducerGoal: IGoalState,
+            reducerWatch: IWatchState,
         }
     }
 
-    export class ContainerTraderDiary extends React.PureComponent<any, any> {}
+    interface IContainerProps {
+        containerName: string,
+    }
+
+    export class ContainerNote extends React.PureComponent<IContainerProps> {}
+    export class ContainerLibrary extends React.PureComponent<IContainerProps> {}
+    export class ContainerGoal extends React.PureComponent<IContainerProps> {}
+    export class ContainerWatch extends React.PureComponent<IContainerProps> {}
+    export class ContainerMain extends React.PureComponent<IContainerProps> {}
+    export class ContainerPage extends React.PureComponent<Models.IContainerPageProps> {}
+    export class ContainerTraderDiary extends React.PureComponent<IContainerProps> {}
 
     export const Config: Models.IConfig
     export const GlobalUtil: Models.IGlobalUtil
@@ -38,6 +76,9 @@ declare module 'trader-diary-app' {
 
     export const Button: React.FunctionComponent<Models.IButtonProps>
     export type Button = React.FunctionComponent<Models.IButtonProps>
+
+    export const NavigateButton: React.FunctionComponent<Models.INavigateButtonProps>
+    export type NavigateButton = React.FunctionComponent<Models.INavigateButtonProps>
 
     export const Checkbox: React.FunctionComponent<Models.ICheckboxProps>
     export type Checkbox = React.FunctionComponent<Models.ICheckboxProps>
@@ -48,12 +89,30 @@ declare module 'trader-diary-app' {
     export const Input: React.FunctionComponent<Models.IInputProps>
     export type Input = React.FunctionComponent<Models.IInputProps>
 
+    export const List: React.FunctionComponent<Models.IListProps>
+    export type List = React.FunctionComponent<Models.IListProps>
+
     export const Loader: React.FunctionComponent<Models.ILoaderProps>
     export type Loader = React.FunctionComponent<Models.ILoaderProps>
+
+    export const Point: React.FunctionComponent<Models.IPointProps>
+    export type Point = React.FunctionComponent<Models.IPointProps>
+
+    export const Switcher: React.FunctionComponent<Models.ISwitcherProps>
+    export type Switcher = React.FunctionComponent<Models.ISwitcherProps>
+
+    export const TableNote: React.FunctionComponent<Models.ITextProps>
+    export type TableNote = React.FunctionComponent<Models.ITextProps>
 
     export const Text: React.FunctionComponent<Models.ITextProps>
     export type Text = React.FunctionComponent<Models.ITextProps>
 
     export const TextEditor: React.FunctionComponent<Models.ITextEditorProps>
     export type TextEditor = React.FunctionComponent<Models.ITextEditorProps>
+
+    export const HeaderComposite: React.FunctionComponent<Models.IHeaderCompositeProps>
+    export type HeaderComposite = React.FunctionComponent<Models.IHeaderCompositeProps>
+
+    export const TitleComposite: React.FunctionComponent<Models.ITitleCompositeProps>
+    export type TitleComposite = React.FunctionComponent<Models.ITitleCompositeProps>
 }

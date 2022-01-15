@@ -1,47 +1,64 @@
 declare module 'trader-diary-models' {
     import { Enums } from 'trader-diary-enums'
 
-    import {Action} from 'redux-actions'
+    import { Action } from 'redux-actions'
 
     export namespace Models {
-        export interface IAnyObject {
+        interface IAnyObject {
             [key: string]: any,
         }
 
-        export interface IAction<T> extends Action<T> {
+        interface IAction<T> extends Action<T> {
             payload: T,
         }
 
-        export interface IUrl<P> {
+        interface IUrl<P> {
             url: string,
             header: object,
             params?: P,
         }
 
         /** Service wrapper interfaces - START */
-        export interface IResponseAxios<T> {
+        interface IResponseAxios<T> {
             data: T,
             status: number,
             statusText: string,
             headers: any,
         }
 
-        export interface IResponseData<T> {
+        interface IResponseData<T> {
             data: T,
             status: string,
             headers?: any,
         }
 
-        export interface IServiceResponse<T> {
+        interface IServiceResponse<T> {
             phase: Enums.StatusType,
             error: IError | null,
             date: Date | null,
-            data: T,
+            data: T | null,
         }
         /** Service wrapper interfaces - END */
 
+        /** Navigation interfaces - START */
+        interface ILinkItem {
+            title: string,
+            path: string,
+        }
+
+        interface IRouteItem {
+            path: string,
+            getComponent: () => React.ReactElement<Element>,
+        }
+
+        interface IRouteBillItem {
+            path: string,
+            getBillPage: () => React.ReactElement<Element>,
+        }
+        /** Navigation interfaces - END */
+
         /** GlobalUtil interfaces - START */
-        export interface IOptionsCookie {
+        interface IOptionsCookie {
             path?: string,
             domain?: string,
             expires?: Date,
@@ -51,25 +68,25 @@ declare module 'trader-diary-models' {
             httpOnly?: boolean,
         }
 
-        export interface ICookie {
+        interface ICookie {
             setCookie: (name: string, value: any, options?: IOptionsCookie) => void,
             getCookie: <T>(name: string, json?: boolean) => T | null,
             deleteCookie: (name: string) => void,
         }
 
-        export interface ITimeCheck {
+        interface ITimeCheck {
             performanceCheckStart: (performanceLabel: string) => void,
             performanceCheckStop: (performanceLabel: string, durationLimit: number, isMessage?: boolean) => void,
         }
 
-        export interface ILogger {
+        interface ILogger {
             log: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
             info: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
             warning: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
             error: (isMessage: boolean, message?: any, ...optionalParams: any[]) => void,
         }
 
-        export interface IGlobalUtil {
+        interface IGlobalUtil {
             axios: <T>(
                 url: string,
                 method: Enums.RequestMethodType,
@@ -87,9 +104,14 @@ declare module 'trader-diary-models' {
             /** Mock settings */
             isEnabledAllMashinesMock: boolean,
             isEnabledAuthorizationMock: boolean,
+            isEnabledMainMock: boolean,
+            isEnabledNoteMock: boolean,
+            isEnabledLibraryMock: boolean,
+            isEnabledGoalMock: boolean,
+            isEnabledWatchMock: boolean,
         }
 
-        export interface IConfig {
+        interface IConfig {
             getEnveroment: () => Enums.EnveromentType,
             getUrl: () => string,
             getIsDevelopmentMode: () => boolean,
@@ -98,27 +120,27 @@ declare module 'trader-diary-models' {
         /** Config interfaces - END */
 
         /** ColorsPlatform interfaces - START */
-        export interface IColorsPlatform {
+        interface IColorsPlatform {
             getColorsByType: (type: Enums.ColorType) => string,
             getTypeByColor: (color: string) => Enums.ColorType,
         }
         /** ColorsPlatform interfaces - END */
 
         /** Components interfaces - START */
-        export interface IIconProps {
+        interface IIconProps {
             type: Enums.IconType,
             size: Enums.IconSizeType,
             rotate?: number,
         }
 
-        export interface ICheckboxProps {
+        interface ICheckboxProps {
             type: Enums.CheckboxType,
             isSelected: boolean,
             isEnabled: boolean,
             onTap: (isSelected: boolean) => void,
         }
 
-        export interface ITextProps {
+        interface ITextProps {
             type: Enums.TextType,
             sizeType: Enums.TextSizeType,
             weightType: Enums.TextWeightType,
@@ -129,12 +151,12 @@ declare module 'trader-diary-models' {
             children?: React.ReactNode,
         }
 
-        export interface ILoaderProps {
+        interface ILoaderProps {
             type: Enums.LoaderType,
             isVisible?: boolean,
         }
 
-        export interface IButtonProps {
+        interface IButtonProps {
             type: Enums.ButtonType,
             isEnabled: boolean,
             isLoading: boolean,
@@ -142,7 +164,12 @@ declare module 'trader-diary-models' {
             onClick: () => void,
         }
 
-        export interface IInputProps {
+        interface INavigateButtonProps extends Omit<Omit<IButtonProps, 'onClick'>, 'type'> {
+            type: Enums.NavigateButtonType,
+            isSelected?: boolean,
+        }
+
+        interface IInputProps {
             type: Enums.InputType,
             value: string,
             placeholder: string,
@@ -175,17 +202,136 @@ declare module 'trader-diary-models' {
             type: Enums.DiagramType,
             data: IDiagramData[],
         }
+
+        interface ISwitcherProps {
+            type: Enums.SwitcherType,
+            id: string,
+            isChecked: boolean,
+            onChange: (value: boolean) => void,
+            isEnabled: boolean,
+        }
+
+        interface IUploaderProps {
+            type: Enums.UploaderType,
+            onSubmit: (formData: FormData) => void,
+            acceptList?: Enums.AcceptUploaderType[],
+        }
+
+        interface IListProps {
+            type: Enums.ListType,
+            dataList: ILinkItem[],
+        }
+
+        interface IPointProps {
+            type: Enums.PointType,
+            colorType: Enums.ColorType,
+        }
         /** Components interfaces - END */
 
+        /** Composite interfaces - START */
+        interface IContainerPageProps {
+            type: Enums.ContainerPageType,
+        }
+
+        interface IHeaderCompositeProps {
+            type: Enums.HeaderCompositeType,
+            sectionList: ILinkItem[],
+            connectLink: ILinkItem,
+            performLogout: () => void,
+        }
+
+        interface ITitleCompositeProps {
+            type: Enums.TitleCompositeType,
+            title: string,
+        }
+        /** Composite interfaces - END */
+
         /** Models - START */
-        export interface IError {
+        interface IError {
             type: Enums.ErrorType,
             message: string,
         }
 
-        export interface ISprinklerResponse {
+        interface ISprinklerResponse {
             // FIXME - hide tslint error
             [key: string]: string,
+        }
+
+        interface IMainBillItem {
+            id: string,
+            title: string,
+        }
+
+        interface IMainResponse {
+            mainGoal: string,
+            billList: IMainBillItem[],
+            image: string,
+        }
+
+        interface IBillResponseItem {
+            id: string,
+            dateBuy: Date,
+            countBuy: number,
+            costBuy: number,
+            currencySign: string,
+            fullCostBuy: number,
+            tax: string,
+            dateSell: Date,
+            countSell: number,
+            costSell: number,
+            fullCostSell: number,
+            isShort: boolean,
+            comment: string,
+        }
+
+        interface IBillResponse {
+            data: IBillResponseItem[],
+        }
+
+        interface INoteResponseItem {
+            id: string,
+            date: Date,
+            noteText: string,
+        }
+
+        interface INoteResponse {
+            data: INoteResponseItem[],
+        }
+
+        interface ILibraryResponseItem {
+            id: string,
+            title: string,
+            author: string,
+            isRead: boolean,
+        }
+
+        interface ILibraryResponse {
+            data: ILibraryResponseItem[],
+        }
+
+        interface IGoalResponseItem {
+            id: string,
+            date: Date,
+            goalText: string,
+            comment: string,
+            finishDate: Date,
+            otherComment: string,
+        }
+
+        interface IGoalResponse {
+            data: IGoalResponseItem[],
+        }
+
+        interface IWatchResponseItem {
+            id: string,
+            date: Date,
+            tiker: string,
+            comment: string,
+            fileList: FileList | null,
+        }
+
+        interface IWatchResponse {
+            data: IWatchResponseItem[],
         }
         /** Models - END */
     }

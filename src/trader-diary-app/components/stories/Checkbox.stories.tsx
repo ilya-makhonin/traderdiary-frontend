@@ -1,5 +1,10 @@
 import React from 'react'
 
+import { Models } from 'trader-diary-models'
+
+import { Story } from '@storybook/react'
+
+import { defaultValues } from '../../common/DefaultValues'
 import Checkbox from '../shared/Checkbox/Checkbox'
 
 export default { title: 'Checkbox' }
@@ -8,7 +13,7 @@ interface IState {
     isSelected: boolean,
 }
 
-export const CheckboxMock: React.FunctionComponent = (): React.ReactElement<Element> => {
+export const CheckboxMock: Story<Models.ICheckboxProps>  = (args: Models.ICheckboxProps): React.ReactElement<Element> => {
     const [state, setState] = React.useState<IState>({
         isSelected: false
     })
@@ -22,12 +27,24 @@ export const CheckboxMock: React.FunctionComponent = (): React.ReactElement<Elem
                 paddingLeft: 20,
             }}
         >
-            <Checkbox
-                type={'Default'}
-                isEnabled={true}
-                isSelected={state.isSelected}
-                onTap={(isSelected: boolean): void => setState({ isSelected: !isSelected })}
-            />
+            <Checkbox {...args} />
         </div>
     )
+}
+
+CheckboxMock.args = {
+    type: 'Default',
+    isEnabled: true,
+    isSelected: false,
+    onTap: (isSelected: boolean) => null,
+}
+
+CheckboxMock.argTypes = {
+    type: {
+        control: {
+            type: 'select',
+            options: defaultValues.CheckboxTypeList,
+        },
+        defaultValue: 'Default',
+    },
 }

@@ -50,11 +50,15 @@ module.exports = {
                     options: {
                       presets: ['@babel/preset-env'],
                     }
-                  }
+                }
             },
             {
                 test: /\.css$/,
                 use: ['style-loader', 'css-loader']
+            },
+            {
+                test: /\.scss$/,
+                use: ['style-loader', 'css-loader', 'sass-loader']
             },
             {
                 test: [/\.bmp$/, /\.gif$/, /\.jpe?g$/, /\.png$/, /\.svg$/],
@@ -83,11 +87,11 @@ module.exports = {
             }
         ]
     },
-    optimization: {
-        minimizer: [
-            new CssMinimizerPlugin(),
-        ],
-    },
+    // optimization: {
+    //     minimizer: [
+    //         new CssMinimizerPlugin(),
+    //     ],
+    // },
     plugins: [
         new HtmlWebpackPlugin({
             template: './public/index.html',

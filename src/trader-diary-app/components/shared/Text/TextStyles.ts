@@ -8,6 +8,11 @@ import { ColorsPlatform } from 'trader-diary-app'
 import '../../../common/CommonStyles.css'
 
 const Styles = createUseStyles({
+    xxl: {
+        fontSize: 40,
+        letterSpacing: -0.64,
+        opacity: 1.0,
+    },
     extra: {
         fontSize: 30,
         letterSpacing: -0.64,
@@ -94,6 +99,7 @@ const Styles = createUseStyles({
     },
 
     baseTextStyles: (props: Models.ITextProps) => ({
+        display: 'inline-block',
         color: ColorsPlatform.getColorsByType(props.color),
 
         textAlign: props.align ? util.getAlignHorizontalByType(props.align) : 'left',

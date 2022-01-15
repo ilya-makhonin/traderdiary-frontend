@@ -15,6 +15,9 @@ const Text: React.FunctionComponent<Models.ITextProps> = (props: Models.ITextPro
     let classNameByTypeWeight: string | null = null
 
     switch (props.sizeType) {
+        case 'XXLarge':
+            classNameByType = classes.xxl
+            break
         case 'Extra':
             classNameByType = classes.extra
             break

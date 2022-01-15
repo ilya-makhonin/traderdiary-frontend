@@ -31,15 +31,31 @@ export class DefaultValues {
         data: null,
     }
 
+    ColorTypeList: Enums.ColorType[] = [
+        'White',
+        'Black',
+        'Denim',
+        'Cobalt',
+        'Navy',
+        'Nevada',
+        'RegentGray',
+        'Link',
+        'Signature',
+        'Daintree',
+        'FunBlue',
+    ]
+
     IconSizeTypeList: Enums.IconSizeType[] = [
         'ExtraSmall',
         'Small',
-            /** Add size type for Icon component */
         'Large',
         'ExtraLarge',
         'Loader',
         'Regular',
         'FullScreen',
+        'Logo',
+        'Logout',
+        'LoginQuotes',
     ]
 
     IconTypeList: Enums.IconType[] = [
@@ -50,6 +66,7 @@ export class DefaultValues {
         'GreenCheck',
         'WhiteLoginCorner',
         'LightBlueQuotes',
+        'BlueLogout',
     ]
 
     TextTypeList: Enums.TextType[] = [
@@ -57,7 +74,8 @@ export class DefaultValues {
         'Roboto',
     ]
 
-    TextSizeList: Enums.TextSizeType[] = [
+    TextSizeTypeList: Enums.TextSizeType[] = [
+        'XXLarge',
         'Extra',
         'H1',
         'H2',
@@ -82,6 +100,12 @@ export class DefaultValues {
         'PreWrap'
     ]
 
+    TextAlignTypeList: Enums.AlignHorizontalType[] = [
+        'Left',
+        'Center',
+        'Right',
+    ]
+
     LoaderTypeList: Enums.LoaderType[] = [
         'Default',
         'Overlay',
@@ -92,6 +116,11 @@ export class DefaultValues {
         'FullWidth',
         'FullWidthSlim',
         'Icon',
+        'Logout',
+    ]
+
+    NavigateButtonTypeList: Enums.NavigateButtonType[] = [
+        'Default',
     ]
 
     InputTypeList: Enums.InputType[] = [
@@ -102,6 +131,65 @@ export class DefaultValues {
         'Password',
         'Phone',
     ]
+
+    SwitcherTypeList: Enums.SwitcherType[] = [
+        'Default',
+        'Small',
+    ]
+
+    TextEditorTypeList: Enums.TextEditorType[] = [
+        'Default'
+    ]
+
+    UploaderTypeList: Enums.UploaderType[] = [
+        'Default'
+    ]
+
+    UploaderAcceptFileTypeList: Enums.AcceptUploaderType[] = [
+        'Image',
+        'Audio',
+        'Video',
+        'PDF',
+        'Word',
+        'PowerPoint',
+        'Excel',
+        'Text',
+        'All',
+    ]
+
+    CheckboxTypeList: Enums.CheckboxType[] = [
+        'Default'
+    ]
+
+    HeaderCompositeTypeList: Enums.HeaderCompositeType[] = [
+        'Default'
+    ]
+
+    TitleCompositeTypeList: Enums.TitleCompositeType[] = [
+        'Default'
+    ]
+
+    MainResponse: Models.IMainResponse = {
+        mainGoal: '',
+        billList: [],
+        image: '',
+    }
+
+    NoteResponse: Models.INoteResponse = {
+        data: [],
+    }
+
+    LibraryResponse: Models.ILibraryResponse = {
+        data: [],
+    }
+
+    GoalResponse: Models.IGoalResponse = {
+        data: [],
+    }
+
+    WatchResponse: Models.IWatchResponse = {
+        data: [],
+    }
 
     /** Models - END */
 }

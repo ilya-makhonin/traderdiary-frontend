@@ -1,0 +1,77 @@
+/**
+ * Container of Library.
+ *
+ * @author Makhonin I.V.
+ */
+
+import React from 'react'
+import { connect } from 'react-redux'
+
+import {
+
+    TitleComposite,
+
+    Config,
+    GlobalUtil,
+
+} from 'trader-diary-app'
+
+import { Models } from 'trader-diary-models'
+
+import './ViewLibraryStyles.css'
+
+import {
+    mapStateToProps,
+    mapDispatchToProps,
+
+    IProps,
+} from './LibraryConnection'
+
+const Content = (props: IProps) => {
+    return (
+        <div className={'LibraryContainer'}>
+            <TitleComposite
+                type={'Default'}
+                title={'Моя библиотека'}
+            />
+        </div>
+    )
+}
+
+class ContainerLibrary extends React.PureComponent<IProps> {
+    setIntervalIndex: number | undefined
+    isDev: boolean = Config.getIsDevelopmentMode()
+
+    componentDidMount() {
+        this.props.performContainerInit()
+
+        GlobalUtil.logger.log(this.isDev, this.props.containerName + ' componentDidMount')
+    }
+
+    componentDidUpdate() {
+        // Method for calling some function after container updated
+        // if (this.setIntervalIndex === undefined) {
+        //     this.setIntervalIndex = window.setInterval(() => {}, 5000)
+        // }
+
+        GlobalUtil.logger.log(this.isDev, this.props.containerName + ' ComponentDidUpdate')
+    }
+
+    render() {
+
+        GlobalUtil.checkTime.performanceCheckStart(this.props.containerName)
+
+        const result: React.ReactElement<Element> = <Content {...this.props} />
+
+        GlobalUtil.checkTime.performanceCheckStop(this.props.containerName, 100, this.isDev)
+
+        return result
+    }
+
+    componentWillUnmount() {
+        clearInterval(this.setIntervalIndex)
+        GlobalUtil.logger.log(this.isDev, this.props.containerName + ' componentWillUnmount')
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(ContainerLibrary)

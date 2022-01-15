@@ -174,3 +174,68 @@ export const getTotalValue = (dataList: Models.IDiagramData[]): number => {
     })
     return sum
 }
+
+export const getAcceptTypeListByType = (acceptList?: Enums.AcceptUploaderType[]): string => {
+    if (!acceptList || !acceptList.length) {
+        return '.pdf,image/*'
+    }
+
+    let MimeType: string = ''
+    let currentAcceptList: Enums.AcceptUploaderType[] = acceptList
+
+    if (acceptList.includes('All')) {
+        currentAcceptList = [
+            'PDF',
+            'Image',
+            'Audio',
+            'Video',
+            'Word',
+            'PowerPoint',
+            'Excel',
+            'Text',
+        ]
+    }
+
+    currentAcceptList.forEach((value: Enums.AcceptUploaderType): void => {
+        switch (value) {
+            case 'Image':
+                MimeType += 'image/*,'
+                break
+            case 'Audio':
+                MimeType += 'audio/*,'
+                break
+            case 'Video':
+                MimeType += 'video/*,'
+                break
+            case 'PDF':
+                MimeType += '.pdf,'
+                break
+            case 'Word':
+                MimeType += 'application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,'
+                break
+            case 'PowerPoint':
+                MimeType += 'application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,'
+                break
+            case 'Excel':
+                MimeType += 'application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,'
+                break
+            case 'Text':
+                MimeType += 'text/plain,'
+                break
+        }
+    })
+
+    return MimeType.replace(/.$/, '')
+}
+
+export const getImageSrcFromBlob = (blobData: BufferSource | Blob | string, type: string): string => {
+    const blob = new Blob(
+        [ blobData ],
+        { type: `image/${type}`}
+    )
+
+    const urlCreator = window.URL || window.webkitURL
+    const imageUrl = urlCreator.createObjectURL(blob)
+
+    return imageUrl
+}

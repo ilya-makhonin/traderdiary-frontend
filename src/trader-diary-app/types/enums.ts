@@ -1,17 +1,17 @@
 declare module 'trader-diary-enums' {
     export namespace Enums {
-        export type RequestMethodType = (
+        type RequestMethodType = (
             | 'GET'
             | 'POST'
             | 'DELETE'
         )
 
-        export type OffsetDirectionType = (
+        type OffsetDirectionType = (
             | 'Forward'
             | 'Back'
         )
 
-        export type ErrorType = (
+        type ErrorType = (
             | 'WrongJWTToken'
             | 'PermissionDenied'
             | 'ValuesNotFound'
@@ -19,34 +19,39 @@ declare module 'trader-diary-enums' {
             | 'UnknownError'
         )
 
-        export type StatusType = (
+        type StatusType = (
             | 'InProgress'
             | 'Success'
             | 'Failure'
             | 'Never'
         )
 
-        export type EnveromentType = (
+        type EnveromentType = (
             | 'Development'
             | 'Production'
             | 'Testing'
         )
 
-        export type ColorType = (
+        type ColorType = (
             | 'White'
             | 'Black'
             | 'Denim'
             | 'Cobalt'
+            | 'LightCobalt'
             | 'Navy'
             | 'Nevada'
             | 'RegentGray'
+            | 'Link'
+            | 'Signature'
+            | 'Daintree'
+            | 'FunBlue'
         )
 
-        export type CheckboxType = (
+        type CheckboxType = (
             | 'Default'
         )
 
-        export type IconType = (
+        type IconType = (
             | 'CheckboxOn'
             | 'CheckboxOff'
             | 'WhiteLogo'
@@ -54,9 +59,11 @@ declare module 'trader-diary-enums' {
             | 'GreenCheck'
             | 'WhiteLoginCorner'
             | 'LightBlueQuotes'
+            | 'BlueLogout'
+            | 'BluePlus'
         )
 
-        export type IconSizeType = (
+        type IconSizeType = (
             | 'ExtraSmall'
             | 'Small'
             /** Add size type for Icon component */
@@ -67,20 +74,22 @@ declare module 'trader-diary-enums' {
             | 'FullScreen'
             | 'Logo'
             | 'LoginQuotes'
+            | 'Logout'
         )
 
-        export type AlignHorizontalType = (
+        type AlignHorizontalType = (
             | 'Left'
             | 'Center'
             | 'Right'
         )
 
-        export type TextType = (
+        type TextType = (
             | 'Questrial'
             | 'Roboto'
         )
 
-        export type TextSizeType = (
+        type TextSizeType = (
+            | 'XXLarge'
             | 'Extra'
             | 'H1'
             | 'H2'
@@ -91,7 +100,7 @@ declare module 'trader-diary-enums' {
             | 'Calibri'
         )
 
-        export type TextWeightType = (
+        type TextWeightType = (
             | 'Regular'
             | 'Black'
             | 'Bold'
@@ -100,24 +109,31 @@ declare module 'trader-diary-enums' {
             | 'Thin'
         )
 
-        export type TextWrapType = (
+        type TextWrapType = (
             | 'Normal'
             | 'PreWrap'
         )
 
-        export type LoaderType = (
+        type LoaderType = (
             | 'Default'
             | 'Overlay'
         )
 
-        export type ButtonType = (
+        type ButtonType = (
             | 'Default'
             | 'FullWidth'
             | 'FullWidthSlim'
             | 'Icon'
+            | 'Logout'
         )
 
-        export type InputType = (
+        type NavigateButtonType = (
+            | 'Default'
+            | 'Big'
+            | 'Small'
+        )
+
+        type InputType = (
             | 'Default'
             | 'Login'
             | 'Password'
@@ -126,7 +142,53 @@ declare module 'trader-diary-enums' {
             | 'Email'
         )
 
-        export type TextEditorType = (
+        type TextEditorType = (
+            | 'Default'
+        )
+
+        type SwitcherType = (
+            | 'Default'
+            | 'Small'
+        )
+
+        type UploaderType = (
+            | 'Default'
+        )
+
+        type AcceptUploaderType = (
+            | 'Image'
+            | 'Audio'
+            | 'Video'
+            | 'PDF'
+            | 'Word'
+            | 'PowerPoint'
+            | 'Excel'
+            | 'Text'
+            | 'All'
+        )
+
+        type HeaderCompositeType = (
+            | 'Default'
+        )
+
+        type ListType = (
+            | 'NavigationHeader'
+            | 'NavigationList'
+        )
+
+        type PointType = (
+            | 'Small'
+        )
+
+        type ContainerPageType = (
+            | 'Note'
+            | 'Goal'
+            | 'Library'
+            | 'Watch'
+            | 'Statistic'
+        )
+
+        type TitleCompositeType = (
             | 'Default'
         )
 
