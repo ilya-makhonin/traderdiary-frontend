@@ -165,6 +165,11 @@ export class DefaultValues {
         'Default'
     ]
 
+    DatepickerTypeList: Enums.DatepickerType[] = [
+        'Default',
+        'Input',
+    ]
+
     HeaderCompositeTypeList: Enums.HeaderCompositeType[] = [
         'Default'
     ]

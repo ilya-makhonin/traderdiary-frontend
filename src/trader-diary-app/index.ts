@@ -6,6 +6,7 @@ import RootReducer from './redux/reducer/RootReducer'
 import Button from './components/shared/Button/Button'
 import NavigateButton from './components/shared/Button/NavigateButton'
 import Checkbox from './components/shared/Checkbox/Checkbox'
+import Datepicker from './components/shared/Datepicker/Datepicker'
 import Diagram from './components/shared/Diagram/Diagram'
 import Icon from './components/shared/Icon/Icon'
 import Input from './components/shared/Input/Input'
@@ -37,6 +38,7 @@ export {
     Button,
     NavigateButton,
     Checkbox,
+    Datepicker,
     Diagram,
     Icon,
     Input,

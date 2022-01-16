@@ -1,5 +1,6 @@
 import React from 'react'
-import classNames from 'classnames'
+
+import { GlobalUtil } from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
 
@@ -11,7 +12,7 @@ const Checkbox: React.FunctionComponent<Models.ICheckboxProps> = (props: Models.
 
     return (
         <div
-            className={classNames(
+            className={GlobalUtil.classNames(
                 classes.baseStyles,
                 !props.isEnabled
                     ? classes.baseStylesDisabled

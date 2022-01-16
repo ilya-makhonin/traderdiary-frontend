@@ -226,6 +226,13 @@ declare module 'trader-diary-models' {
             type: Enums.DiagramType,
             dataList: IDiagramData[],
         }
+
+        interface IDatepickerProps {
+            type: Enums.DatepickerType,
+            isEnabled: boolean,
+            selectedDate: Date | null,
+            onChange: (newDate: Date | null) => void
+        }
         /** Components interfaces - END */
 
         /** Composite interfaces - START */

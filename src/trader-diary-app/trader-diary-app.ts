@@ -83,6 +83,9 @@ declare module 'trader-diary-app' {
     export const Checkbox: React.FunctionComponent<Models.ICheckboxProps>
     export type Checkbox = React.FunctionComponent<Models.ICheckboxProps>
 
+    export const Datepicker: React.FunctionComponent<Models.IDatepickerProps>
+    export type Datepicker = React.FunctionComponent<Models.IDatepickerProps>
+
     export const Diagram: React.FunctionComponent<Models.IDiagramProps>
     export type Diagram = React.FunctionComponent<Models.IDiagramProps>
 

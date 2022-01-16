@@ -2,7 +2,7 @@ import React from 'react'
 
 import { Models } from 'trader-diary-models'
 
-import { Note, Type } from '../shared/Table'
+import { Note, Library, Type } from '../shared/Table'
 
 import { Story } from '@storybook/react'
 
@@ -70,6 +70,85 @@ NoteTableMock.args = {
 }
 
 NoteTableMock.argTypes = {
+    type: {
+        control: {
+            type: 'select',
+            options: [ 'Default' ],
+        },
+        defaultValue: 'Default',
+    },
+}
+
+export const LibraryTableMock: Story<Type.LibraryProps> = (args: Type.LibraryProps): React.ReactElement<Element> => {
+    return (
+        <div
+            style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                paddingTop: 10,
+                paddingLeft: 20,
+            }}
+        >
+            <Library {...args} />
+        </div>
+    )
+}
+
+LibraryTableMock.args = {
+    type: 'Default',
+    dataList: [
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            author: 'Author',
+            title: 'Book name',
+            isRead: true,
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-1',
+            author: 'Author',
+            title: 'Book name',
+            isRead: false,
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-2',
+            author: 'Author',
+            title: 'Book name',
+            isRead: true,
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-3',
+            author: 'Author',
+            title: 'Book name',
+            isRead: false,
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-4',
+            author: 'Author',
+            title: 'Book name',
+            isRead: true,
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-5',
+            author: 'Author',
+            title: 'Book name',
+            isRead: false,
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-6',
+            author: 'Author',
+            title: 'Book name',
+            isRead: true,
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-7',
+            author: 'Author',
+            title: 'Book name',
+            isRead: false,
+        },
+    ],
+}
+
+LibraryTableMock.argTypes = {
     type: {
         control: {
             type: 'select',

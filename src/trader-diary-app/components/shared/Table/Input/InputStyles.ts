@@ -20,11 +20,13 @@ const Styles = createUseStyles({
         outline: 'none',
         background: 'transparent',
         boxSizing: 'border-box',
-        paddingLeft: 6,
+        padding: 0,
+        margin: 0,
 
         '&:focus': {
             border: `1px solid ${ColorsPlatform.getColorsByType('Cobalt')}`,
             borderRadius: 5,
+            paddingLeft: 6,
         },
     },
     /** Base styles -END */

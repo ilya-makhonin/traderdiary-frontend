@@ -18,6 +18,8 @@ import {
 
 import { Models } from 'trader-diary-models'
 
+import { Library } from '../../components/shared/Table'
+
 import './ViewLibraryStyles.css'
 
 import {
@@ -34,6 +36,12 @@ const Content = (props: IProps) => {
                 type={'Default'}
                 title={'Моя библиотека'}
             />
+            <div className={'LibraryTableContainer'}>
+                <Library
+                    type={'Default'}
+                    dataList={props.library.data ? props.library.data.data : []}
+                />
+            </div>
         </div>
     )
 }

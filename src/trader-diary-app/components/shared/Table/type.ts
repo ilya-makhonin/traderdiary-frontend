@@ -19,6 +19,29 @@ export type NoteRowProps = {
     noteText: string,
 }
 
+export type LibraryTabelType = (
+    | 'Default'
+)
+
+export type LibraryDataItem = {
+    id: string,
+    author: string,
+    title: string,
+    isRead: boolean,
+}
+
+export type LibraryProps = {
+    type: LibraryTabelType,
+    dataList: Array<LibraryDataItem>,
+}
+
+export type LibraryRowProps = {
+    isColor: boolean,
+    author: string,
+    title: string,
+    isRead: boolean,
+}
+
 export type InputType = (
     | 'Default'
 )

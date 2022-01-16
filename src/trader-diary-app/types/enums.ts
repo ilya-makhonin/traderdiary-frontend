@@ -195,5 +195,10 @@ declare module 'trader-diary-enums' {
         type DiagramType = (
             | 'Default'
         )
+
+        type DatepickerType = (
+            | 'Default'
+            | 'Input'
+        )
     }
 }
