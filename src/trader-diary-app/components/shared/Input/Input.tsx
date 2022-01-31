@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { ChangeEventHandler } from 'react'
 
 import { Text } from 'trader-diary-app'
 import { Models } from 'trader-diary-models'
@@ -150,6 +150,24 @@ const renderPassword = (props: Models.IInputProps): React.ReactElement<Models.II
     )
 }
 
+const renderTextArea = (props: Models.IInputProps): React.ReactElement<Models.IInputProps> => {
+    const classes = InputStyles()
+
+    return (
+        <label className={classes.textarea}>
+            <textarea
+                className={classes.textareaInput}
+                value={props.value}
+                onChange={
+                    (event: React.ChangeEvent<HTMLTextAreaElement>) => props.onChange(event.target.value)
+                }
+                onFocus={(event: React.FocusEvent<HTMLTextAreaElement>) => null}
+                onBlur={(event: React.FocusEvent<HTMLTextAreaElement>) => null}
+            />
+        </label>
+    )
+}
+
 const Input: React.FunctionComponent<Models.IInputProps> = (props: Models.IInputProps): React.ReactElement<Models.IInputProps> => {
     switch (props.type) {
         case 'Default':
@@ -164,6 +182,8 @@ const Input: React.FunctionComponent<Models.IInputProps> = (props: Models.IInput
             return renderDefault(props)
         case 'Email':
             return renderDefault(props)
+        case 'TextArea':
+            return renderTextArea(props)
         default:
             return renderDefault(props)
     }

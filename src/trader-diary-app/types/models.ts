@@ -109,6 +109,7 @@ declare module 'trader-diary-models' {
             isEnabledLibraryMock: boolean,
             isEnabledGoalMock: boolean,
             isEnabledWatchMock: boolean,
+            isEnabledSettingsMock: boolean,
         }
 
         interface IConfig {
@@ -232,6 +233,18 @@ declare module 'trader-diary-models' {
             isEnabled: boolean,
             selectedDate: Date | null,
             onChange: (newDate: Date | null) => void
+        }
+
+        interface ITabItem<T> {
+            title: string,
+            value: T,
+        }
+
+        interface ITabProps<T = string> {
+            type: Enums.TabType,
+            inputValue: ITabItem<T>,
+            dataList: ITabItem<T>[],
+            onChange: (value: ITabItem<T>) => void,
         }
         /** Components interfaces - END */
 

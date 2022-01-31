@@ -12,11 +12,6 @@ declare module 'trader-diary-app' {
     import Schemes from 'trader-diary-schemes'
 
     export namespace State {
-        interface IAllMashinesState {
-            // FIXME - hide tslint error
-            test: string,
-        }
-
         interface IAuthorizationState {
             inputLogin: string,
             inputPassword: string,
@@ -46,14 +41,22 @@ declare module 'trader-diary-app' {
             watch: Models.IServiceResponse<Models.IWatchResponse | null>,
         }
 
+        interface ISettingsState {
+            inputBrokerCommission: string | null,
+            inputArchiveBill: string | null,
+            inputStartArchiveDate: Date | null,
+            inputEndArchiveDate: Date | null,
+            inputCentFix: Enums.CentFixType,
+        }
+
         interface IRootState {
-            reducerAllMashines: IAllMashinesState,
             reducerAuthorization: IAuthorizationState,
             reducerMain: IMainState,
             reducerNote: INoteState,
             reducerLibrary: ILibraryState,
             reducerGoal: IGoalState,
             reducerWatch: IWatchState,
+            reducerSettings: ISettingsState,
         }
     }
 

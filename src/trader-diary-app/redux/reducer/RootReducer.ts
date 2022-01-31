@@ -8,22 +8,22 @@ import {combineReducers, Reducer} from 'redux'
 
 import { State } from 'trader-diary-app'
 
-import reducerAllMashines from './ReducerAllMashines'
 import reducerAuthorization from './ReducerAuthorization'
 import reducerMain from './ReducerMain'
 import reducerNote from './ReducerNote'
 import reducerLibrary from './ReducerLibrary'
 import reducerGoal from './ReducerGoal'
 import reducerWatch from './ReducerWatch'
+import reducerSettings from './ReducerSettings'
 
 const reducerRoot: Reducer<State.IRootState> = combineReducers<State.IRootState>({
-    reducerAllMashines: reducerAllMashines,
     reducerAuthorization: reducerAuthorization,
     reducerMain: reducerMain,
     reducerNote: reducerNote,
     reducerLibrary: reducerLibrary,
     reducerGoal: reducerGoal,
     reducerWatch: reducerWatch,
+    reducerSettings: reducerSettings,
 })
 
 export default reducerRoot

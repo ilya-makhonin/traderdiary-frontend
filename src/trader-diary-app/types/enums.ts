@@ -140,6 +140,7 @@ declare module 'trader-diary-enums' {
             | 'Number'
             | 'Phone'
             | 'Email'
+            | 'TextArea'
         )
 
         type TextEditorType = (
@@ -199,6 +200,16 @@ declare module 'trader-diary-enums' {
         type DatepickerType = (
             | 'Default'
             | 'Input'
+        )
+
+        type TabType = (
+            | 'Default'
+        )
+
+        type CentFixType = (
+            | 'Zero'
+            | 'One'
+            | 'Two'
         )
     }
 }

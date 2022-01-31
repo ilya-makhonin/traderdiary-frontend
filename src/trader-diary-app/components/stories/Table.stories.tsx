@@ -2,7 +2,7 @@ import React from 'react'
 
 import { Models } from 'trader-diary-models'
 
-import { Note, Library, Type } from '../shared/Table'
+import { Goal, Note, Library, Type } from '../shared/Table'
 
 import { Story } from '@storybook/react'
 
@@ -149,6 +149,101 @@ LibraryTableMock.args = {
 }
 
 LibraryTableMock.argTypes = {
+    type: {
+        control: {
+            type: 'select',
+            options: [ 'Default' ],
+        },
+        defaultValue: 'Default',
+    },
+}
+
+export const GoalTableMock: Story<Type.GoalProps> = (args: Type.GoalProps): React.ReactElement<Element> => {
+    return (
+        <div
+            style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                paddingTop: 10,
+                paddingLeft: 20,
+            }}
+        >
+            <Goal {...args} />
+        </div>
+    )
+}
+
+GoalTableMock.args = {
+    type: 'Default',
+    dataList: [
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            date: new Date(),
+            goalText: 'Goal Text',
+            comment: 'Comment',
+            finishDate: new Date(),
+            otherComment: 'Other Comment',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            date: new Date(),
+            goalText: 'Goal Text',
+            comment: 'Comment',
+            finishDate: new Date(),
+            otherComment: 'Other Comment',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            date: new Date(),
+            goalText: 'Goal Text',
+            comment: 'Comment',
+            finishDate: new Date(),
+            otherComment: 'Other Comment',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            date: new Date(),
+            goalText: 'Goal Text',
+            comment: 'Comment',
+            finishDate: new Date(),
+            otherComment: 'Other Comment',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            date: new Date(),
+            goalText: 'Goal Text',
+            comment: 'Comment',
+            finishDate: new Date(),
+            otherComment: 'Other Comment',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            date: new Date(),
+            goalText: 'Goal Text',
+            comment: 'Comment',
+            finishDate: new Date(),
+            otherComment: 'Other Comment',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            date: new Date(),
+            goalText: 'Goal Text',
+            comment: 'Comment',
+            finishDate: new Date(),
+            otherComment: 'Other Comment',
+        },
+        {
+            id: 'NoteTableMock-DataList-Item-0',
+            date: new Date(),
+            goalText: 'Goal Text',
+            comment: 'Comment',
+            finishDate: new Date(),
+            otherComment: 'Other Comment',
+        },
+    ],
+}
+
+GoalTableMock.argTypes = {
     type: {
         control: {
             type: 'select',

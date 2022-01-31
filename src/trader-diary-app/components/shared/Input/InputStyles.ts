@@ -91,6 +91,37 @@ const Styles = createUseStyles({
     email: {},
     emailInput: {},
     emailError: {},
+
+    textarea: {
+        maxWidth: 405,
+        width: '100%',
+        height: '50%',
+        maxHeight: 165,
+        padding: 0,
+        margin: 0,
+    },
+    textareaInput: {
+        fontFamily: 'Roboto',
+        fontSize: 14,
+        maxWidth: 405,
+        width: '100%',
+        height: '100%',
+        maxHeight: 110,
+        borderRadius: 0,
+        border: 'none',
+        outline: 'none',
+        backgroundColor: 'transparent',
+        boxSizing: 'border-box',
+        resize: 'none',
+        padding: 0,
+        margin: 0,
+
+        '&:focus': {
+            border: `1px solid ${ColorsPlatform.getColorsByType('Cobalt')}`,
+            borderRadius: 6,
+            paddingLeft: 6,
+        },
+    },
     /** Base styles -END */
 })
 

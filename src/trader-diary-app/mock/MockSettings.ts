@@ -1,5 +1,5 @@
 /**
- * Mock data for Authorized container.
+ * Mock data for Settings container.
  *
  * @author Makhonin I.V.
  */
@@ -12,14 +12,14 @@ import { Config } from 'trader-diary-app'
 
 const isDev: boolean = Config.getIsDevelopmentMode()
 
-const callGetSprinklerTimeout: number = 200
+const callGetSettingsTimeout: number = 200
 
-export const callGetSprinkler = (
-    success: (response: Models.IResponseData<Models.ISprinklerResponse[]>) => void,
+export const callGetSettings = (
+    success: (response: Models.IResponseData<any>) => void,
     failure: (response: Models.IError) => void,
 ): void => {
 
-    let mockData: Models.ISprinklerResponse[] = []
+    let mockData: null = null
     let mockErrorData: Models.IError = { ...defaultValues.Error }
     let isMockError: boolean = false
 
@@ -32,5 +32,5 @@ export const callGetSprinkler = (
         } else {
             failure(mockErrorData)
         }
-    }, isDev ? callGetSprinklerTimeout : Math.random() * (500) + 500)
+    }, isDev ? callGetSettingsTimeout : Math.random() * (500) + 500)
 }

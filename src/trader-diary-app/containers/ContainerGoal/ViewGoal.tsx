@@ -18,6 +18,8 @@ import {
 
 import { Models } from 'trader-diary-models'
 
+import { Goal } from '../../components/shared/Table'
+
 import './ViewGoalStyles.css'
 
 import {
@@ -34,6 +36,12 @@ const Content = (props: IProps) => {
                 type={'Default'}
                 title={'Мои цели'}
             />
+            <div className={'GoalTableContainer'}>
+                <Goal
+                    type={'Default'}
+                    dataList={props.goal.data ? props.goal.data.data : []}
+                />
+            </div>
         </div>
     )
 }

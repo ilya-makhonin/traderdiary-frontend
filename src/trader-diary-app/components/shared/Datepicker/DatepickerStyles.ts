@@ -13,7 +13,7 @@ const Styles = createUseStyles({
 
     default: {
         fontFamily: 'Roboto',
-        fontSize: 18,
+        fontSize: 14,
         letterSpacing: -0.64,
         background: 'transparent',
         border: `1px solid transparent`,

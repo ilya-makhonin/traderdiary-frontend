@@ -1,5 +1,5 @@
 /**
- * Container of All Mashines.
+ * Container of Settings.
  *
  * @author Makhonin I.V.
  */
@@ -14,16 +14,24 @@ import {
 
 } from 'trader-diary-app'
 
-import './ViewAllMashinesStyles.css'
+import { Models } from 'trader-diary-models'
+
+import './ViewSettingsStyles.css'
 
 import {
     mapStateToProps,
     mapDispatchToProps,
 
     IProps,
-} from './AllMashineConnection'
+} from './SettingsConnection'
 
-class ContainerAllMashines extends React.PureComponent<IProps> {
+const Content = (props: IProps) => {
+    return (
+        <div className={'SettingsContainer'} />
+    )
+}
+
+class ContainerSettings extends React.PureComponent<IProps> {
     setIntervalIndex: number | undefined
     isDev: boolean = Config.getIsDevelopmentMode()
 
@@ -34,13 +42,6 @@ class ContainerAllMashines extends React.PureComponent<IProps> {
     }
 
     componentDidUpdate() {
-        // Method for calling some function after container updated
-        if (this.setIntervalIndex === undefined) {
-            this.setIntervalIndex = window.setInterval(() => {
-                this.props.callGetSprinkler()
-            }, 5000)
-        }
-
         GlobalUtil.logger.log(this.isDev, this.props.containerName + ' ComponentDidUpdate')
     }
 
@@ -48,9 +49,7 @@ class ContainerAllMashines extends React.PureComponent<IProps> {
 
         GlobalUtil.checkTime.performanceCheckStart(this.props.containerName)
 
-        const result: React.ReactElement<Element> = (
-            <div>Component</div>
-        )
+        const result: React.ReactElement<Element> = <Content {...this.props} />
 
         GlobalUtil.checkTime.performanceCheckStop(this.props.containerName, 100, this.isDev)
 
@@ -63,4 +62,4 @@ class ContainerAllMashines extends React.PureComponent<IProps> {
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(ContainerAllMashines)
+export default connect(mapStateToProps, mapDispatchToProps)(ContainerSettings)

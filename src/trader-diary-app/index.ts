@@ -14,6 +14,7 @@ import List from './components/shared/List/List'
 import Loader from './components/shared/Loader/Loader'
 import Point from './components/shared/Point/Point'
 import Switcher from './components/shared/Switcher/Switcher'
+import Tab from './components/shared/Tab/Tab'
 import Text from './components/shared/Text/Text'
 import TextEditor from './components/shared/TextEditor/TextEditor'
 import Uploader from './components/shared/Uploader/Uploader'
@@ -46,6 +47,7 @@ export {
     Loader,
     Point,
     Switcher,
+    Tab,
     Text,
     TextEditor,
     Uploader,

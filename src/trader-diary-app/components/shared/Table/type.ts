@@ -42,6 +42,33 @@ export type LibraryRowProps = {
     isRead: boolean,
 }
 
+export type GoalTabelType = (
+    | 'Default'
+)
+
+export type GoalDataItem = {
+    id: string,
+    date: Date,
+    goalText: string,
+    comment: string,
+    finishDate: Date,
+    otherComment: string,
+}
+
+export type GoalProps = {
+    type: GoalTabelType,
+    dataList: Array<GoalDataItem>,
+}
+
+export type GoalRowProps = {
+    isColor: boolean,
+    date: Date,
+    goalText: string,
+    comment: string,
+    finishDate: Date,
+    otherComment: string,
+}
+
 export type InputType = (
     | 'Default'
 )
