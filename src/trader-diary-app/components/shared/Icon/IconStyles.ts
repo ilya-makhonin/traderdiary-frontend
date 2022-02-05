@@ -1,6 +1,11 @@
 import {createUseStyles} from 'react-jss'
 
 const Styles = createUseStyles({
+    xxSmall: {
+        width: '12px',
+        height: '12px',
+    },
+
     extraSmall: {
         width: '16px',
         height: '16px',

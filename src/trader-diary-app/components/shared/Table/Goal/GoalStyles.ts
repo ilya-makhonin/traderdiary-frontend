@@ -14,7 +14,6 @@ export const GoalRowStyles = createUseStyles({
         height: 120,
         display: 'flex',
         justifyContent: 'space-between',
-        alignItems: 'center',
         backgroundColor: (props: IStylesProps) => (
             props.isColor
                 ? ColorsPlatform.getColorsByType('LightCobalt')

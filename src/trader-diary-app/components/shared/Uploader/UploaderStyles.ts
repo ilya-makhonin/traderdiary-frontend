@@ -1,21 +1,54 @@
 import {createUseStyles} from 'react-jss'
 
 const Styles = createUseStyles({
-    container: {
+    containerDefault: {
         width: 360,
         margin: 0,
         padding: 0,
     },
 
+    containerTable: {
+        width: '100%',
+        margin: 0,
+        padding: 0,
+    },
+
     dropzone: {
+        height: 160,
         border: '2px dashed rgba(0, 66, 105, 0.28)',
     },
 
-    inputLabel: {
+    inputLabelDefault: {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         height: 45,
+    },
+
+    inputLabelTable: {
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        height: 84,
+    },
+
+    inputLabelTableButton: {
+        width: 158,
+        height: 32,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0, 66, 105, 0.07)',
+        borderRadius: 4,
+        marginTop: 12,
+    },
+
+    inputLabelTableButtonText: {
+        padding: 0,
+        paddingBottom: 4,
+        margin: 0,
+        marginLeft: 11,
     },
 })
 

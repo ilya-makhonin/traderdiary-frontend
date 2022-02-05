@@ -46,6 +46,7 @@ export class DefaultValues {
     ]
 
     IconSizeTypeList: Enums.IconSizeType[] = [
+        'XXSmall',
         'ExtraSmall',
         'Small',
         'Large',
@@ -67,6 +68,7 @@ export class DefaultValues {
         'WhiteLoginCorner',
         'LightBlueQuotes',
         'BlueLogout',
+        'BlueClip',
     ]
 
     TextTypeList: Enums.TextType[] = [
@@ -130,6 +132,8 @@ export class DefaultValues {
         'Number',
         'Password',
         'Phone',
+        'TextArea',
+        'Percent',
     ]
 
     SwitcherTypeList: Enums.SwitcherType[] = [
@@ -138,11 +142,12 @@ export class DefaultValues {
     ]
 
     TextEditorTypeList: Enums.TextEditorType[] = [
-        'Default'
+        'Default',
     ]
 
     UploaderTypeList: Enums.UploaderType[] = [
-        'Default'
+        'Default',
+        'Table',
     ]
 
     UploaderAcceptFileTypeList: Enums.AcceptUploaderType[] = [

@@ -61,6 +61,7 @@ declare module 'trader-diary-enums' {
             | 'LightBlueQuotes'
             | 'BlueLogout'
             | 'BluePlus'
+            | 'BlueClip'
         )
 
         type IconSizeType = (
@@ -75,6 +76,7 @@ declare module 'trader-diary-enums' {
             | 'Logo'
             | 'LoginQuotes'
             | 'Logout'
+            | 'XXSmall'
         )
 
         type AlignHorizontalType = (
@@ -141,6 +143,7 @@ declare module 'trader-diary-enums' {
             | 'Phone'
             | 'Email'
             | 'TextArea'
+            | 'Percent'
         )
 
         type TextEditorType = (
@@ -154,6 +157,7 @@ declare module 'trader-diary-enums' {
 
         type UploaderType = (
             | 'Default'
+            | 'Table'
         )
 
         type AcceptUploaderType = (

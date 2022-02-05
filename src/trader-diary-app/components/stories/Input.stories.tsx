@@ -45,7 +45,7 @@ export const InputMock: Story<Models.IInputProps> = (args: Models.IInputProps): 
     )
 }
 
-export const InputPasswordMock: Story<Models.IInputProps> = (args: Models.IInputProps): React.ReactElement<Element> => {
+export const InputWithHookMock: Story<Models.IInputProps> = (args: Models.IInputProps): React.ReactElement<Element> => {
     const [state, setState] = React.useState<IState>({
         value: '',
     })
@@ -71,6 +71,7 @@ export const InputPasswordMock: Story<Models.IInputProps> = (args: Models.IInput
                 }
                 isError={isInputError}
                 checkError={(isError: boolean) => setError(isError)}
+                key={JSON.stringify(args)}
             />
         </div>
     )
@@ -92,7 +93,9 @@ InputMock.argTypes = {
     type: {
         control: {
             type: 'select',
-            options: defaultValues.InputTypeList.filter((value: Enums.InputType) => value !== 'Password'),
+            options: defaultValues.InputTypeList.filter(
+                (value: Enums.InputType) => value !== 'Password' && value !== 'Percent'
+            ),
         },
         defaultValue: 'Login',
     },
@@ -100,7 +103,7 @@ InputMock.argTypes = {
     isError: { control: { disable: true } },
 }
 
-InputPasswordMock.args = {
+InputWithHookMock.args = {
     type: 'Password',
     value: '',
     placeholder: 'placeholder',
@@ -112,8 +115,14 @@ InputPasswordMock.args = {
     checkError: (isError: boolean) => null,
 }
 
-InputPasswordMock.argTypes = {
-    type: { control: { disable: true } },
+InputWithHookMock.argTypes = {
+    type: {
+        control: {
+            type: 'select',
+            options: [ 'Password', 'Percent' ],
+        },
+        defaultValue: 'Password',
+    },
     value: { control: { disable: true } },
     isError: { control: { disable: true } },
 }

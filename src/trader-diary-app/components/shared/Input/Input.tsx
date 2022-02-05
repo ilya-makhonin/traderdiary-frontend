@@ -12,6 +12,10 @@ interface IPasswordShowValue {
     isShow: boolean,
 }
 
+interface IPercentValue {
+    value: string,
+}
+
 const renderDefault = (props: Models.IInputProps): React.ReactElement<Models.IInputProps> => {
     const classes = InputStyles()
 
@@ -41,7 +45,11 @@ const renderDefault = (props: Models.IInputProps): React.ReactElement<Models.IIn
                     (event: React.FocusEvent<HTMLInputElement>): void => props.onBlur && props.onBlur(event)
                 }
             />
-            { /*<span className={classes.defaultError}>Error</span>*/ }
+            {
+                props.isError
+                    ? <span className={classes.defaultError}>Error</span>
+                    : null
+            }
         </label>
     )
 }
@@ -168,6 +176,54 @@ const renderTextArea = (props: Models.IInputProps): React.ReactElement<Models.II
     )
 }
 
+const renderPercent = (props: Models.IInputProps): React.ReactElement<Models.IInputProps> => {
+    const classes = InputStyles()
+    const [state, setState] = React.useState<IPercentValue>({
+        value: props.value,
+    })
+
+    return (
+        <label className={classes.percent}>
+            <input
+                className={classes.percentInput}
+                type={'text'}
+                value={state.value}
+                placeholder={props.placeholder}
+                onChange={
+                    (event: React.ChangeEvent<HTMLInputElement>): void => setState(
+                        { ...state, value: event.target.value }
+                    )
+                }
+                onFocus={
+                    (event: React.FocusEvent<HTMLInputElement>): void => {
+                        setState({ ...state, value: state.value.replace(' %', '') })
+
+                        if (props.onFocus) {
+                            props.onFocus(event)
+                        }
+                    }
+                }
+                onBlur={
+                    (event: React.FocusEvent<HTMLInputElement>): void => {
+                        props.onChange(state.value)
+
+                        setState({ ...state, value: state.value + ' %' })
+
+                        if (props.onBlur) {
+                            props.onBlur(event)
+                        }
+                    }
+                }
+            />
+            {
+                props.isError
+                    ? <span className={classes.percentError}>Error</span>
+                    : null
+            }
+        </label>
+    )
+}
+
 const Input: React.FunctionComponent<Models.IInputProps> = (props: Models.IInputProps): React.ReactElement<Models.IInputProps> => {
     switch (props.type) {
         case 'Default':
@@ -184,6 +240,8 @@ const Input: React.FunctionComponent<Models.IInputProps> = (props: Models.IInput
             return renderDefault(props)
         case 'TextArea':
             return renderTextArea(props)
+        case 'Percent':
+            return renderPercent(props)
         default:
             return renderDefault(props)
     }

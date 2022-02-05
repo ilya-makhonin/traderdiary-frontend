@@ -34,11 +34,15 @@ const IconImages = {
     },
 
     Logout: {
-        blue: require('./Images/blue_logout.png')
+        blue: require('./Images/blue_logout.png'),
     },
 
     Plus: {
-        blue: require('./Images/blue_plus.png')
+        blue: require('./Images/blue_plus.png'),
+    },
+
+    Clip: {
+        blue: require('./Images/blue_clip.png'),
     },
 }
 
@@ -62,6 +66,8 @@ const getIconByType = (type: Enums.IconType): string => {
             return IconImages.Logout.blue
         case 'BluePlus':
             return IconImages.Plus.blue
+        case 'BlueClip':
+            return IconImages.Clip.blue
         default:
             throw new Error('Error icon type!')
     }
@@ -69,6 +75,8 @@ const getIconByType = (type: Enums.IconType): string => {
 
 const getIconSize = (size: Enums.IconSizeType, classes: any): string => {
     switch (size) {
+        case 'XXSmall':
+            return classes.xxSmall
         case 'ExtraSmall':
             return classes.extraSmall
         case 'Small':

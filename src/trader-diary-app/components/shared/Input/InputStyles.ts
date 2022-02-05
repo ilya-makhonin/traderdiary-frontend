@@ -122,6 +122,26 @@ const Styles = createUseStyles({
             paddingLeft: 6,
         },
     },
+
+    percent: {
+        display: 'flex',
+        flexDirection: 'column',
+        margin: 0,
+        padding: 0,
+    },
+    percentInput: {
+        fontFamily: 'Roboto',
+        fontSize: 14,
+        textAlign: 'right',
+        width: 165,
+        height: 48,
+        borderRadius: 4,
+        border: `1px solid ${ColorsPlatform.getColorsByType('RegentGray')}`,
+        boxSizing: 'border-box',
+        padding: '0 12px',
+        marginTop: 16,
+    },
+    percentError: {},
     /** Base styles -END */
 })
 
