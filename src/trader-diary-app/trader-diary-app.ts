@@ -68,6 +68,7 @@ declare module 'trader-diary-app' {
     export class ContainerLibrary extends React.PureComponent<IContainerProps> {}
     export class ContainerGoal extends React.PureComponent<IContainerProps> {}
     export class ContainerWatch extends React.PureComponent<IContainerProps> {}
+    export class ContainerSettings extends React.PureComponent<IContainerProps> {}
     export class ContainerMain extends React.PureComponent<IContainerProps> {}
     export class ContainerPage extends React.PureComponent<Models.IContainerPageProps> {}
     export class ContainerTraderDiary extends React.PureComponent<IContainerProps> {}

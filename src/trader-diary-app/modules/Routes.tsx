@@ -1,6 +1,7 @@
 import React from 'react'
 
 import {
+    ContainerSettings,
     ContainerMain,
     ContainerPage,
 } from 'trader-diary-app'
@@ -118,7 +119,7 @@ export const routeFaq: Models.IRouteItem = {
 
 export const routeSettings: Models.IRouteItem = {
     path: pathSettings,
-    getComponent: () => <div></div>,
+    getComponent: () => <ContainerSettings containerName={'ContainerSettings'} />,
 }
 
 export const routeBill: Models.IRouteItem = {

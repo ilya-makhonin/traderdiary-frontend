@@ -6,8 +6,16 @@
 
 import React from 'react'
 import { connect } from 'react-redux'
+import { Link } from 'react-router-dom'
 
 import {
+
+    Button,
+    Icon,
+    List,
+    NavigateButton,
+
+    TitleComposite,
 
     Config,
     GlobalUtil,
@@ -15,6 +23,11 @@ import {
 } from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
+
+import {
+    linkContact,
+    pageLinkList,
+} from '../../modules/Routes'
 
 import './ViewSettingsStyles.css'
 
@@ -25,9 +38,79 @@ import {
     IProps,
 } from './SettingsConnection'
 
+const renderHeader = (props: IProps) => {
+    return (
+        <div className={'MainHeaderContainer'}>
+            <div className={'MainHeaderLogo'}>
+                <Icon
+                    type={'BlueLogo'}
+                    size={'Logo'}
+                />
+            </div>
+            <div className={'MainHeaderControl'}>
+                <div className={'MainHeaderContact'}>
+                    <Link to={linkContact.path}>
+                        <NavigateButton
+                            type={'Small'}
+                            isEnabled={true}
+                            isLoading={false}
+                        >
+                            { linkContact.title }
+                        </NavigateButton>
+                    </Link>
+                </div>
+                <div className={'MainHeaderLogout'}>
+                    <Button
+                        type={'Logout'}
+                        isEnabled={true}
+                        isLoading={false}
+                        onClick={props.performSignOut}
+                    >
+                        Выйти
+                    </Button>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+const renderNavigation = (props: IProps) => {
+    return (
+        <div className={'MainNavigationContainer'}>
+            <div className={'MainNavigationListContainer'}>
+                <List
+                    type={'NavigationList'}
+                    dataList={pageLinkList}
+                />
+            </div>
+        </div>
+    )
+}
+
+const renderSettings = (props: IProps) => {
+    return (
+        <div></div>
+    )
+}
+
 const Content = (props: IProps) => {
     return (
-        <div className={'SettingsContainer'} />
+        <div className={'SettingsContainer'}>
+            { renderHeader(props) }
+
+            <TitleComposite
+                type={'Default'}
+                title={'Настройки'}
+            />
+
+            <div className={'MainContentContainer'}>
+                <div className={'SettcingsContent'}>
+                    { renderSettings(props) }
+                </div>
+
+                { renderNavigation(props) }
+            </div>
+        </div>
     )
 }
 

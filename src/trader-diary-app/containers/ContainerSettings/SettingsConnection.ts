@@ -4,8 +4,10 @@ import { Enums } from 'trader-diary-enums'
 import { State } from 'trader-diary-app'
 
 import * as ThunkSettings from '../../redux/thunk/ThunkSettings'
+import * as ThunkAuthorization from '../../redux/thunk/ThunkAuthorization'
 
 import * as ModelsSettings from '../../models/ModelsSettings'
+import * as ModelsAuthorization from '../../models/ModelsAuthorization'
 
 interface IStateProps extends State.ISettingsState {
     test: string
@@ -17,6 +19,7 @@ export interface IDispatchProps {
     performInputArchiveStartDate: ModelsSettings.IPerformInputArchiveStartDate,
     performInputArchiveEndDate: ModelsSettings.IPerformInputArchiveEndDate,
     performInputCentFix: ModelsSettings.IPerformInputCentFix,
+    performSignOut: ModelsAuthorization.PerformSignOut,
     performContainerInit: ModelsSettings.IPerformContainerInit,
 }
 
@@ -55,6 +58,9 @@ export const mapDispatchToProps = (dispatch: CallableFunction): IDispatchProps =
         },
         performInputCentFix: (centFixType: Enums.CentFixType): void => {
             dispatch(ThunkSettings.performInputCentFix(centFixType))
+        },
+        performSignOut: (): void => {
+            dispatch(ThunkAuthorization.performSignOut())
         },
         performContainerInit: (): void => {
             dispatch(ThunkSettings.performContainerInit())

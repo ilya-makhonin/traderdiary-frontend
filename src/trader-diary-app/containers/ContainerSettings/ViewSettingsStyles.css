@@ -1,6 +1,58 @@
-.NoteContainer {
+.SettingsContainer {
     width: 100%;
     max-width: 1920px;
     min-width: 1500px;
     height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.MainHeaderContainer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 25px;
+}
+
+.MainHeaderLogo {
+    padding-left: 83px;
+}
+
+.MainHeaderControl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.MainHeaderContact {
+    margin-right: 55px;
+}
+
+.MainHeaderLogout {
+    padding-right: 67px;
+}
+
+.MainContentContainer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.SettcingsContent {
+    width: 74%;
+}
+
+.MainNavigationContainer {
+    width: 26%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.MainNavigationListContainer {
+    width: 234px;
+    min-width: 160px;
 }

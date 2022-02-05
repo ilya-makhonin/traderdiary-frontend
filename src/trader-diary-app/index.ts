@@ -26,6 +26,7 @@ import ContainerNote from './containers/ContainerNote/ViewNote'
 import ContainerLibrary from './containers/ContainerLibrary/ViewLibrary'
 import ContainerGoal from './containers/ContainerGoal/ViewGoal'
 import ContainerWatch from './containers/ContainerWatch/ViewWatch'
+import ContainerSettings from './containers/ContainerSettings/ViewSettings'
 import ContainerMain from './containers/ContainerMain/ViewMain'
 import ContainerPage from './containers/shared/Page/Page'
 import ContainerTraderDiary from './containers/ContainerTraderDiary/ViewTraderDiary'
@@ -59,6 +60,7 @@ export {
     ContainerLibrary,
     ContainerGoal,
     ContainerWatch,
+    ContainerSettings,
     ContainerMain,
     ContainerPage,
     ContainerTraderDiary,
