@@ -45,6 +45,7 @@ declare module 'trader-diary-enums' {
             | 'Signature'
             | 'Daintree'
             | 'FunBlue'
+            | 'Success'
         )
 
         type CheckboxType = (
@@ -127,6 +128,7 @@ declare module 'trader-diary-enums' {
             | 'FullWidthSlim'
             | 'Icon'
             | 'Logout'
+            | 'UpperTitleWithCountur'
         )
 
         type NavigateButtonType = (
@@ -206,6 +208,10 @@ declare module 'trader-diary-enums' {
             | 'Input'
         )
 
+        type DatepickerPeriodType = (
+            | 'Default'
+        )
+
         type TabType = (
             | 'Default'
         )
@@ -214,6 +220,10 @@ declare module 'trader-diary-enums' {
             | 'Zero'
             | 'One'
             | 'Two'
+        )
+
+        type DropdownType = (
+            | 'Default'
         )
     }
 }

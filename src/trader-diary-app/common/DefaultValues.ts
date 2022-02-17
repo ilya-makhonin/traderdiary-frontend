@@ -205,6 +205,21 @@ export class DefaultValues {
         data: [],
     }
 
+    SettingsTabList: Models.ITabItem<Enums.CentFixType>[] = [
+        {
+            value: 'Zero',
+            title: '0'
+        },
+        {
+            value: 'One',
+            title: '0.0'
+        },
+        {
+            value: 'Two',
+            title: '0.00'
+        },
+    ]
+
     /** Models - END */
 }
 

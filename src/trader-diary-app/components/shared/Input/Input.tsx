@@ -198,6 +198,10 @@ const renderPercent = (props: Models.IInputProps): React.ReactElement<Models.IIn
                     (event: React.FocusEvent<HTMLInputElement>): void => {
                         setState({ ...state, value: state.value.replace(' %', '') })
 
+                        // if (state.value.length) {
+                        //     event.target.setSelectionRange(state.value.length, state.value.length)
+                        // }
+
                         if (props.onFocus) {
                             props.onFocus(event)
                         }
@@ -207,7 +211,9 @@ const renderPercent = (props: Models.IInputProps): React.ReactElement<Models.IIn
                     (event: React.FocusEvent<HTMLInputElement>): void => {
                         props.onChange(state.value)
 
-                        setState({ ...state, value: state.value + ' %' })
+                        if (state.value.length) {
+                            setState({ ...state, value: state.value + ' %' })
+                        }
 
                         if (props.onBlur) {
                             props.onBlur(event)

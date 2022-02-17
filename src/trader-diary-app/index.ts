@@ -7,7 +7,9 @@ import Button from './components/shared/Button/Button'
 import NavigateButton from './components/shared/Button/NavigateButton'
 import Checkbox from './components/shared/Checkbox/Checkbox'
 import Datepicker from './components/shared/Datepicker/Datepicker'
+import DatepickerPeriod from './components/shared/Datepicker/DatepickerPeriod'
 import Diagram from './components/shared/Diagram/Diagram'
+import Dropdown from './components/shared/Dropdown/Dropdown'
 import Icon from './components/shared/Icon/Icon'
 import Input from './components/shared/Input/Input'
 import List from './components/shared/List/List'
@@ -41,7 +43,9 @@ export {
     NavigateButton,
     Checkbox,
     Datepicker,
+    DatepickerPeriod,
     Diagram,
+    Dropdown,
     Icon,
     Input,
     List,

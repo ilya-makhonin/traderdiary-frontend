@@ -61,6 +61,16 @@ const Styles = createUseStyles({
     iconLogout: {
         marginRight: 7,
     },
+
+    success: {
+        background: 'transparent',
+        border: `1px solid ${ColorsPlatform.getColorsByType('Success')}`,
+        borderRadius: 4,
+        outline: 'none',
+        padding: '16px 8px',
+        margin: 0,
+        cursor: 'pointer',
+    }
     /** Base styles -END */
 })
 

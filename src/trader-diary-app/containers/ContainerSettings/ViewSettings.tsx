@@ -11,9 +11,14 @@ import { Link } from 'react-router-dom'
 import {
 
     Button,
+    DatepickerPeriod,
+    Dropdown,
     Icon,
+    Input,
     List,
     NavigateButton,
+    Tab,
+    Text,
 
     TitleComposite,
 
@@ -22,9 +27,15 @@ import {
 
 } from 'trader-diary-app'
 
+import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
 
+import { defaultValues } from '../../common/DefaultValues'
+
+import { getTabItemByCentFixType } from '../../common/Util'
+
 import {
+    linkMain,
     linkContact,
     pageLinkList,
 } from '../../modules/Routes'
@@ -40,15 +51,17 @@ import {
 
 const renderHeader = (props: IProps) => {
     return (
-        <div className={'MainHeaderContainer'}>
-            <div className={'MainHeaderLogo'}>
-                <Icon
-                    type={'BlueLogo'}
-                    size={'Logo'}
-                />
+        <div className={'SettingsHeaderContainer'}>
+            <div className={'SettingsHeaderLogo'}>
+                <Link to={linkMain.path}>
+                    <Icon
+                        type={'BlueLogo'}
+                        size={'Logo'}
+                    />
+                </Link>
             </div>
-            <div className={'MainHeaderControl'}>
-                <div className={'MainHeaderContact'}>
+            <div className={'SettingsHeaderControl'}>
+                <div className={'SettingsHeaderContact'}>
                     <Link to={linkContact.path}>
                         <NavigateButton
                             type={'Small'}
@@ -59,7 +72,7 @@ const renderHeader = (props: IProps) => {
                         </NavigateButton>
                     </Link>
                 </div>
-                <div className={'MainHeaderLogout'}>
+                <div className={'SettingsHeaderLogout'}>
                     <Button
                         type={'Logout'}
                         isEnabled={true}
@@ -76,8 +89,8 @@ const renderHeader = (props: IProps) => {
 
 const renderNavigation = (props: IProps) => {
     return (
-        <div className={'MainNavigationContainer'}>
-            <div className={'MainNavigationListContainer'}>
+        <div className={'SettingsNavigationContainer'}>
+            <div className={'SettingsNavigationListContainer'}>
                 <List
                     type={'NavigationList'}
                     dataList={pageLinkList}
@@ -89,7 +102,96 @@ const renderNavigation = (props: IProps) => {
 
 const renderSettings = (props: IProps) => {
     return (
-        <div></div>
+        <div className={'SettingsInputContainer'}>
+            <div className={'SettingsInputColumnTitle'}>
+                <div className={'SettingsInputTitle'}>
+                    <Text
+                        type={'Roboto'}
+                        sizeType={'H2'}
+                        weightType={'Regular'}
+                        whiteSpace={'Normal'}
+                        color={'Denim'}
+                    >
+                        Комиссия брокера за сделки
+                    </Text>
+                </div>
+
+                <div className={'SettingsInputTitle'}>
+                    <Text
+                        type={'Roboto'}
+                        sizeType={'H2'}
+                        weightType={'Regular'}
+                        whiteSpace={'Normal'}
+                        color={'Denim'}
+                    >
+                        Архивирование сделок
+                    </Text>
+                </div>
+
+                <div className={'SettingsInputTitle'}>
+                    <Text
+                        type={'Roboto'}
+                        sizeType={'H2'}
+                        weightType={'Regular'}
+                        whiteSpace={'Normal'}
+                        color={'Denim'}
+                    >
+                        Округление
+                    </Text>
+                </div>
+            </div>
+
+            <div className={'SettingsInputColumnInput'}>
+                <div className={'SettingsInput'}>
+                    <Input
+                        type={'Percent'}
+                        value={props.inputBrokerCommission || ''}
+                        label={''}
+                        placeholder={''}
+                        onChange={(value: string) => props.performInputBrokerCommission(value)}
+                        isError={false}
+                        checkError={() => null}
+                    />
+                </div>
+
+                <div className={'SettingsArchiveInput'}>
+                    <Dropdown
+                        type={'Default'}
+                        isEnabled={true}
+                        dataList={props.billList}
+                        selectedItem={props.inputArchiveBill}
+                        onChange={(value: string) => props.performInputArchiveBill(value)}
+                    />
+                    <div className={'SettingsArchivePeriodContainer'}>
+                        <DatepickerPeriod
+                            type={'Default'}
+                            startDate={props.inputStartArchiveDate}
+                            endDate={props.inputEndArchiveDate}
+                            onChangeStartDate={(newDate: Date) => props.performInputArchiveStartDate(newDate)}
+                            onChangeEndDate={(newDate: Date) => props.performInputArchiveEndDate(newDate)}
+                            isEnabled={true}
+                        />
+                    </div>
+                    <Button
+                        type={'UpperTitleWithCountur'}
+                        isEnabled={true}
+                        isLoading={false}
+                        onClick={props.performArchive}
+                    >
+                        Архивировать
+                    </Button>
+                </div>
+
+                <div className={'SettingsInput'}>
+                    <Tab<Enums.CentFixType>
+                        type={'Default'}
+                        inputValue={getTabItemByCentFixType(props.inputCentFix)}
+                        dataList={defaultValues.SettingsTabList}
+                        onChange={(value: Models.ITabItem<Enums.CentFixType>) => props.performInputCentFix(value.value)}
+                    />
+                </div>
+            </div>
+        </div>
     )
 }
 
@@ -103,8 +205,8 @@ const Content = (props: IProps) => {
                 title={'Настройки'}
             />
 
-            <div className={'MainContentContainer'}>
-                <div className={'SettcingsContent'}>
+            <div className={'SettingsContentContainer'}>
+                <div className={'SettingsContent'}>
                     { renderSettings(props) }
                 </div>
 

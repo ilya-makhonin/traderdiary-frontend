@@ -79,6 +79,19 @@ const reducerAuthorized = handleActionsCustom({
         return result
     },
 
+    [actionsSettings.PERFORM_ARCHIVE]: (state: State.ISettingsState, action: Models.IAction<actionsSettings.PERFORM_ARCHIVE_PAYLOAD>): State.ISettingsState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsSettings.PERFORM_ARCHIVE)
+
+        let result: State.ISettingsState = {
+            ...state,
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsSettings.PERFORM_ARCHIVE, 100, isDev)
+
+        return result
+    },
+
     [actionsSettings.PERFORM_INPUT_CENT_FIX]: (state: State.ISettingsState, action: Models.IAction<actionsSettings.PERFORM_INPUT_CENT_FIX_PAYLOAD>): State.ISettingsState => {
 
         GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsSettings.PERFORM_INPUT_CENT_FIX)

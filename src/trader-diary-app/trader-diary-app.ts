@@ -47,6 +47,8 @@ declare module 'trader-diary-app' {
             inputStartArchiveDate: Date | null,
             inputEndArchiveDate: Date | null,
             inputCentFix: Enums.CentFixType,
+
+            billList: Models.IMainBillItem[] | null,
         }
 
         interface IRootState {
@@ -90,8 +92,14 @@ declare module 'trader-diary-app' {
     export const Datepicker: React.FunctionComponent<Models.IDatepickerProps>
     export type Datepicker = React.FunctionComponent<Models.IDatepickerProps>
 
+    export const DatepickerPeriod: React.FunctionComponent<Models.IDatepickerPeriodProps>
+    export type DatepickerPeriod = React.FunctionComponent<Models.IDatepickerPeriodProps>
+
     export const Diagram: React.FunctionComponent<Models.IDiagramProps>
     export type Diagram = React.FunctionComponent<Models.IDiagramProps>
+
+    export const Dropdown: React.FunctionComponent<Models.IDropdownProps>
+    export type Dropdown = React.FunctionComponent<Models.IDropdownProps>
 
     export const Icon: React.FunctionComponent<Models.IIconProps>
     export type Icon = React.FunctionComponent<Models.IIconProps>
@@ -111,8 +119,7 @@ declare module 'trader-diary-app' {
     export const Switcher: React.FunctionComponent<Models.ISwitcherProps>
     export type Switcher = React.FunctionComponent<Models.ISwitcherProps>
 
-    export const TableNote: React.FunctionComponent<Models.ITextProps>
-    export type TableNote = React.FunctionComponent<Models.ITextProps>
+    export class Tab<T> extends React.PureComponent<Models.ITabProps<T>> {}
 
     export const Text: React.FunctionComponent<Models.ITextProps>
     export type Text = React.FunctionComponent<Models.ITextProps>

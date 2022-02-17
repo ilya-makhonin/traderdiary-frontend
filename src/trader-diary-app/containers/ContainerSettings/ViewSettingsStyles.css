@@ -9,7 +9,7 @@
     box-sizing: border-box;
 }
 
-.MainHeaderContainer {
+.SettingsHeaderContainer {
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -17,42 +17,75 @@
     padding-top: 25px;
 }
 
-.MainHeaderLogo {
+.SettingsHeaderLogo {
     padding-left: 83px;
 }
 
-.MainHeaderControl {
+.SettingsHeaderControl {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.MainHeaderContact {
+.SettingsHeaderContact {
     margin-right: 55px;
 }
 
-.MainHeaderLogout {
+.SettingsHeaderLogout {
     padding-right: 67px;
 }
 
-.MainContentContainer {
+.SettingsContentContainer {
     width: 100%;
     display: flex;
     justify-content: space-between;
-    align-items: center;
 }
 
-.SettcingsContent {
+.SettingsContent {
     width: 74%;
 }
 
-.MainNavigationContainer {
+.SettingsInputContainer {
+    width: 100%;
+    display: flex;
+    box-sizing: border-box;
+    padding-left: 98px;
+}
+
+.SettingsInputColumnTitle {
+    padding-top: 10px;
+}
+
+.SettingsInputColumnInput {
+    margin-left: 68px;
+}
+
+.SettingsInputTitle {
+    margin-bottom: 50px;
+}
+
+.SettingsInput {
+    margin-bottom: 30px;
+}
+
+.SettingsArchiveInput {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.SettingsArchivePeriodContainer {
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.SettingsNavigationContainer {
     width: 26%;
     display: flex;
     justify-content: flex-end;
 }
 
-.MainNavigationListContainer {
+.SettingsNavigationListContainer {
     width: 234px;
     min-width: 160px;
 }

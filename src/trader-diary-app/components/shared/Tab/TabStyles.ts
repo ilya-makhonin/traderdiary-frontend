@@ -16,6 +16,7 @@ const Styles = createUseStyles({
         justifyContent: 'center',
         alignItems: 'center',
         borderRight: '1px solid #000000',
+        cursor: 'pointer',
 
         '&:last-child': {
             border: 'none',

@@ -232,7 +232,16 @@ declare module 'trader-diary-models' {
             type: Enums.DatepickerType,
             isEnabled: boolean,
             selectedDate: Date | null,
-            onChange: (newDate: Date | null) => void
+            onChange: (newDate: Date | null) => void,
+        }
+
+        interface IDatepickerPeriodProps {
+            type: Enums.DatepickerPeriodType,
+            isEnabled: boolean,
+            startDate: Date | null,
+            endDate: Date | null,
+            onChangeStartDate: (newDate: Date) => void,
+            onChangeEndDate: (newDate: Date) => void,
         }
 
         interface ITabItem<T> {
@@ -245,6 +254,19 @@ declare module 'trader-diary-models' {
             inputValue: ITabItem<T>,
             dataList: ITabItem<T>[],
             onChange: (value: ITabItem<T>) => void,
+        }
+
+        interface IDropdownDataItem {
+            id: string,
+            title: string,
+        }
+
+        interface IDropdownProps {
+            type: Enums.DropdownType,
+            isEnabled: boolean,
+            dataList: IDropdownDataItem[] | null,
+            selectedItem: string | null,
+            onChange: (value: string) => void,
         }
         /** Components interfaces - END */
 

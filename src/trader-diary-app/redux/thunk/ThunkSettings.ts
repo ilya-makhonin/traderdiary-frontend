@@ -85,6 +85,20 @@ export const performInputArchiveEndDate = (endDate: Date) => (dispatch: Function
 
 }
 
+export const performArchive = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Settings thunk performArchive before execute code. */
+    /* END - Container Settings thunk performArchive before execute code. */
+
+    dispatch(actionSettings.performArchive())
+
+    /* START - Container Settings thunk performArchive after execute code. */
+    /* END - Container Settings thunk performArchive after execute code. */
+
+}
+
 export const performInputCentFix = (centFixType: Enums.CentFixType) => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)

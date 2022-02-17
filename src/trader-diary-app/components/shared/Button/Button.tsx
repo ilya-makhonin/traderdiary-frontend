@@ -137,6 +137,32 @@ const renderLogout = (props: Models.IButtonProps): React.ReactElement<Models.IBu
     )
 }
 
+const renderUpperTitleWithCountur = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
+    const classes = ButtonStyles()
+
+    return (
+        <button
+            className={classes.success}
+            onClick={
+                (!props.isEnabled || props.isLoading)
+                    ? () => null
+                    : props.onClick
+            }
+        >
+            <Text
+                type={'Roboto'}
+                sizeType={'Caption'}
+                weightType={'Regular'}
+                color={'Success'}
+                whiteSpace={'Normal'}
+                align={'Center'}
+            >
+                { props.children.toString().toUpperCase() }
+            </Text>
+        </button>
+    )
+}
+
 const Button: React.FunctionComponent<Models.IButtonProps> = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
     switch (props.type) {
         case 'Default': {
@@ -172,6 +198,12 @@ const Button: React.FunctionComponent<Models.IButtonProps> = (props: Models.IBut
                 return <div />
             }
             return renderLogout(props)
+        }
+        case 'UpperTitleWithCountur': {
+            if (typeof props.children !== 'string') {
+                return <div />
+            }
+            return renderUpperTitleWithCountur(props)
         }
         default:
             if (typeof props.children !== 'string') {

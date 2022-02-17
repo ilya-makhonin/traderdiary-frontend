@@ -241,3 +241,30 @@ export const getImageSrcFromBlob = (blobData: BufferSource | Blob | string, type
 
     return imageUrl
 }
+
+export const getTabItemByCentFixType = (centFixType: Enums.CentFixType): Models.ITabItem<Enums.CentFixType> => {
+    return {
+        value: centFixType,
+        title: centFixType === 'Zero'
+            ? '0'
+            : centFixType === 'One'
+                ? '0.0'
+                : '0.00',
+    }
+}
+
+export const getRoundCost = (cost: number | string, costRoundType: Enums.CentFixType): number => {
+    const currentNumber: number = typeof cost === 'number' ? cost : parseFloat(cost)
+
+    if (isNaN(currentNumber)) {
+        return 0
+    }
+
+    const result: string = costRoundType === 'Zero'
+        ? currentNumber.toFixed(0)
+        : costRoundType === 'One'
+            ? currentNumber.toFixed(1)
+            : currentNumber.toFixed(2)
+
+    return parseFloat(result)
+}

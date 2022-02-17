@@ -14,6 +14,7 @@ const Colors = {
     signature: '#0020334D',
     daintree: '#00203399',
     funBlue: '#1958B4',
+    success: '#09B37B',
 }
 
 const getColorsByType = (type: Enums.ColorType): string => {
@@ -42,6 +43,8 @@ const getColorsByType = (type: Enums.ColorType): string => {
             return Colors.daintree
         case 'FunBlue':
             return Colors.funBlue
+        case 'Success':
+            return Colors.success
         default:
             return Colors.white
     }
@@ -73,6 +76,8 @@ const getTypeByColor = (color: string): Enums.ColorType => {
             return 'Daintree'
         case Colors.funBlue:
             return 'FunBlue'
+        case Colors.success:
+            return 'Success'
         default:
             return 'White'
     }

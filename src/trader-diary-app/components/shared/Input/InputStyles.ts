@@ -136,10 +136,9 @@ const Styles = createUseStyles({
         width: 165,
         height: 48,
         borderRadius: 4,
-        border: `1px solid ${ColorsPlatform.getColorsByType('RegentGray')}`,
+        border: `1px solid #0091FF`,
         boxSizing: 'border-box',
         padding: '0 12px',
-        marginTop: 16,
     },
     percentError: {},
     /** Base styles -END */

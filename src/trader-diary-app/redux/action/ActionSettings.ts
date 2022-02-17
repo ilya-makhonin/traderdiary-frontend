@@ -11,6 +11,7 @@ export const PERFORM_INPUT_BROKER_COMMISSION: string = 'CONTAINER_SETTINGS_PERFO
 export const PERFORM_INPUT_ARCHIVE_BILL: string = 'CONTAINER_SETTINGS_PERFORM_INPUT_ARCHIVE_BILL'
 export const PERFORM_INPUT_ARCHIVE_START_DATE: string = 'CONTAINER_SETTINGS_PERFORM_INPUT_ARCHIVE_START_DATE'
 export const PERFORM_INPUT_ARCHIVE_END_DATE: string = 'CONTAINER_SETTINGS_PERFORM_INPUT_ARCHIVE_END_DATE'
+export const PERFORM_ARCHIVE: string = 'CONTAINER_SETTINGS_PERFORM_ARCHIVE'
 export const PERFORM_INPUT_CENT_FIX: string = 'CONTAINER_SETTINGS_PERFORM_INPUT_CENT_FIX'
 
 export const PERFORM_CONTAINER_INIT: string = 'CONTAINER_SETTINGS_PERFORM_CONTAINER_INIT'
@@ -45,6 +46,12 @@ export const performInputArchiveEndDate = (endDate: Date): Models.IAction<PERFOR
     payload: {
         endDate: endDate,
     },
+})
+
+export type PERFORM_ARCHIVE_PAYLOAD = { /** TYPING */ }
+export const performArchive = (): Models.IAction<PERFORM_ARCHIVE_PAYLOAD> => ({
+    type: PERFORM_ARCHIVE,
+    payload: { /** DATA */ },
 })
 
 export type PERFORM_INPUT_CENT_FIX_PAYLOAD = { centFixType: Enums.CentFixType }
