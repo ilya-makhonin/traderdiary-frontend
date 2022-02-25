@@ -46,7 +46,7 @@ declare module 'trader-diary-app' {
         }
 
         interface IStatisticState {
-            
+            test: string
         }
 
         interface ISettingsState {

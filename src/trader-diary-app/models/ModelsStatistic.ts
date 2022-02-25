@@ -15,6 +15,7 @@ export const initialState = {
     get state(): State.IStatisticState {
         return {
             /* START - Reducer Statistic default state values for additional fields. */
+            test: defaultValues.string,
             /* END - Reducer Statistic default state values for additional fields. */
         }
     }
