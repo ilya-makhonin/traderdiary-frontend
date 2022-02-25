@@ -1,0 +1,24 @@
+.StatisticContainer {
+    width: 100%;
+    max-width: 1920px;
+    min-width: 1500px;
+    height: 100vh;
+}
+
+.StatisticContentContainer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.StatisticContentOptionList {
+    width: 34%;
+    box-sizing: border-box;
+    padding-left: 70px;
+}
+
+.StatisticContentGraph {
+    width: 66%;
+    box-sizing: border-box;
+    padding-left: 50px;
+}

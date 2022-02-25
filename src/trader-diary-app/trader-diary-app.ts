@@ -41,6 +41,14 @@ declare module 'trader-diary-app' {
             watch: Models.IServiceResponse<Models.IWatchResponse | null>,
         }
 
+        interface IBillState {
+            bill: Models.IServiceResponse<Models.IBillResponse | null>,
+        }
+
+        interface IStatisticState {
+            
+        }
+
         interface ISettingsState {
             inputBrokerCommission: string | null,
             inputArchiveBill: string | null,
@@ -58,7 +66,9 @@ declare module 'trader-diary-app' {
             reducerLibrary: ILibraryState,
             reducerGoal: IGoalState,
             reducerWatch: IWatchState,
+            reducerBill: IBillState,
             reducerSettings: ISettingsState,
+            reducerStatistic: IStatisticState,
         }
     }
 
@@ -71,6 +81,8 @@ declare module 'trader-diary-app' {
     export class ContainerGoal extends React.PureComponent<IContainerProps> {}
     export class ContainerWatch extends React.PureComponent<IContainerProps> {}
     export class ContainerSettings extends React.PureComponent<IContainerProps> {}
+    export class ContainerStatistic extends React.PureComponent<IContainerProps> {}
+    export class ContainerBill extends React.PureComponent<IContainerProps> {}
     export class ContainerMain extends React.PureComponent<IContainerProps> {}
     export class ContainerPage extends React.PureComponent<Models.IContainerPageProps> {}
     export class ContainerTraderDiary extends React.PureComponent<IContainerProps> {}
@@ -126,6 +138,9 @@ declare module 'trader-diary-app' {
 
     export const TextEditor: React.FunctionComponent<Models.ITextEditorProps>
     export type TextEditor = React.FunctionComponent<Models.ITextEditorProps>
+
+    export const Uploader: React.FunctionComponent<Models.IUploaderProps>
+    export type Uploader = React.FunctionComponent<Models.IUploaderProps>
 
     export const HeaderComposite: React.FunctionComponent<Models.IHeaderCompositeProps>
     export type HeaderComposite = React.FunctionComponent<Models.IHeaderCompositeProps>

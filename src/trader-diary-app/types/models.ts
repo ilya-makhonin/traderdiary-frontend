@@ -44,6 +44,7 @@ declare module 'trader-diary-models' {
         interface ILinkItem {
             title: string,
             path: string,
+            onClick?: () => void,
         }
 
         interface IRouteItem {
@@ -109,7 +110,9 @@ declare module 'trader-diary-models' {
             isEnabledLibraryMock: boolean,
             isEnabledGoalMock: boolean,
             isEnabledWatchMock: boolean,
+            isEnabledBillMock: boolean,
             isEnabledSettingsMock: boolean,
+            isEnabledStatisticMock: boolean,
         }
 
         interface IConfig {
@@ -312,16 +315,15 @@ declare module 'trader-diary-models' {
 
         interface IBillResponseItem {
             id: string,
+            tiker: string,
             dateBuy: Date,
             countBuy: number,
             costBuy: number,
-            currencySign: string,
-            fullCostBuy: number,
+            currency: string,
             tax: string,
             dateSell: Date,
             countSell: number,
             costSell: number,
-            fullCostSell: number,
             isShort: boolean,
             comment: string,
         }

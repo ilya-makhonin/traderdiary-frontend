@@ -14,7 +14,9 @@ import reducerNote from './ReducerNote'
 import reducerLibrary from './ReducerLibrary'
 import reducerGoal from './ReducerGoal'
 import reducerWatch from './ReducerWatch'
+import reducerBill from './ReducerBill'
 import reducerSettings from './ReducerSettings'
+import reducerStatistic from './ReducerStatistic'
 
 const reducerRoot: Reducer<State.IRootState> = combineReducers<State.IRootState>({
     reducerAuthorization: reducerAuthorization,
@@ -24,6 +26,8 @@ const reducerRoot: Reducer<State.IRootState> = combineReducers<State.IRootState>
     reducerGoal: reducerGoal,
     reducerWatch: reducerWatch,
     reducerSettings: reducerSettings,
+    reducerStatistic: reducerStatistic,
+    reducerBill: reducerBill,
 })
 
 export default reducerRoot

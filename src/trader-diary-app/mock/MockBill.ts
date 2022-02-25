@@ -24,16 +24,15 @@ export const callGetBillList = (
     let mockData: Models.IBillResponse = {
         data: billData.map((item: IBillItem): Models.IBillResponseItem => ({
             id: item.id,
+            tiker: item.tiker,
             dateBuy: item.dateBuy,
             countBuy: item.countBuy,
             costBuy: item.costBuy,
-            currencySign: item.currency,
-            fullCostBuy: item.fullCostBuy,
+            currency: item.currency,
             tax: item.tax,
             dateSell: item.dateSell,
             countSell: item.countSell,
             costSell: item.costSell,
-            fullCostSell: item.fullCostSell,
             isShort: item.isShort,
             comment: item.comment,
         }))

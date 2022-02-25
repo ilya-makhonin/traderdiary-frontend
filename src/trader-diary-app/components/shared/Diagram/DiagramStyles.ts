@@ -11,7 +11,7 @@ const Styles = createUseStyles({
         position: 'relative',
         height: '440px',
         width: '440px',
-        marginRight: '100px',
+        marginRight: '170px',
     },
     chartSegment: {
         height: '440px',

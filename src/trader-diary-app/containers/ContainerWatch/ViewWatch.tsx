@@ -18,6 +18,8 @@ import {
 
 import { Models } from 'trader-diary-models'
 
+import { Watch } from '../../components/shared/Table'
+
 import './ViewWatchStyles.css'
 
 import {
@@ -34,6 +36,12 @@ const Content = (props: IProps) => {
                 type={'Default'}
                 title={'Наблюдения'}
             />
+            <div className={'WatchTableContainer'}>
+                <Watch
+                    type={'Default'}
+                    dataList={props.watch.data ? props.watch.data.data : []}
+                />
+            </div>
         </div>
     )
 }

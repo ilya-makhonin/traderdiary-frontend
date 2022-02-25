@@ -1,0 +1,12 @@
+.BillContainer {
+    width: 100%;
+    max-width: 1920px;
+    min-width: 1500px;
+    height: 100vh;
+}
+
+.BillTableContainer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 50px;
+}

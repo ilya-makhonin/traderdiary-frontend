@@ -205,6 +205,10 @@ export class DefaultValues {
         data: [],
     }
 
+    BillResponse: Models.IBillResponse = {
+        data: [],
+    }
+
     SettingsTabList: Models.ITabItem<Enums.CentFixType>[] = [
         {
             value: 'Zero',

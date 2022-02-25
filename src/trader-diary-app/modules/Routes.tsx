@@ -124,7 +124,7 @@ export const routeSettings: Models.IRouteItem = {
 
 export const routeBill: Models.IRouteItem = {
     path: pathBill,
-    getComponent: () => <div></div>,
+    getComponent: () => <ContainerPage type={'Bill'} />,
 }
 
 export const pageRouteList: Models.IRouteItem[] = [

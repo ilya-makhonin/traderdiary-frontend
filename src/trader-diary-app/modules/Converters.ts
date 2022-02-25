@@ -28,6 +28,10 @@ export const ConverterWatch = (data: any): Models.IWatchResponse => {
     return defaultValues.WatchResponse
 }
 
+export const ConverterBill = (data: any): Models.IBillResponse => {
+    return defaultValues.BillResponse
+}
+
 export const ConverterError = (data: ErrorResponse.IError): Models.IError  => {
     let message: string = ''
     let type: Enums.ErrorType = 'UnknownError'

@@ -52,6 +52,8 @@ const Config: Models.IConfig = {
             isEnabledGoalMock: isEnabledMock,
             isEnabledWatchMock: isEnabledMock,
             isEnabledSettingsMock: isEnabledMock,
+            isEnabledStatisticMock: isEnabledMock,
+            isEnabledBillMock: isEnabledMock,
         }
     }
 }

@@ -46,6 +46,8 @@ declare module 'trader-diary-enums' {
             | 'Daintree'
             | 'FunBlue'
             | 'Success'
+            | 'Green'
+            | 'Red'
         )
 
         type CheckboxType = (
@@ -181,6 +183,7 @@ declare module 'trader-diary-enums' {
         type ListType = (
             | 'NavigationHeader'
             | 'NavigationList'
+            | 'StatisticList'
         )
 
         type PointType = (
@@ -193,6 +196,7 @@ declare module 'trader-diary-enums' {
             | 'Library'
             | 'Watch'
             | 'Statistic'
+            | 'Bill'
         )
 
         type TitleCompositeType = (

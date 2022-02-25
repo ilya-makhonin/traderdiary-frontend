@@ -69,6 +69,70 @@ export type GoalRowProps = {
     otherComment: string,
 }
 
+export type WatchTabelType = (
+    | 'Default'
+)
+
+export type WatchDataItem = {
+    id: string,
+    date: Date,
+    tiker: string,
+    comment: string,
+    fileList: FileList | null,
+}
+
+export type WatchProps = {
+    type: WatchTabelType,
+    dataList: Array<WatchDataItem>,
+}
+
+export type WatchRowProps = {
+    isColor: boolean,
+    date: Date,
+    tiker: string,
+    comment: string,
+    fileList: FileList | null,
+}
+
+export type BillTabelType = (
+    | 'Default'
+)
+
+export type BillDataItem = {
+    id: string,
+    tiker: string,
+    dateBuy: Date,
+    countBuy: number,
+    costBuy: number,
+    currency: string,
+    tax: string,
+    dateSell: Date,
+    countSell: number,
+    costSell: number,
+    isShort: boolean,
+    comment: string,
+}
+
+export type BillProps = {
+    type: BillTabelType,
+    dataList: Array<BillDataItem>,
+}
+
+export type BillRowProps = {
+    isColor: boolean,
+    tiker: string,
+    dateBuy: Date,
+    countBuy: number,
+    costBuy: number,
+    currency: string,
+    tax: string,
+    dateSell: Date,
+    countSell: number,
+    costSell: number,
+    isShort: boolean,
+    comment: string,
+}
+
 export type InputType = (
     | 'Default'
 )

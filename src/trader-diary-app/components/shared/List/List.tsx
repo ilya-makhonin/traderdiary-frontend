@@ -2,7 +2,10 @@ import React from 'react'
 
 import { Link } from 'react-router-dom'
 
-import { NavigateButton } from 'trader-diary-app'
+import {
+    Button,
+    NavigateButton,
+} from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
 
@@ -85,12 +88,49 @@ const renderNavigationList = (props: Models.IListProps): React.ReactElement<Mode
     )
 }
 
+const renderStatisticList = (props: Models.IListProps): React.ReactElement<Models.IListProps> => {
+    const classes = ListStyles()
+
+    return (
+        <div className={classes.navigationListContainer}>
+            {
+                props.dataList.map((value: Models.ILinkItem, index: number) => {
+                    const strData = JSON.stringify(value)
+
+                    return (
+                        <div
+                            className={
+                                props.dataList.length - 1 === index
+                                    ? ''
+                                    : classes.navigationListItem
+                            }
+                            key={`List-SectionItem-List-${strData}-${index}`}
+                        >
+                            <Button
+                                type={'Default'}
+                                isEnabled={true}
+                                isLoading={false}
+                                onClick={() => value.onClick ? value.onClick() : null}
+                                key={`List-SectionItem-NavigateListButton-${strData}-${index}`}
+                            >
+                                { value.title }
+                            </Button>
+                        </div>
+                    )
+                })
+            }
+        </div>
+    )
+}
+
 const List: React.FunctionComponent<Models.IListProps> = (props: Models.IListProps): React.ReactElement<Models.IListProps> => {
     switch (props.type) {
         case 'NavigationHeader':
             return renderNavigationHeader(props)
         case 'NavigationList':
             return renderNavigationList(props)
+        case 'StatisticList':
+            return renderStatisticList(props)
         default:
             return renderNavigationHeader(props)
     }
