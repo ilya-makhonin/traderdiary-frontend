@@ -111,6 +111,7 @@ declare module 'trader-diary-models' {
             isEnabledGoalMock: boolean,
             isEnabledWatchMock: boolean,
             isEnabledBillMock: boolean,
+            isEnabledBillArchiveMock: boolean,
             isEnabledSettingsMock: boolean,
             isEnabledStatisticMock: boolean,
         }
@@ -329,6 +330,10 @@ declare module 'trader-diary-models' {
         }
 
         interface IBillResponse {
+            data: IBillResponseItem[],
+        }
+
+        interface IBillArchiveResponse {
             data: IBillResponseItem[],
         }
 

@@ -31,6 +31,7 @@ import ContainerWatch from './containers/ContainerWatch/ViewWatch'
 import ContainerSettings from './containers/ContainerSettings/ViewSettings'
 import ContainerStatistic from './containers/ContainerStatistic/ViewStatistic'
 import ContainerBill from './containers/ContainerBill/ViewBill'
+import ContainerBillArchive from './containers/ContainerBillArchive/ViewBillArchive'
 import ContainerMain from './containers/ContainerMain/ViewMain'
 import ContainerPage from './containers/shared/Page/Page'
 import ContainerTraderDiary from './containers/ContainerTraderDiary/ViewTraderDiary'
@@ -69,6 +70,7 @@ export {
     ContainerSettings,
     ContainerStatistic,
     ContainerBill,
+    ContainerBillArchive,
     ContainerMain,
     ContainerPage,
     ContainerTraderDiary,

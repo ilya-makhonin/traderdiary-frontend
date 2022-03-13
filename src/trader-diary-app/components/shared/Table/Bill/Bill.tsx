@@ -21,7 +21,7 @@ const renderHeader = (): React.ReactElement => {
                     weightType={'Regular'}
                     color={'White'}
                 >
-                    Дата постановки
+                    Дата покупки
                 </Text>
             </div>
             <div className={classes.headerSmallCell}>

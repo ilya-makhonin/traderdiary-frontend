@@ -3,6 +3,7 @@ import React from 'react'
 import {
     ContainerSettings,
     ContainerMain,
+    ContainerBillArchive,
     ContainerPage,
 } from 'trader-diary-app'
 import { Models } from 'trader-diary-models'
@@ -11,6 +12,7 @@ import { Models } from 'trader-diary-models'
 const pathMain = '/'
 const pathContanct = '/contact'
 const pathArchive = '/archive'
+const pathBillArchive = '/archive/:billid'
 const pathFaq = '/faq'
 const pathSettings = '/settings'
 const pathBill = '/bill/:billid'
@@ -36,6 +38,11 @@ export const linkArchive: Models.ILinkItem = {
     title: 'Архив сделок',
     path: pathArchive,
 }
+
+export const linkBillArchive = (title: string): Models.ILinkItem => ({
+    title: title,
+    path: pathBillArchive,
+})
 
 export const linkFaq: Models.ILinkItem = {
     title: 'Руководство пользователя',
@@ -109,7 +116,12 @@ export const routeContact: Models.IRouteItem = {
 
 export const routeArchive: Models.IRouteItem = {
     path: pathArchive,
-    getComponent: () => <div></div>
+    getComponent: () => <ContainerBillArchive containerName={'ContainerBillArchive'} />
+}
+
+export const routeBillArchive: Models.IRouteItem = {
+    path: pathBillArchive,
+    getComponent: () => <ContainerBillArchive containerName={'ContainerBillArchive'} />
 }
 
 export const routeFaq: Models.IRouteItem = {
@@ -163,7 +175,6 @@ export const headerPageRouteList: Models.IRouteItem[] = [
 export const allRouteList: Models.IRouteItem[] = [
     routeMain,
     routeContact,
-    routeArchive,
     routeFaq,
     routeSettings,
     routeBill,

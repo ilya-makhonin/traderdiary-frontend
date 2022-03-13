@@ -32,6 +32,10 @@ export const ConverterBill = (data: any): Models.IBillResponse => {
     return defaultValues.BillResponse
 }
 
+export const ConverterBillArchive = (data: any): Models.IBillArchiveResponse => {
+    return defaultValues.BillArchiveResponse
+}
+
 export const ConverterError = (data: ErrorResponse.IError): Models.IError  => {
     let message: string = ''
     let type: Enums.ErrorType = 'UnknownError'

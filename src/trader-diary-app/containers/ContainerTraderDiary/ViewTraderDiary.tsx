@@ -27,6 +27,8 @@ import {
 } from 'react-router-dom'
 
 import {
+    routeArchive,
+    routeBillArchive,
     allRouteList,
 } from '../../modules/Routes'
 
@@ -54,6 +56,15 @@ const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
                         )
                     })
                 }
+                <Route
+                    path={routeArchive.path}
+                    element={routeArchive.getComponent()}
+                >
+                    <Route
+                        path={routeBillArchive.path}
+                        element={routeBillArchive.getComponent()}
+                    />
+                </Route>
             </Routes>
             <FooterMirasCopyright />
         </div>

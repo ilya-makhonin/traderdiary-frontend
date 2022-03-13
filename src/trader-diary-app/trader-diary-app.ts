@@ -45,6 +45,10 @@ declare module 'trader-diary-app' {
             bill: Models.IServiceResponse<Models.IBillResponse | null>,
         }
 
+        interface IBillArchiveState {
+            bill: Models.IServiceResponse<Models.IBillResponse | null>,
+        }
+
         interface IStatisticState {
             test: string
         }
@@ -67,6 +71,7 @@ declare module 'trader-diary-app' {
             reducerGoal: IGoalState,
             reducerWatch: IWatchState,
             reducerBill: IBillState,
+            reducerBillArchive: IBillArchiveState,
             reducerSettings: ISettingsState,
             reducerStatistic: IStatisticState,
         }
@@ -83,6 +88,7 @@ declare module 'trader-diary-app' {
     export class ContainerSettings extends React.PureComponent<IContainerProps> {}
     export class ContainerStatistic extends React.PureComponent<IContainerProps> {}
     export class ContainerBill extends React.PureComponent<IContainerProps> {}
+    export class ContainerBillArchive extends React.PureComponent<IContainerProps> {}
     export class ContainerMain extends React.PureComponent<IContainerProps> {}
     export class ContainerPage extends React.PureComponent<Models.IContainerPageProps> {}
     export class ContainerTraderDiary extends React.PureComponent<IContainerProps> {}

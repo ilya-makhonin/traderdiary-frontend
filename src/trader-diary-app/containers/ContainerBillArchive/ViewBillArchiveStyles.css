@@ -1,0 +1,48 @@
+.BillArchiveContainer {
+    width: 100%;
+    max-width: 1920px;
+    min-width: 1500px;
+    height: 100vh;
+    box-sizing: border-box;
+    padding-top: 60px;
+}
+
+.BillArchiveTableRouteContainer {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    max-width: 1920px;
+    min-width: 1500px;
+    height: 100%;
+}
+
+.BillArchiveTableContainer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 50px;
+}
+
+.BillArchiveHeaderContainer {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFFFFF;
+    padding-top: 25px;
+}
+
+.BillArchiveHeaderLogo {
+    padding-left: 83px;
+}
+
+.BillArchiveHeaderControl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.BillArchiveHeaderContact {
+    margin-right: 55px;
+}
