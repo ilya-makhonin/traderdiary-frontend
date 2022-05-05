@@ -105,6 +105,34 @@ export const callGetMain = () => (dispatch: Function, getState: () => State.IRoo
 
 }
 
+export const performInputMainGoalEditOn = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputMainGoalEditOn before execute code. */
+    /* END - Container Main thunk performInputMainGoalEditOn before execute code. */
+
+    dispatch(actionMain.performInputMainGoalEditOn())
+
+    /* START - Container Main thunk performInputMainGoalEditOn after execute code. */
+    /* END - Container Main thunk performInputMainGoalEditOn after execute code. */
+
+}
+
+export const performInputMainGoalEditOff = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputMainGoalEditOff before execute code. */
+    /* END - Container Main thunk performInputMainGoalEditOff before execute code. */
+
+    dispatch(actionMain.performInputMainGoalEditOff())
+
+    /* START - Container Main thunk performInputMainGoalEditOff after execute code. */
+    /* END - Container Main thunk performInputMainGoalEditOff after execute code. */
+
+}
+
 export const performContainerInit = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)

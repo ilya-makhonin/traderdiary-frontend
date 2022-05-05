@@ -124,8 +124,15 @@ const renderBillList = (props: IProps) => {
 }
 
 const renderGoal = (props: IProps) => {
+    if (props.inputMainGoalEdit) {
+        return null
+    }
+
     return (
-        <div className={'MainGoalContainer'}>
+        <div
+            className={'MainGoalContainer'}
+            onClick={() => props.performInputMainGoalEditOn()}
+        >
             <div className={'MainGoalTitleContainer'}>
                 <div className={'MainGoalTitle'}>
                     <Text

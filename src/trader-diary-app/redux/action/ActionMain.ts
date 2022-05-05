@@ -15,6 +15,9 @@ export const PERFORM_CALL_GET_MAIN: string = 'CONTAINER_MAIN_PERFORM_CALL_GET_MA
 export const PERFORM_CALL_GET_MAIN_SUCCESS: string = 'CONTAINER_MAIN_PERFORM_CALL_GET_MAIN_SUCCESS'
 export const PERFORM_CALL_GET_MAIN_FAILURE: string = 'CONTAINER_MAIN_PERFORM_CALL_GET_MAIN_FAILURE'
 
+export const PERFORM_INPUT_MAIN_GOAL_EDIT_ON: string = 'CONTAINER_MAIN_PERFORM_INPUT_MAIN_GOAL_EDIT_ON'
+export const PERFORM_INPUT_MAIN_GOAL_EDIT_OFF: string = 'CONTAINER_MAIN_PERFORM_INPUT_MAIN_GOAL_EDIT_OFF'
+
 export const PERFORM_CONTAINER_INIT: string = 'CONTAINER_MAIN_PERFORM_CONTAINER_INIT'
 
 export type PERFORM_INPUT_MAIN_GOAL_PAYLOAD = { goal: string }
@@ -60,6 +63,26 @@ export const callGetMainFailure = (error: Models.IError): Models.IAction<PERFORM
     type: PERFORM_CALL_GET_MAIN_FAILURE,
     payload: {
         error: error,
+    },
+})
+
+export type PERFORM_INPUT_MAIN_GOAL_EDIT_ON_PAYLOAD = {
+    inputMainGoalEdit: boolean,
+}
+export const performInputMainGoalEditOn = (): Models.IAction<PERFORM_INPUT_MAIN_GOAL_EDIT_ON_PAYLOAD> => ({
+    type: PERFORM_INPUT_MAIN_GOAL_EDIT_ON,
+    payload: {
+        inputMainGoalEdit: true,
+    },
+})
+
+export type PERFORM_INPUT_MAIN_GOAL_EDIT_OFF_PAYLOAD = {
+    inputMainGoalEdit: boolean,
+}
+export const performInputMainGoalEditOff = (): Models.IAction<PERFORM_INPUT_MAIN_GOAL_EDIT_OFF_PAYLOAD> => ({
+    type: PERFORM_INPUT_MAIN_GOAL_EDIT_OFF,
+    payload: {
+        inputMainGoalEdit: false,
     },
 })
 

@@ -22,6 +22,7 @@ declare module 'trader-diary-app' {
             inputMainGoal: string,
             inputNewBillName: string,
             inputMainImage: File | string | null,
+            inputMainGoalEdit: boolean,
             main: Models.IServiceResponse<Models.IMainResponse | null>,
         }
 

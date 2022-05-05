@@ -120,6 +120,34 @@ const reducerAuthorized = handleActionsCustom({
         return result
     },
 
+    [actionsMain.PERFORM_INPUT_MAIN_GOAL_EDIT_ON]: (state: State.IMainState, action: Models.IAction<actionsMain.PERFORM_INPUT_MAIN_GOAL_EDIT_ON_PAYLOAD>): State.IMainState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsMain.PERFORM_INPUT_MAIN_GOAL_EDIT_ON)
+
+        let result: State.IMainState = {
+            ...state,
+            inputMainGoalEdit: action.payload.inputMainGoalEdit,
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsMain.PERFORM_INPUT_MAIN_GOAL_EDIT_ON, 100, isDev)
+
+        return result
+    },
+
+    [actionsMain.PERFORM_INPUT_MAIN_GOAL_EDIT_OFF]: (state: State.IMainState, action: Models.IAction<actionsMain.PERFORM_INPUT_MAIN_GOAL_EDIT_OFF_PAYLOAD>): State.IMainState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsMain.PERFORM_INPUT_MAIN_GOAL_EDIT_OFF)
+
+        let result: State.IMainState = {
+            ...state,
+            inputMainGoalEdit: action.payload.inputMainGoalEdit,
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsMain.PERFORM_INPUT_MAIN_GOAL_EDIT_OFF, 100, isDev)
+
+        return result
+    },
+
     [actionsMain.PERFORM_CONTAINER_INIT]: (state: State.IMainState, action: Models.IAction<actionsMain.PERFORM_CONTAINER_INIT_PAYLOAD>): State.IMainState => {
 
         GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsMain.PERFORM_CONTAINER_INIT)

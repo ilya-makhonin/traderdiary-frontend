@@ -67,10 +67,11 @@ export const performSignIn = () => (dispatch: Function, getState: () => State.IR
     dispatch(actionAuthorization.performSignIn())
 
     /* START - Container Authorization thunk performSignIn after execute code. */
-    {
-        GlobalUtil.cookie.setCookie('isUserAuthorization', true)
-        dispatch(performInputAuthorization(true))
-    }
+    // TODO - Authorization
+    // {
+    //     GlobalUtil.cookie.setCookie('isUserAuthorization', true)
+    //     dispatch(performInputAuthorization(true))
+    // }
     /* END - Container Authorization thunk performSignIn after execute code. */
 
 }
@@ -85,10 +86,11 @@ export const performSignOut = () => (dispatch: Function, getState: () => State.I
     dispatch(actionAuthorization.performSignOut())
 
     /* START - Container Authorization thunk performSignOut after execute code. */
-    {
-        GlobalUtil.cookie.deleteCookie('isUserAuthorization')
-        dispatch(performInputAuthorization(false))
-    }
+    // TODO - Authorization
+    // {
+    //     GlobalUtil.cookie.deleteCookie('isUserAuthorization')
+    //     dispatch(performInputAuthorization(false))
+    // }
     /* END - Container Authorization thunk performSignOut after execute code. */
 
 }
