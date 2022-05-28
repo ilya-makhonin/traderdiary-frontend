@@ -2,11 +2,12 @@ import {createUseStyles} from 'react-jss'
 
 const Styles = createUseStyles({
     'tool-panel': {
+        height: 56,
+        backgroundColor: '#FFFFFF',
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'center',
-        marginLeft: '-5px',
-        marginRight: '-5px',
+        borderRadius: 5,
     },
 
     'tool-panel__item': {

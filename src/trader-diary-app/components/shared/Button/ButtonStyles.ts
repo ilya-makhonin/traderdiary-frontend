@@ -47,6 +47,21 @@ const Styles = createUseStyles({
         cursor: 'pointer',
     },
 
+    roundIcon: {
+        width: 33,
+        height: 33,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        background: '#F9F9F9',
+        borderRadius: '50%',
+        border: 'none',
+        outline: 'none',
+        padding: 0,
+        margin: 0,
+        cursor: 'pointer',
+    },
+
     logout: {
         background: 'transparent',
         display: 'flex',

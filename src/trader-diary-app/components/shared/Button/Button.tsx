@@ -105,6 +105,23 @@ const renderIcon = (props: Models.IButtonProps): React.ReactElement<Models.IButt
     )
 }
 
+const renderRoundIcon = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
+    const classes = ButtonStyles()
+
+    return (
+        <button
+            className={classes.icon}
+            onClick={
+                (!props.isEnabled || props.isLoading)
+                    ? () => null
+                    : props.onClick
+            }
+        >
+            { props.children }
+        </button>
+    )
+}
+
 const renderLogout = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
     const classes = ButtonStyles()
 
@@ -192,6 +209,16 @@ const Button: React.FunctionComponent<Models.IButtonProps> = (props: Models.IBut
                 return <div />
             }
             return renderIcon(props)
+        }
+        case 'RoundIcon': {
+            if (
+                typeof props.children !== 'string' &&
+                typeof props.children.type === 'function' &&
+                props.children.type.name !== 'Icon'
+            ) {
+                return <div />
+            }
+            return renderRoundIcon(props)
         }
         case 'Logout': {
             if (typeof props.children !== 'string') {

@@ -131,6 +131,7 @@ declare module 'trader-diary-enums' {
             | 'Icon'
             | 'Logout'
             | 'UpperTitleWithCountur'
+            | 'RoundIcon'
         )
 
         type NavigateButtonType = (

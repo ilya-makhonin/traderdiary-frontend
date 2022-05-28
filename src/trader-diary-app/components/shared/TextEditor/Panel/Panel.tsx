@@ -61,18 +61,6 @@ const Panel: React.FC<PanelProps> = (props: PanelProps): React.ReactElement<Pane
             >
                 Сноска
             </button>
-            <button
-                className={GlobalUtil.classNames(
-                    classes['tool-panel__item'],
-                    currentBlockType === BlockType.default && classes['tool-panel__item_active']
-                )}
-                onMouseDown={(e) => {
-                    e.preventDefault()
-                    toggleBlockType(BlockType.default)
-                }}
-            >
-                Простой
-            </button>
 
             {Object.values(InlineStyle).map((value) => (
                 <button
