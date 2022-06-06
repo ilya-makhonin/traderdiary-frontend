@@ -24,6 +24,30 @@ const Styles = createUseStyles({
     },
     defaultError: {},
 
+    mainGoal: {
+        width: '100%',
+        height: 54,
+        display: 'flex',
+        flexDirection: 'column',
+        boxSizing: 'border-box',
+        border: `3px solid ${ColorsPlatform.getColorsByType('RegentGray')}`,
+        borderRadius: 9,
+        margin: 0,
+        padding: 0,
+    },
+    mainGoalInput: {
+        fontFamily: 'Roboto',
+        fontSize: 16,
+        width: '100%',
+        height: 48,
+        borderRadius: 6,
+        border: `1px solid ${ColorsPlatform.getColorsByType('Black')}`,
+        boxSizing: 'border-box',
+        padding: '0 30px',
+        outline: 'none',
+    },
+    mainGoalError: {},
+
     login: {
         display: 'flex',
         flexDirection: 'column',

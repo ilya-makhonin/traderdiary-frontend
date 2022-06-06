@@ -1,8 +1,11 @@
 import {createUseStyles} from 'react-jss'
+import { ColorsPlatform } from 'trader-diary-app'
 
 const Styles = createUseStyles({
     containerDefault: {
         width: 360,
+        backgroundColor: ColorsPlatform.getColorsByType('White'),
+        borderRadius: 4,
         margin: 0,
         padding: 0,
     },

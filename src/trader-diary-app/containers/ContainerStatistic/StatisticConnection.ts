@@ -12,6 +12,10 @@ interface IStateProps extends State.IStatisticState {
 
 export interface IDispatchProps {
     performContainerInit: ModelsStatistic.IPerformContainerInit,
+    performInputDatePeriodSelectOn: ModelsStatistic.IPerformInputDatePeriodSelectOn,
+    performInputDatePeriodSelectOff: ModelsStatistic.IPerformInputDatePeriodSelectOff,
+    performInputStartDate: ModelsStatistic.IPerformInputStartDate,
+    performInputEndDate: ModelsStatistic.IPerformInputEndDate,
 }
 
 export interface IProps extends IStateProps, IDispatchProps {
@@ -23,6 +27,9 @@ export const mapStateToProps = (state: State.IRootState): IStateProps => {
 
     return {
         /** Statistic own state - START */
+        inputDatePeriodSelect: statisticState.inputDatePeriodSelect,
+        inputStartDate: statisticState.inputStartDate,
+        inputEndDate: statisticState.inputEndDate,
         /** Statistic own state - END */
         test: '',
     }
@@ -30,6 +37,18 @@ export const mapStateToProps = (state: State.IRootState): IStateProps => {
 
 export const mapDispatchToProps = (dispatch: CallableFunction): IDispatchProps => {
     return {
+        performInputDatePeriodSelectOn: (): void => {
+            dispatch(ThunkStatistic.performInputDatePeriodSelectOn())
+        },
+        performInputDatePeriodSelectOff: (): void => {
+            dispatch(ThunkStatistic.performInputDatePeriodSelectOff())
+        },
+        performInputStartDate: (inputStartDate: Date | null): void => {
+            dispatch(ThunkStatistic.performInputStartDate(inputStartDate))
+        },
+        performInputEndDate: (inputEndDate: Date | null): void => {
+            dispatch(ThunkStatistic.performInputEndDate(inputEndDate))
+        },
         performContainerInit: (): void => {
             dispatch(ThunkStatistic.performContainerInit())
         },

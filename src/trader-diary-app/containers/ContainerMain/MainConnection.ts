@@ -20,6 +20,8 @@ export interface IDispatchProps {
     performSignOut: ModelsAuthorization.PerformSignOut,
     performInputMainGoalEditOn: ModelsMain.IPerformInputMainGoalEditOn,
     performInputMainGoalEditOff: ModelsMain.IPerformInputMainGoalEditOff,
+    performInputNewBillOn: ModelsMain.IPerformInputNewBillOn,
+    performInputNewBillOff: ModelsMain.IPerformInputNewBillOff,
     performContainerInit: ModelsMain.IPerformContainerInit,
 }
 
@@ -36,6 +38,7 @@ export const mapStateToProps = (state: State.IRootState): IStateProps => {
         inputMainImage: mainState.inputMainImage,
         inputNewBillName: mainState.inputNewBillName,
         inputMainGoalEdit: mainState.inputMainGoalEdit,
+        inputNewBill: mainState.inputNewBill,
         main: mainState.main,
         /** Main own state - END */
         test: '',
@@ -64,6 +67,12 @@ export const mapDispatchToProps = (dispatch: CallableFunction): IDispatchProps =
         },
         performInputMainGoalEditOff: (): void => {
             dispatch(ThunkMain.performInputMainGoalEditOff())
+        },
+        performInputNewBillOn: (): void => {
+            dispatch(ThunkMain.performInputNewBillOn())
+        },
+        performInputNewBillOff: (): void => {
+            dispatch(ThunkMain.performInputNewBillOff())
         },
         performContainerInit: (): void => {
             dispatch(ThunkMain.performContainerInit())

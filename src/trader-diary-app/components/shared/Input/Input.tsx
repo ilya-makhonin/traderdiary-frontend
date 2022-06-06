@@ -54,6 +54,35 @@ const renderDefault = (props: Models.IInputProps): React.ReactElement<Models.IIn
     )
 }
 
+const renderMainGoal = (props: Models.IInputProps): React.ReactElement<Models.IInputProps> => {
+    const classes = InputStyles()
+
+    return (
+        <label className={classes.mainGoal}>
+            <input
+                className={classes.mainGoalInput}
+                type={'text'}
+                value={props.value}
+                placeholder={props.placeholder}
+                onChange={
+                    (event: React.ChangeEvent<HTMLInputElement>): void => props.onChange(event.target.value)
+                }
+                onFocus={
+                    (event: React.FocusEvent<HTMLInputElement>): void => props.onFocus && props.onFocus(event)
+                }
+                onBlur={
+                    (event: React.FocusEvent<HTMLInputElement>): void => props.onBlur && props.onBlur(event)
+                }
+            />
+            {
+                props.isError
+                    ? <span className={classes.mainGoalError}>Error</span>
+                    : null
+            }
+        </label>
+    )
+}
+
 const renderLogin = (props: Models.IInputProps): React.ReactElement<Models.IInputProps> => {
     const classes = InputStyles()
 
@@ -248,6 +277,8 @@ const Input: React.FunctionComponent<Models.IInputProps> = (props: Models.IInput
             return renderTextArea(props)
         case 'Percent':
             return renderPercent(props)
+        case 'MainGoal':
+            return renderMainGoal(props)
         default:
             return renderDefault(props)
     }

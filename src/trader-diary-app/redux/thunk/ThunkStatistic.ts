@@ -29,6 +29,62 @@ export const getInstanceReducerState = (state: State.IRootState): State.IStatist
     return state.reducerStatistic
 }
 
+export const performInputDatePeriodSelectOn = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputDatePeriodSelectOn before execute code. */
+    /* END - Container Main thunk performInputDatePeriodSelectOn before execute code. */
+
+    dispatch(actionStatistic.performInputDatePeriodSelectOn())
+
+    /* START - Container Main thunk performInputDatePeriodSelectOn after execute code. */
+    /* END - Container Main thunk performInputDatePeriodSelectOn after execute code. */
+
+}
+
+export const performInputDatePeriodSelectOff = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputDatePeriodSelectOff before execute code. */
+    /* END - Container Main thunk performInputDatePeriodSelectOff before execute code. */
+
+    dispatch(actionStatistic.performInputDatePeriodSelectOff())
+
+    /* START - Container Main thunk performInputDatePeriodSelectOff after execute code. */
+    /* END - Container Main thunk performInputDatePeriodSelectOff after execute code. */
+
+}
+
+export const performInputStartDate = (inputStartDate: Date | null) => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputStartDate before execute code. */
+    /* END - Container Main thunk performInputStartDate before execute code. */
+
+    dispatch(actionStatistic.performInputStartDate(inputStartDate))
+
+    /* START - Container Main thunk performInputStartDate after execute code. */
+    /* END - Container Main thunk performInputStartDate after execute code. */
+
+}
+
+export const performInputEndDate = (inputEndDate: Date | null) => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputEndDate before execute code. */
+    /* END - Container Main thunk performInputEndDate before execute code. */
+
+    dispatch(actionStatistic.performInputEndDate(inputEndDate))
+
+    /* START - Container Main thunk performInputEndDate after execute code. */
+    /* END - Container Main thunk performInputEndDate after execute code. */
+
+}
+
 export const performContainerInit = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)

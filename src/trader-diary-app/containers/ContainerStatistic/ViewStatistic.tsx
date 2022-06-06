@@ -10,8 +10,11 @@ import { connect } from 'react-redux'
 import {
 
     Diagram,
+    Icon,
     List,
+    Popover,
 
+    StatisticDatePeriodComposite,
     TitleComposite,
 
     Config,
@@ -69,6 +72,39 @@ const Content = (props: IProps) => {
             <TitleComposite
                 type={'Default'}
                 title={'Статистика'}
+                description={'относительно всего количества сделок за выбранный период'}
+                getRightContent={() => {
+                    return (
+                        <Popover
+                            type={'Default'}
+                            target={
+                                <Icon
+                                    type={'CalendarWithDate'}
+                                    size={'Medium'}
+                                />
+                            }
+                            isOpen={props.inputDatePeriodSelect}
+                            onTapTarget={() => {
+                                if (props.inputDatePeriodSelect) {
+                                    props.performInputDatePeriodSelectOff()
+                                    return
+                                }
+
+                                props.performInputDatePeriodSelectOn()
+                            }}
+                        >
+                            <StatisticDatePeriodComposite
+                                type={'Default'}
+                                startDate={props.inputStartDate}
+                                endDate={props.inputEndDate}
+                                onChangeStartDate={(newDate: Date) => props.performInputStartDate(newDate)}
+                                onChangeEndDate={(newDate: Date) => props.performInputEndDate(newDate)}
+                                onClickConfirm={() => null}
+                                onClickClose={() => props.performInputDatePeriodSelectOff()}
+                            />
+                        </Popover>
+                    )
+                }}
             />
             <div className={'StatisticContentContainer'}>
                 <div className={'StatisticContentOptionList'}>

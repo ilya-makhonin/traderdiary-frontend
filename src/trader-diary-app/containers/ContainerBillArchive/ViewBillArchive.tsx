@@ -6,15 +6,16 @@
 
 import React from 'react'
 import { connect } from 'react-redux'
-import { Link, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 
 import {
 
     Button,
-    Icon,
-    List,
-    NavigateButton,
+    Modal,
+    Text,
 
+    ArchiveComposite,
+    ModalComposite,
     TitleComposite,
 
     Config,
@@ -31,10 +32,7 @@ import {
     IMainBillItem,
 } from '../../mock/DataMock'
 
-import {
-    linkContact,
-    linkBillArchive,
-} from '../../modules/Routes'
+import moment from 'moment'
 
 import './ViewBillArchiveStyles.css'
 
@@ -45,77 +43,89 @@ import {
     IProps,
 } from './BillArchiveConnection'
 
-const renderHeader = (props: IProps) => {
-    return (
-        <div className={'BillArchiveHeaderContainer'}>
-            <div className={'BillArchiveHeaderLogo'}>
-                <Icon
-                    type={'BlueLogo'}
-                    size={'Logo'}
-                />
-            </div>
-            <div className={'BillArchiveHeaderControl'}>
-                <div className={'BillArchiveHeaderContact'}>
-                    <Link to={linkContact.path}>
-                        <NavigateButton
-                            type={'Small'}
-                            isEnabled={true}
-                            isLoading={false}
-                        >
-                            { linkContact.title }
-                        </NavigateButton>
-                    </Link>
-                </div>
-            </div>
-        </div>
-    )
-}
-
 const BillTable = (props: IProps) => {
-    const params = useParams<string>()
-    const billItem: IMainBillItem | undefined = mainData.billList.find((value: IMainBillItem) => value.id === params.billid)
-
+    const navigate = useNavigate()
     return (
-        <div className={'BillArchiveTableRouteContainer'}>
-            <TitleComposite
-                type={'Default'}
-                title={billItem ? billItem.title : ''}
-            />
-            <div className={'BillArchiveTableContainer'}>
-                <Bill
+        <div className={'BillArchiveBill'}>
+            <div className={'BillArchiveBillButton'}>
+                <Button
                     type={'Default'}
-                    dataList={props.bill.data ? props.bill.data.data : []}
-                />
+                    isEnabled={true}
+                    isLoading={false}
+                    onClick={() => navigate(-1)}
+                    color={'Red'}
+                >
+                    Назад
+                </Button>
             </div>
+            <Bill
+                type={'Default'}
+                dataList={props.bill.data ? props.bill.data.data : []}
+            />
         </div>
     )
 }
 
 const BillList = (props: IProps) => {
     return (
-        <List
-            type={'NavigationList'}
-            dataList={
-                mainData.billList.map((value: IMainBillItem): Models.ILinkItem => ({
-                    ...linkBillArchive(value.title),
+        <ArchiveComposite
+            type={'Default'}
+            dataList={mainData.billList.map((value: IMainBillItem): Models.IArchiveCompositeDataItem => {
+                return {
+                    billId: value.id,
+                    date: new Date(),
+                    title: value.title,
                     path: '/archive/' + value.id,
-                }))
-            }
+                    period: {
+                        start: new Date(),
+                        end: new Date(),
+                    },
+                }
+            })}
+            deleteArciveBill={(billId: string) => props.performInputArchiveBillId(billId)}
         />
     )
 }
 
 const Content = (props: IProps) => {
-    const params = useParams()
+    const params = useParams<string>()
+    const navigate = useNavigate()
+    const billItem: IMainBillItem | undefined = mainData.billList.find((value: IMainBillItem) => value.id === params.billid)
+    const modalData: IMainBillItem | undefined = mainData.billList.find((value: IMainBillItem) => value.id === props.inputArchiveBillId)
 
     return (
         <div className={'BillArchiveContainer'}>
-            { renderHeader(props) }
-            {
-                params.billid
-                    ? <BillTable {...props} />
-                    : <BillList {...props} />
-            }
+            <div className={'BillArchiveTableRouteContainer'}>
+                <TitleComposite
+                    type={'Default'}
+                    title={billItem ? billItem.title : 'Архив сделок'}
+                    description={
+                        billItem
+                            ? `${moment(new Date()).format('DD.MM.YYYY')} - ${moment(new Date()).format('DD.MM.YYYY')}`
+                            : undefined
+                    }
+                />
+                <div className={'BillArchiveTableContainer'}>
+                    {
+                        params.billid
+                            ? <BillTable {...props} />
+                            : <BillList {...props} />
+                    }
+                </div>
+            </div>
+            <Modal
+                type={'Glass'}
+                isVisible={props.inputModalDeleteBill}
+                onClickLayout={() => props.performInputModalDeleteBillOff()}
+            >
+                <ModalComposite
+                    type={'Default'}
+                    title={`Архив “${modalData ? modalData.title : ''}” (02.10.2021 - 02.12.2021) будет удалён. Восстановить его будет невозможно`}
+                    buttonTitle={'Удалить архив безвозвратно'}
+                    onClose={() => props.performInputModalDeleteBillOff()}
+                    onClick={() => null}
+                />
+            </Modal>
         </div>
     )
 }

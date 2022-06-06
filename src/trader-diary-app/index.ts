@@ -14,14 +14,19 @@ import Icon from './components/shared/Icon/Icon'
 import Input from './components/shared/Input/Input'
 import List from './components/shared/List/List'
 import Loader from './components/shared/Loader/Loader'
+import Modal from './components/shared/Modal/Modal'
 import Point from './components/shared/Point/Point'
+import Popover from './components/shared/Popover/Popover'
 import Switcher from './components/shared/Switcher/Switcher'
 import Tab from './components/shared/Tab/Tab'
 import Text from './components/shared/Text/Text'
 import TextEditor from './components/shared/TextEditor/TextEditor'
 import Uploader from './components/shared/Uploader/Uploader'
 
+import ArchiveComposite from './components/composite/ArchiveComposite/ArchiveComposite'
 import HeaderComposite from './components/composite/HeaderComposite/HeaderComposite'
+import ModalComposite from './components/composite/ModalComposite/ModalComposite'
+import StatisticDatePeriodComposite from './components/composite/StatisticDatePeriodComposite/StatisticDatePeriodComposite'
 import TitleComposite from './components/composite/TitleComposite/TitleComposite'
 
 import ContainerNote from './containers/ContainerNote/ViewNote'
@@ -53,14 +58,19 @@ export {
     Input,
     List,
     Loader,
+    Modal,
     Point,
+    Popover,
     Switcher,
     Tab,
     Text,
     TextEditor,
     Uploader,
 
+    ArchiveComposite,
     HeaderComposite,
+    ModalComposite,
+    StatisticDatePeriodComposite,
     TitleComposite,
 
     ContainerNote,

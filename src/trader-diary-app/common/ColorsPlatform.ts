@@ -93,9 +93,102 @@ const getTypeByColor = (color: string): Enums.ColorType => {
     }
 }
 
+const DiagramColors = {
+    Green: '#08BE67',
+    LightGreen: '#3EC95C',
+    Red: '#B60202',
+    VioletRed: '#E75541',
+    BulgarianRose: '#EE5F5F',
+    FauxEucalyptus: '#36F097',
+    BrightSun: '#3DFFDC',
+    DeepSky: '#1ED6FF',
+    DodgerBlue: '#268AFF',
+    NeonBlue: '#5A3FFF',
+    PsychedelicPurple: '#A51EFA',
+    MartianColony: '#10E5E6',
+    GreenWrasse: '#23FF82',
+    NavyBlue: '#0F00E6',
+    Mindaro: '#6963E6',
+    HadfieldBlue: '#4399FA',
+    DragonBall: '#1DFF29',
+    BrightTeal: '#05E6BB',
+    Portage: '#8782E6',
+}
+
+const getDiagramColorList = (): string[] => {
+    return [
+        DiagramColors.Green,
+        DiagramColors.LightGreen,
+        DiagramColors.Red,
+        DiagramColors.VioletRed,
+        DiagramColors.BulgarianRose,
+        DiagramColors.FauxEucalyptus,
+        DiagramColors.BrightSun,
+        DiagramColors.DeepSky,
+        DiagramColors.DodgerBlue,
+        DiagramColors.NeonBlue,
+        DiagramColors.PsychedelicPurple,
+        DiagramColors.MartianColony,
+        DiagramColors.GreenWrasse,
+        DiagramColors.NavyBlue,
+        DiagramColors.Mindaro,
+        DiagramColors.HadfieldBlue,
+        DiagramColors.DragonBall,
+        DiagramColors.BrightTeal,
+        DiagramColors.Portage,
+    ]
+}
+
+const getDiagramColorByType = (type: Enums.DiagramColorType): string => {
+    switch (type) {
+        case 'Green':
+            return DiagramColors.Green
+        case 'LightGreen':
+            return DiagramColors.LightGreen
+        case 'Red':
+            return DiagramColors.Red
+        case 'VioletRed':
+            return DiagramColors.VioletRed
+        case 'BulgarianRose':
+            return DiagramColors.BulgarianRose
+        case 'FauxEucalyptus':
+            return DiagramColors.FauxEucalyptus
+        case 'BrightSun':
+            return DiagramColors.BrightSun
+        case 'DeepSky':
+            return DiagramColors.DeepSky
+        case 'DodgerBlue':
+            return DiagramColors.DodgerBlue
+        case 'NeonBlue':
+            return DiagramColors.NeonBlue
+        case 'PsychedelicPurple':
+            return DiagramColors.PsychedelicPurple
+        case 'MartianColony':
+            return DiagramColors.MartianColony
+        case 'GreenWrasse':
+            return DiagramColors.GreenWrasse
+        case 'NavyBlue':
+            return DiagramColors.NavyBlue
+        case 'Mindaro':
+            return DiagramColors.Mindaro
+        case 'HadfieldBlue':
+            return DiagramColors.HadfieldBlue
+        case 'DragonBall':
+            return DiagramColors.DragonBall
+        case 'BrightTeal':
+            return DiagramColors.BrightTeal
+        case 'Portage':
+            return DiagramColors.Portage
+        default:
+            return DiagramColors.Green
+    }
+}
+
 const ColorsPlatform: Models.IColorsPlatform = {
     getColorsByType: getColorsByType,
     getTypeByColor: getTypeByColor,
+    getDiagramColorList: getDiagramColorList,
+    getDiagramColorByType: getDiagramColorByType,
 }
 
 export default ColorsPlatform

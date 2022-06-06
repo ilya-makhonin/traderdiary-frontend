@@ -16,9 +16,18 @@ export const initialState = {
         return {
             /* START - Reducer Statistic default state values for additional fields. */
             test: defaultValues.string,
+            inputDatePeriodSelect: defaultValues.boolean,
+            inputStartDate: null,
+            inputEndDate: null,
             /* END - Reducer Statistic default state values for additional fields. */
         }
     }
 }
+
+export type IPerformInputDatePeriodSelectOn = () => void
+export type IPerformInputDatePeriodSelectOff = () => void
+
+export type IPerformInputStartDate = (inputStartDate: Date | null) => void
+export type IPerformInputEndDate = (inputEndDate: Date | null) => void
 
 export type IPerformContainerInit = () => void

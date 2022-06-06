@@ -148,6 +148,34 @@ const reducerAuthorized = handleActionsCustom({
         return result
     },
 
+    [actionsMain.PERFORM_INPUT_NEW_BILL_ON]: (state: State.IMainState, action: Models.IAction<actionsMain.PERFORM_INPUT_NEW_BILL_ON_PAYLOAD>): State.IMainState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsMain.PERFORM_INPUT_NEW_BILL_ON)
+
+        let result: State.IMainState = {
+            ...state,
+            inputNewBill: action.payload.inputNewBill,
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsMain.PERFORM_INPUT_NEW_BILL_ON, 100, isDev)
+
+        return result
+    },
+
+    [actionsMain.PERFORM_INPUT_NEW_BILL_OFF]: (state: State.IMainState, action: Models.IAction<actionsMain.PERFORM_INPUT_NEW_BILL_OFF_PAYLOAD>): State.IMainState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsMain.PERFORM_INPUT_NEW_BILL_OFF)
+
+        let result: State.IMainState = {
+            ...state,
+            inputNewBill: action.payload.inputNewBill,
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsMain.PERFORM_INPUT_NEW_BILL_OFF, 100, isDev)
+
+        return result
+    },
+
     [actionsMain.PERFORM_CONTAINER_INIT]: (state: State.IMainState, action: Models.IAction<actionsMain.PERFORM_CONTAINER_INIT_PAYLOAD>): State.IMainState => {
 
         GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsMain.PERFORM_CONTAINER_INIT)

@@ -45,7 +45,9 @@
 
 .MainBillListContainer {
     width: 26%;
+    height: 100%;
     box-sizing: border-box;
+    padding-top: 100px;
     padding-left: 80px;
 }
 
@@ -68,6 +70,15 @@
     cursor: pointer;
 }
 
+.MainBillList {
+    overflow: auto;
+}
+
+.MainBillListInput {
+    width: 250px;
+    margin-bottom: 32px;
+}
+
 .MainGoalContainer {
     width: 48%;
 }
@@ -80,13 +91,24 @@
     width: 100%;
     display: flex;
     justify-content: center;
+    align-items: center;
     margin-bottom: 8px;
+}
+
+.MainGoalTitleButton {
+    margin-left: 18px;
 }
 
 .MainGoalDescription {
     width: 100%;
+    min-height: 57px;
     display: flex;
     justify-content: center;
+}
+
+.MainGoalIconContainer {
+    position: relative;
+    width: 100%;
 }
 
 .MainGoalIcon {
@@ -96,6 +118,15 @@
     background-position: 50% 50%;
     padding: 0;
     margin: 0;
+}
+
+.MainGoalIconUploader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 5px 5px gray;
+    z-index: 999;
 }
 
 .MainNavigationContainer {

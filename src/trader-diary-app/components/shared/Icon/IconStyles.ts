@@ -21,6 +21,11 @@ const Styles = createUseStyles({
         height: '28px',
     },
 
+    medium: {
+        width: '34px',
+        height: '34px',
+    },
+
     large: {
         width: '52px',
         height: '52px',

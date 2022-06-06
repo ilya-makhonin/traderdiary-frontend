@@ -46,3 +46,13 @@
 .BillArchiveHeaderContact {
     margin-right: 55px;
 }
+
+.BillArchiveBill {
+    position: relative;
+}
+
+.BillArchiveBillButton {
+    position: absolute;
+    top: -100px;
+    z-index: 999;
+}

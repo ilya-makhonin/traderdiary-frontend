@@ -116,12 +116,12 @@ export const routeContact: Models.IRouteItem = {
 
 export const routeArchive: Models.IRouteItem = {
     path: pathArchive,
-    getComponent: () => <ContainerBillArchive containerName={'ContainerBillArchive'} />
+    getComponent: () => <ContainerPage type={'Archive'} />
 }
 
 export const routeBillArchive: Models.IRouteItem = {
     path: pathBillArchive,
-    getComponent: () => <ContainerBillArchive containerName={'ContainerBillArchive'} />
+    getComponent: () => <ContainerPage type={'Archive'} />
 }
 
 export const routeFaq: Models.IRouteItem = {

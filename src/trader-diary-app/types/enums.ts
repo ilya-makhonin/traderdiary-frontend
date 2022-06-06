@@ -50,6 +50,28 @@ declare module 'trader-diary-enums' {
             | 'Red'
         )
 
+        type DiagramColorType = (
+            | 'Green'
+            | 'LightGreen'
+            | 'Red'
+            | 'VioletRed'
+            | 'BulgarianRose'
+            | 'FauxEucalyptus'
+            | 'BrightSun'
+            | 'DeepSky'
+            | 'DodgerBlue'
+            | 'NeonBlue'
+            | 'PsychedelicPurple'
+            | 'MartianColony'
+            | 'GreenWrasse'
+            | 'NavyBlue'
+            | 'Mindaro'
+            | 'HadfieldBlue'
+            | 'DragonBall'
+            | 'BrightTeal'
+            | 'Portage'
+        )
+
         type CheckboxType = (
             | 'Default'
         )
@@ -65,11 +87,20 @@ declare module 'trader-diary-enums' {
             | 'BlueLogout'
             | 'BluePlus'
             | 'BlueClip'
+            | 'AccountVerifier'
+            | 'Editing'
+            | 'Trash'
+            | 'Close'
+            | 'ArrowLeft'
+            | 'ArrowRight'
+            | 'Calendar'
+            | 'CalendarWithDate'
         )
 
         type IconSizeType = (
             | 'ExtraSmall'
             | 'Small'
+            | 'Medium'
             /** Add size type for Icon component */
             | 'Large'
             | 'ExtraLarge'
@@ -132,6 +163,10 @@ declare module 'trader-diary-enums' {
             | 'Logout'
             | 'UpperTitleWithCountur'
             | 'RoundIcon'
+            | 'ContentWidth'
+            | 'Small'
+            | 'SmallLink'
+            | 'SmallLight'
         )
 
         type NavigateButtonType = (
@@ -149,6 +184,7 @@ declare module 'trader-diary-enums' {
             | 'Email'
             | 'TextArea'
             | 'Percent'
+            | 'MainGoal'
         )
 
         type TextEditorType = (
@@ -198,6 +234,7 @@ declare module 'trader-diary-enums' {
             | 'Watch'
             | 'Statistic'
             | 'Bill'
+            | 'Archive'
         )
 
         type TitleCompositeType = (
@@ -215,6 +252,7 @@ declare module 'trader-diary-enums' {
 
         type DatepickerPeriodType = (
             | 'Default'
+            | 'WithCalendar'
         )
 
         type TabType = (
@@ -228,6 +266,28 @@ declare module 'trader-diary-enums' {
         )
 
         type DropdownType = (
+            | 'Default'
+        )
+
+        type ArchiveCompositeType = (
+            | 'Default'
+        )
+
+        type ModalType = (
+            | 'Default'
+            | 'Glass'
+            | 'Dark'
+        )
+
+        type ModalCompositeType = (
+            | 'Default'
+        )
+
+        type PopoverType = (
+            | 'Default'
+        )
+
+        type StatisticDatePeriodCompositeType = (
             | 'Default'
         )
     }

@@ -22,6 +22,7 @@ import {
     ContainerWatch,
     ContainerStatistic,
     ContainerBill,
+    ContainerBillArchive,
 } from 'trader-diary-app'
 
 import { Enums } from 'trader-diary-enums'
@@ -56,6 +57,8 @@ const renderContainerByType = (containerType: Enums.ContainerPageType) => {
             return <ContainerWatch containerName={'ContainerWatch'} />
         case 'Bill':
             return <ContainerBill containerName={'ContainerBill'} />
+        case 'Archive':
+            return <ContainerBillArchive  containerName={'ContainerBillArchive'} />
         default:
             return <ContainerMain containerName={'ContainerMain'} />
     }

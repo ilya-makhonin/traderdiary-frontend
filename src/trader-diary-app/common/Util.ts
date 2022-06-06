@@ -1,4 +1,5 @@
 import {
+    ColorsPlatform,
     Config,
     GlobalUtil,
 } from 'trader-diary-app'
@@ -139,22 +140,7 @@ export const getIsValueForInputLogin = (value: string): boolean => {
 
 export const formatDataDiagram = (dataList: Models.IDiagramData[]): Models.IDiagramDataFormatted[] => {
     // TODO - Вынести в ColorsPlatform
-    const colors = [
-        '#36F097',
-        '#3DFFDC',
-        '#1ED6FF',
-        '#268AFF',
-        '#5A3FFF',
-        '#A51EFA',
-        '#10E5E6',
-        '#23FF82',
-        '#0F00E6',
-        '#6963E6',
-        '#4399FA',
-        '#1DFF29',
-        '#05E6BB',
-        '#8782E6',
-    ]
+    const colors: string[] = ColorsPlatform.getDiagramColorList()
 
     let formattedDataList: Models.IDiagramDataFormatted[] = []
 
@@ -162,7 +148,9 @@ export const formatDataDiagram = (dataList: Models.IDiagramData[]): Models.IDiag
         formattedDataList.push({
             title: item.title,
             value: item.value,
-            color: colors[index % colors.length]
+            color: item.color
+                ? item.color
+                : colors[index % colors.length]
         })
     })
 

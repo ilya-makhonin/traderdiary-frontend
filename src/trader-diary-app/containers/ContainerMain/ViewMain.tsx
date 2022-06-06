@@ -14,7 +14,9 @@ import {
     List,
     NavigateButton,
     Icon,
+    Input,
     Text,
+    Uploader,
 
     Config,
     GlobalUtil,
@@ -95,16 +97,38 @@ const renderBillList = (props: IProps) => {
                         type={'Icon'}
                         isEnabled={true}
                         isLoading={false}
-                        onClick={() => null}
+                        onClick={() => props.inputNewBill
+                            ? props.performInputNewBillOff()
+                            : props.performInputNewBillOn()
+                        }
                     >
                         <Icon
-                            type={'BluePlus'}
+                            type={
+                                props.inputNewBill
+                                    ? 'AccountVerifier'
+                                    : 'BluePlus'
+                            }
                             size={'Logout'}
                         />
                     </Button>
                 </div>
             </div>
-            <div>
+            {
+                props.inputNewBill
+                    ? <div className={'MainBillListInput'}>
+                        <Input
+                            type={'MainGoal'}
+                            value={props.inputNewBillName}
+                            placeholder={''}
+                            label={''}
+                            onChange={(value: string) => props.performInputNewBillName(value)}
+                            isError={false}
+                            checkError={(isError: boolean) => null}
+                        />
+                    </div>
+                    : null
+            }
+            <div className={'MainBillList'}>
                 {
                     props.main.data && props.main.data.billList.length
                         ? <List
@@ -124,15 +148,8 @@ const renderBillList = (props: IProps) => {
 }
 
 const renderGoal = (props: IProps) => {
-    if (props.inputMainGoalEdit) {
-        return null
-    }
-
     return (
-        <div
-            className={'MainGoalContainer'}
-            onClick={() => props.performInputMainGoalEditOn()}
-        >
+        <div className={'MainGoalContainer'} >
             <div className={'MainGoalTitleContainer'}>
                 <div className={'MainGoalTitle'}>
                     <Text
@@ -145,32 +162,84 @@ const renderGoal = (props: IProps) => {
                     >
                         Главная цель
                     </Text>
+                    <div className={'MainGoalTitleButton'}>
+                        <Button
+                            type={'RoundIcon'}
+                            isEnabled={true}
+                            isLoading={false}
+                            onClick={() => {
+                                if (props.inputMainGoalEdit) {
+                                    props.performInputMainGoalEditOff()
+                                } else {
+                                    props.performInputMainGoalEditOn()
+                                }
+                            }}
+                        >
+                            <Icon
+                                type={
+                                    props.inputMainGoalEdit
+                                        ? 'AccountVerifier'
+                                        : 'Editing'
+                                }
+                                size={'Regular'}
+                            />
+                        </Button>
+                    </div>
                 </div>
                 <div className={'MainGoalDescription'}>
-                    <Text
-                        type={'Roboto'}
-                        sizeType={'H1'}
-                        weightType={'Regular'}
-                        whiteSpace={'Normal'}
-                        color={'Black'}
-                        align={'Center'}
-                    >
-                        { props.inputMainGoal }
-                    </Text>
+                    {
+                        props.inputMainGoalEdit
+                            ? <Input
+                                type={'MainGoal'}
+                                value={props.inputMainGoal}
+                                placeholder={''}
+                                label={''}
+                                onChange={(value: string) => props.performInputMainGoal(value)}
+                                isError={false}
+                                checkError={(isError: boolean) => null}
+                            />
+                            : <Text
+                                type={'Roboto'}
+                                sizeType={'H1'}
+                                weightType={'Regular'}
+                                whiteSpace={'Normal'}
+                                color={'Black'}
+                                align={'Center'}
+                            >
+                                { props.inputMainGoal }
+                            </Text>
+                    }
                 </div>
             </div>
-            {
-                props.inputMainImage
-                    ? <img
-                        className={'MainGoalIcon'}
-                        src={
-                            typeof props.inputMainImage !== 'string'
-                                ? getImageSrcFromBlob(props.inputMainImage, '*')
-                                : props.inputMainImage
-                        }
-                    />
-                    : null
-            }
+            <div className={'MainGoalIconContainer'}>
+                {
+                    props.inputMainImage
+                        ? <img
+                            className={'MainGoalIcon'}
+                            style={{
+                                opacity: props.inputMainGoalEdit
+                                    ? 0.3
+                                    : 1,
+                            }}
+                            src={
+                                typeof props.inputMainImage !== 'string'
+                                    ? getImageSrcFromBlob(props.inputMainImage, '*')
+                                    : props.inputMainImage
+                            }
+                        />
+                        : null
+                }
+                {
+                    props.inputMainGoalEdit
+                        ? <div className={'MainGoalIconUploader'}>
+                                <Uploader
+                                type={'Default'}
+                                onSubmit={(formData: FormData) => null}
+                            />
+                        </div>
+                        : null
+                }
+            </div>
         </div>
     )
 }

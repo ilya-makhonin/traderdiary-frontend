@@ -4,6 +4,7 @@
 
 import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
+import { Schemes } from 'trader-diary-schemes'
 
 import { ErrorResponse } from 'trader-diary-schemes'
 import { defaultValues } from '../common/DefaultValues'
@@ -34,6 +35,16 @@ export const ConverterBill = (data: any): Models.IBillResponse => {
 
 export const ConverterBillArchive = (data: any): Models.IBillArchiveResponse => {
     return defaultValues.BillArchiveResponse
+}
+
+export const ConverterStatistic = (data: Schemes.IStatisticResponse): Models.IStatisticDiagramItem[] => {
+    return data.data.map((value: Schemes.IStatisticResponseItem) => {
+        return {
+            id: value.id,
+            title: value.title,
+            value: value.value,
+        }
+    })
 }
 
 export const ConverterError = (data: ErrorResponse.IError): Models.IError  => {

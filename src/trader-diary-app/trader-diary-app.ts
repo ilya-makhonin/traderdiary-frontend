@@ -23,6 +23,7 @@ declare module 'trader-diary-app' {
             inputNewBillName: string,
             inputMainImage: File | string | null,
             inputMainGoalEdit: boolean,
+            inputNewBill: boolean,
             main: Models.IServiceResponse<Models.IMainResponse | null>,
         }
 
@@ -47,11 +48,16 @@ declare module 'trader-diary-app' {
         }
 
         interface IBillArchiveState {
+            inputArchiveBillId: string,
+            inputModalDeleteBill: boolean,
             bill: Models.IServiceResponse<Models.IBillResponse | null>,
         }
 
         interface IStatisticState {
             test: string
+            inputDatePeriodSelect: boolean,
+            inputStartDate: Date | null,
+            inputEndDate: Date | null,
         }
 
         interface ISettingsState {
@@ -132,8 +138,14 @@ declare module 'trader-diary-app' {
     export const Loader: React.FunctionComponent<Models.ILoaderProps>
     export type Loader = React.FunctionComponent<Models.ILoaderProps>
 
+    export const Modal: React.FunctionComponent<Models.IModalProps>
+    export type Modal = React.FunctionComponent<Models.IModalProps>
+
     export const Point: React.FunctionComponent<Models.IPointProps>
     export type Point = React.FunctionComponent<Models.IPointProps>
+
+    export const Popover: React.FunctionComponent<Models.IPopoverProps>
+    export type Popover = React.FunctionComponent<Models.IPopoverProps>
 
     export const Switcher: React.FunctionComponent<Models.ISwitcherProps>
     export type Switcher = React.FunctionComponent<Models.ISwitcherProps>
@@ -149,8 +161,17 @@ declare module 'trader-diary-app' {
     export const Uploader: React.FunctionComponent<Models.IUploaderProps>
     export type Uploader = React.FunctionComponent<Models.IUploaderProps>
 
+    export const ArchiveComposite: React.FunctionComponent<Models.IArchiveCompositeProps>
+    export type ArchiveComposite = React.FunctionComponent<Models.IArchiveCompositeProps>
+
     export const HeaderComposite: React.FunctionComponent<Models.IHeaderCompositeProps>
     export type HeaderComposite = React.FunctionComponent<Models.IHeaderCompositeProps>
+
+    export const ModalComposite: React.FunctionComponent<Models.IModalCompositeProps>
+    export type ModalComposite = React.FunctionComponent<Models.IModalCompositeProps>
+
+    export const StatisticDatePeriodComposite: React.FunctionComponent<Models.IStatisticDatePeriodCompositeProps>
+    export type StatisticDatePeriodComposite = React.FunctionComponent<Models.IStatisticDatePeriodCompositeProps>
 
     export const TitleComposite: React.FunctionComponent<Models.ITitleCompositeProps>
     export type TitleComposite = React.FunctionComponent<Models.ITitleCompositeProps>

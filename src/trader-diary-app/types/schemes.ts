@@ -22,4 +22,16 @@ declare module 'trader-diary-schemes' {
             type: string,
         }
     }
+
+    export namespace Schemes {
+        interface IStatisticResponseItem {
+            id: string,
+            title: string,
+            value: number,
+        }
+
+        interface IStatisticResponse {
+            data: IStatisticResponseItem[],
+        }
+    }
 }

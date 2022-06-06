@@ -35,6 +35,17 @@ const Styles = createUseStyles({
         cursor: 'pointer',
     },
 
+    contentWidth: {
+        height: 40,
+        borderRadius: 4,
+        border: 'none',
+        boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
+        outline: 'none',
+        cursor: 'pointer',
+        paddingLeft: 18,
+        paddingRight: 18,
+    },
+
     icon: {
         display: 'flex',
         justifyContent: 'center',
@@ -57,7 +68,9 @@ const Styles = createUseStyles({
         borderRadius: '50%',
         border: 'none',
         outline: 'none',
-        padding: 0,
+        boxSizing: 'border-box',
+        boxShadow: '3px 3px 5px gray',
+        padding: 4,
         margin: 0,
         cursor: 'pointer',
     },
@@ -85,7 +98,16 @@ const Styles = createUseStyles({
         padding: '16px 8px',
         margin: 0,
         cursor: 'pointer',
-    }
+    },
+
+    small: {
+        width: 178,
+        height: 40,
+        borderRadius: 4,
+        border: 'none',
+        outline: 'none',
+        cursor: 'pointer',
+    },
     /** Base styles -END */
 })
 

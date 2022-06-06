@@ -133,6 +133,34 @@ export const performInputMainGoalEditOff = () => (dispatch: Function, getState: 
 
 }
 
+export const performInputNewBillOn = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputNewBillOn before execute code. */
+    /* END - Container Main thunk performInputNewBillOn before execute code. */
+
+    dispatch(actionMain.performInputNewBillOn())
+
+    /* START - Container Main thunk performInputNewBillOn after execute code. */
+    /* END - Container Main thunk performInputNewBillOn after execute code. */
+
+}
+
+export const performInputNewBillOff = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputNewBillOff before execute code. */
+    /* END - Container Main thunk performInputNewBillOff before execute code. */
+
+    dispatch(actionMain.performInputNewBillOff())
+
+    /* START - Container Main thunk performInputNewBillOff after execute code. */
+    /* END - Container Main thunk performInputNewBillOff after execute code. */
+
+}
+
 export const performContainerInit = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)

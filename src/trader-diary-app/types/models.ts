@@ -128,6 +128,8 @@ declare module 'trader-diary-models' {
         interface IColorsPlatform {
             getColorsByType: (type: Enums.ColorType) => string,
             getTypeByColor: (color: string) => Enums.ColorType,
+            getDiagramColorList: () => string[],
+            getDiagramColorByType: (type: Enums.DiagramColorType) => string,
         }
         /** ColorsPlatform interfaces - END */
 
@@ -165,8 +167,9 @@ declare module 'trader-diary-models' {
             type: Enums.ButtonType,
             isEnabled: boolean,
             isLoading: boolean,
-            children: string | React.ReactElement<IIconProps>
-            onClick: () => void,
+            children: string | React.ReactElement<IIconProps>,
+            color?: Enums.ColorType,
+            onClick: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void,
         }
 
         interface INavigateButtonProps extends Omit<Omit<IButtonProps, 'onClick'>, 'type'> {
@@ -219,6 +222,7 @@ declare module 'trader-diary-models' {
         interface IDiagramData {
             title: string,
             value: number,
+            color?: Enums.ColorType,
         }
 
         interface  IDiagramDataFormatted {
@@ -272,6 +276,21 @@ declare module 'trader-diary-models' {
             selectedItem: string | null,
             onChange: (value: string) => void,
         }
+
+        interface IModalProps {
+            type: Enums.ModalType,
+            isVisible: boolean,
+            children: React.ReactNode,
+            onClickLayout: (() => void) | null,
+        }
+
+        interface IPopoverProps {
+            type: Enums.PopoverType,
+            target: React.ReactNode,
+            children: React.ReactNode,
+            isOpen: boolean,
+            onTapTarget: () => void,
+        }
         /** Components interfaces - END */
 
         /** Composite interfaces - START */
@@ -289,6 +308,45 @@ declare module 'trader-diary-models' {
         interface ITitleCompositeProps {
             type: Enums.TitleCompositeType,
             title: string,
+            description?: string,
+            getRightContent?: () => React.ReactNode,
+        }
+
+        interface IArchiveCompositeDataItemPeriod {
+            start: Date,
+            end: Date,
+        }
+
+        interface IArchiveCompositeDataItem {
+            billId: string,
+            date: Date,
+            title: string,
+            period: IArchiveCompositeDataItemPeriod,
+            path: string,
+        }
+
+        interface IArchiveCompositeProps {
+            type: Enums.ArchiveCompositeType,
+            dataList: IArchiveCompositeDataItem[] | null,
+            deleteArciveBill: (billId: string) => void,
+        }
+
+        interface IModalCompositeProps {
+            type: Enums.ModalCompositeType,
+            title: string,
+            buttonTitle: string,
+            onClose: () => void,
+            onClick: () => void,
+        }
+
+        interface IStatisticDatePeriodCompositeProps {
+            type: Enums.StatisticDatePeriodCompositeType,
+            startDate: Date | null,
+            endDate: Date | null,
+            onChangeStartDate: (newDate: Date) => void,
+            onChangeEndDate: (newDate: Date) => void,
+            onClickConfirm: () => void,
+            onClickClose: () => void,
         }
         /** Composite interfaces - END */
 
@@ -381,6 +439,13 @@ declare module 'trader-diary-models' {
 
         interface IWatchResponse {
             data: IWatchResponseItem[],
+        }
+
+        interface IStatisticDiagramItem {
+            id: string,
+            title: string,
+            value: number,
+            color?: Enums.ColorType,
         }
         /** Models - END */
     }

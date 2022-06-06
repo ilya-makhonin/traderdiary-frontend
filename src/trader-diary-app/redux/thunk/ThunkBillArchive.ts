@@ -58,6 +58,52 @@ export const callGetBillArchive = () => (dispatch: Function, getState: () => Sta
 
 }
 
+export const performInputArchiveBillId = (inputArchiveBillId: string) => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputArchiveBillId before execute code. */
+    /* END - Container Main thunk performInputArchiveBillId before execute code. */
+
+    dispatch(actionBillArchive.performInputArchiveBillId(inputArchiveBillId))
+
+    /* START - Container Main thunk performInputArchiveBillId after execute code. */
+    if (inputArchiveBillId.length) {
+        dispatch(performInputModalDeleteBillOn())
+    }
+    /* END - Container Main thunk performInputArchiveBillId after execute code. */
+
+}
+
+export const performInputModalDeleteBillOn = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputModalDeleteBillOn before execute code. */
+    /* END - Container Main thunk performInputModalDeleteBillOn before execute code. */
+
+    dispatch(actionBillArchive.performInputModalDeleteBillOn())
+
+    /* START - Container Main thunk performInputModalDeleteBillOn after execute code. */
+    /* END - Container Main thunk performInputModalDeleteBillOn after execute code. */
+
+}
+
+export const performInputModalDeleteBillOff = () => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Main thunk performInputModalDeleteBillOff before execute code. */
+    /* END - Container Main thunk performInputModalDeleteBillOff before execute code. */
+
+    dispatch(actionBillArchive.performInputModalDeleteBillOff())
+
+    /* START - Container Main thunk performInputModalDeleteBillOff after execute code. */
+    dispatch(performInputArchiveBillId(''))
+    /* END - Container Main thunk performInputModalDeleteBillOff after execute code. */
+
+}
+
 export const performContainerInit = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)

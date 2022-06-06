@@ -15,6 +15,8 @@ export const initialState = {
     get state(): State.IBillArchiveState {
         return {
             /* START - Reducer BillArchive default state values for additional fields. */
+            inputArchiveBillId: defaultValues.string,
+            inputModalDeleteBill: defaultValues.boolean,
             bill: defaultValues.ServiceStatus,
             /* END - Reducer BillArchive default state values for additional fields. */
         }
@@ -22,4 +24,7 @@ export const initialState = {
 }
 
 export type ICallGetBillArchive = () => void
+export type IPerformInputArchiveBillId = (billId: string) => void
+export type IPerformInputModalDeleteBillOn = () => void
+export type IPerformInputModalDeleteBillOff = () => void
 export type IPerformContainerInit = () => void

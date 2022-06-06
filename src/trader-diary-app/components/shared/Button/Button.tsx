@@ -1,9 +1,10 @@
 import React from 'react'
-import classNames from 'classnames'
 
 import {
     Icon,
     Text,
+
+    ColorsPlatform,
 } from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
@@ -16,11 +17,11 @@ const renderDefault = (props: Models.IButtonProps): React.ReactElement<Models.IB
     return (
         <button
             className={classes.default}
-            onClick={
-                (!props.isEnabled || props.isLoading)
-                    ? () => null
-                    : props.onClick
-            }
+            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                if (props.isEnabled || !props.isLoading) {
+                    props.onClick(event)
+                }
+            }}
         >
             <Text
                 type={'Roboto'}
@@ -42,11 +43,11 @@ const renderFullWidth = (props: Models.IButtonProps): React.ReactElement<Models.
     return (
         <button
             className={classes.fullWidth}
-            onClick={
-                (!props.isEnabled || props.isLoading)
-                    ? () => null
-                    : props.onClick
-            }
+            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                if (props.isEnabled || !props.isLoading) {
+                    props.onClick(event)
+                }
+            }}
         >
             <Text
                 type={'Roboto'}
@@ -62,17 +63,85 @@ const renderFullWidth = (props: Models.IButtonProps): React.ReactElement<Models.
     )
 }
 
+const renderContentWidth = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
+    const classes = ButtonStyles()
+
+    return (
+        <button
+            className={classes.contentWidth}
+            style={{
+                backgroundColor: ColorsPlatform.getColorsByType(props.color || 'White'),
+            }}
+            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                if (props.isEnabled || !props.isLoading) {
+                    props.onClick(event)
+                }
+            }}
+        >
+            <Text
+                type={'Roboto'}
+                sizeType={'SubTitle'}
+                weightType={'Regular'}
+                color={'White'}
+                whiteSpace={'Normal'}
+                align={'Center'}
+            >
+                { props.children }
+            </Text>
+        </button>
+    )
+}
+
+const renderSmall = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
+    const classes = ButtonStyles()
+
+    return (
+        <button
+            className={classes.small}
+            style={{
+                backgroundColor: props.type === 'SmallLink'
+                    ? ColorsPlatform.getColorsByType('Link')
+                    : props.type === 'SmallLight'
+                        ? 'rgba(0, 66, 105, 0.07)'
+                        : ColorsPlatform.getColorsByType('White'),
+            }}
+            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                if (props.isEnabled || !props.isLoading) {
+                    props.onClick(event)
+                }
+            }}
+        >
+            <Text
+                type={'Roboto'}
+                sizeType={'Description'}
+                weightType={'Regular'}
+                color={
+                    props.type === 'SmallLink'
+                        ? 'White'
+                        : props.type === 'SmallLight'
+                            ? 'RegentGray'
+                            : 'Black'
+                }
+                whiteSpace={'Normal'}
+                align={'Center'}
+            >
+                { props.children }
+            </Text>
+        </button>
+    )
+}
+
 const renderFullWidthSlim = (props: Models.IButtonProps): React.ReactElement<Models.IButtonProps> => {
     const classes = ButtonStyles()
 
     return (
         <button
             className={classes.fullWidthSlim}
-            onClick={
-                (!props.isEnabled || props.isLoading)
-                    ? () => null
-                    : props.onClick
-            }
+            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                if (props.isEnabled || !props.isLoading) {
+                    props.onClick(event)
+                }
+            }}
         >
             <Text
                 type={'Roboto'}
@@ -94,11 +163,11 @@ const renderIcon = (props: Models.IButtonProps): React.ReactElement<Models.IButt
     return (
         <button
             className={classes.icon}
-            onClick={
-                (!props.isEnabled || props.isLoading)
-                    ? () => null
-                    : props.onClick
-            }
+            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                if (props.isEnabled || !props.isLoading) {
+                    props.onClick(event)
+                }
+            }}
         >
             { props.children }
         </button>
@@ -110,12 +179,12 @@ const renderRoundIcon = (props: Models.IButtonProps): React.ReactElement<Models.
 
     return (
         <button
-            className={classes.icon}
-            onClick={
-                (!props.isEnabled || props.isLoading)
-                    ? () => null
-                    : props.onClick
-            }
+            className={classes.roundIcon}
+            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                if (props.isEnabled || !props.isLoading) {
+                    props.onClick(event)
+                }
+            }}
         >
             { props.children }
         </button>
@@ -128,11 +197,11 @@ const renderLogout = (props: Models.IButtonProps): React.ReactElement<Models.IBu
     return (
         <button
             className={classes.logout}
-            onClick={
-                (!props.isEnabled || props.isLoading)
-                    ? () => null
-                    : props.onClick
-            }
+            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                if (props.isEnabled || !props.isLoading) {
+                    props.onClick(event)
+                }
+            }}
         >
             <div className={classes.iconLogout}>
                 <Icon
@@ -160,11 +229,11 @@ const renderUpperTitleWithCountur = (props: Models.IButtonProps): React.ReactEle
     return (
         <button
             className={classes.success}
-            onClick={
-                (!props.isEnabled || props.isLoading)
-                    ? () => null
-                    : props.onClick
-            }
+            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                if (props.isEnabled || !props.isLoading) {
+                    props.onClick(event)
+                }
+            }}
         >
             <Text
                 type={'Roboto'}
@@ -231,6 +300,20 @@ const Button: React.FunctionComponent<Models.IButtonProps> = (props: Models.IBut
                 return <div />
             }
             return renderUpperTitleWithCountur(props)
+        }
+        case 'ContentWidth': {
+            if (typeof props.children !== 'string') {
+                return <div />
+            }
+            return renderContentWidth(props)
+        }
+        case 'Small':
+        case 'SmallLink':
+        case 'SmallLight': {
+            if (typeof props.children !== 'string') {
+                return <div />
+            }
+            return renderSmall(props)
         }
         default:
             if (typeof props.children !== 'string') {

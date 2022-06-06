@@ -19,6 +19,7 @@ export const initialState = {
             inputNewBillName: defaultValues.string,
             inputMainImage: null,
             inputMainGoalEdit: defaultValues.boolean,
+            inputNewBill: defaultValues.boolean,
             main: defaultValues.ServiceStatus,
             /* END - Reducer Main default state values for additional fields. */
         }
@@ -30,5 +31,7 @@ export type IPerformInputNewBillName = (billName: string) => void
 export type IPerformInputMainImage = (image: File | string) => void
 export type IPerformInputMainGoalEditOn = () => void
 export type IPerformInputMainGoalEditOff = () => void
+export type IPerformInputNewBillOn = () => void
+export type IPerformInputNewBillOff = () => void
 export type ICallGetMain = () => void
 export type IPerformContainerInit = () => void

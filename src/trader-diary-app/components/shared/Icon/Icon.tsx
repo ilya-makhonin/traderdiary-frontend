@@ -44,6 +44,39 @@ const IconImages = {
     Clip: {
         blue: require('./Images/blue_clip.png'),
     },
+
+    AccountVerifier: {
+        green: require('./Images/account_verifier.png'),
+    },
+
+    Editing: {
+        blue: require('./Images/editing.png'),
+    },
+
+    Trash: {
+        blue: require('./Images/trash.png'),
+    },
+
+    Close: {
+        blue: require('./Images/close.png'),
+    },
+
+    Arrow: {
+        Left: {
+            blue: require('./Images/arrow_left.png'),
+        },
+        Right: {
+            blue: require('./Images/arrow_right.png'),
+        },
+    },
+
+    Calendar: {
+        gray: require('./Images/calendar.png'),
+    },
+
+    CalendarWithDate: {
+        blue: require('./Images/calendar_with_date.png'),
+    },
 }
 
 const getIconByType = (type: Enums.IconType): string => {
@@ -68,6 +101,22 @@ const getIconByType = (type: Enums.IconType): string => {
             return IconImages.Plus.blue
         case 'BlueClip':
             return IconImages.Clip.blue
+        case 'AccountVerifier':
+            return IconImages.AccountVerifier.green
+        case 'Editing':
+            return IconImages.Editing.blue
+        case 'Trash':
+            return IconImages.Trash.blue
+        case 'Close':
+            return IconImages.Close.blue
+        case 'ArrowLeft':
+            return IconImages.Arrow.Left.blue
+        case 'ArrowRight':
+            return IconImages.Arrow.Right.blue
+        case 'Calendar':
+            return IconImages.Calendar.gray
+        case 'CalendarWithDate':
+            return IconImages.CalendarWithDate.blue
         default:
             throw new Error('Error icon type!')
     }
@@ -81,6 +130,8 @@ const getIconSize = (size: Enums.IconSizeType, classes: any): string => {
             return classes.extraSmall
         case 'Small':
             return classes.small
+        case 'Medium':
+            return classes.medium
         case 'Large':
             return classes.large
         case 'ExtraLarge':
