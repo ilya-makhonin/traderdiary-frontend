@@ -129,19 +129,3 @@ const Panel: React.FC<PanelProps> = (props: PanelProps): React.ReactElement<Pane
 }
 
 export default Panel
-
-/**
- * <button
-                    key={value}
-                    className={GlobalUtil.classNames(
-                        classes['tool-panel__item'],
-                        hasInlineStyle(value) && classes['tool-panel__item_active']
-                    )}
-                    onMouseDown={(e) => {
-                        e.preventDefault()
-                        toggleInlineStyle(value)
-                    }}
-                >
-                    { value }
-                </button>
- */
