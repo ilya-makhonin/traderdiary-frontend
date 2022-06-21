@@ -26,7 +26,7 @@ export const UploaderMock: Story<Models.IUploaderProps> = (args: Models.IUploade
 
 UploaderMock.args = {
     type: 'Default',
-    onSubmit: (formData: FormData) => null,
+    onSubmit: (formData: File[]) => null,
     acceptList: [],
 }
 

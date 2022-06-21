@@ -12,11 +12,12 @@ const Styles = createUseStyles({
 
     'tool-panel__item': {
         flexShrink: 0,
-        margin: '0 5px 10px',
+        borderRadius: 8,
+        padding: 8,
     },
 
     'tool-panel__item_active': {
-        color: 'red',
+        backgroundColor: '#F2F2F2',
     },
 })
 

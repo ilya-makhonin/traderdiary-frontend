@@ -1,6 +1,11 @@
 import * as React from 'react'
 
-import { GlobalUtil } from 'trader-diary-app'
+import {
+    Icon,
+    Button,
+
+    GlobalUtil,
+} from 'trader-diary-app'
 
 import { BlockType, InlineStyle } from '../Editor/config'
 import { useEditorApi } from '../Editor'
@@ -62,34 +67,56 @@ const Panel: React.FC<PanelProps> = (props: PanelProps): React.ReactElement<Pane
                 Сноска
             </button>
 
-            {Object.values(InlineStyle).map((value) => (
-                <button
-                    key={value}
+            {Object.values(InlineStyle).filter((value: InlineStyle) => value !== InlineStyle.ACCENT).map((value: InlineStyle) => (
+                <div
                     className={GlobalUtil.classNames(
                         classes['tool-panel__item'],
                         hasInlineStyle(value) && classes['tool-panel__item_active']
                     )}
-                    onMouseDown={(e) => {
-                        e.preventDefault()
-                        toggleInlineStyle(value)
-                    }}
+                    key={value}
                 >
-                    { value }
-                </button>
+                    <Button
+                        type={'Icon'}
+                        onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                            event.preventDefault()
+                            toggleInlineStyle(value)
+                        }}
+                        isEnabled={true}
+                        isLoading={false}
+                    >
+                        <Icon
+                            type={
+                                value === InlineStyle.BOLD
+                                    ? 'TextEditorBold'
+                                    : value === InlineStyle.ITALIC
+                                       ? 'TextEditorItalic'
+                                       : 'TextEditorUnderline'
+                            }
+                            size={'Small'}
+                        />
+                    </Button>
+                </div>
             ))}
 
-            <button
-                className={classes['tool-panel__item']}
-                onClick={() => {
-                    const url = prompt('URL:')
+            <div className={classes['tool-panel__item']}>
+                <Button
+                    type={'Icon'}
+                    onClick={() => {
+                        const url = prompt('URL:')
 
-                    if (url) {
-                        addLink(url)
-                    }
-                }}
-            >
-                LINK
-            </button>
+                        if (url) {
+                            addLink(url)
+                        }
+                    }}
+                    isEnabled={true}
+                    isLoading={false}
+                >
+                    <Icon
+                        type={'TextEditorLink'}
+                        size={'Small'}
+                    />
+                </Button>
+            </div>
 
             <button
                 className={classes['tool-panel__item']}
@@ -102,3 +129,19 @@ const Panel: React.FC<PanelProps> = (props: PanelProps): React.ReactElement<Pane
 }
 
 export default Panel
+
+/**
+ * <button
+                    key={value}
+                    className={GlobalUtil.classNames(
+                        classes['tool-panel__item'],
+                        hasInlineStyle(value) && classes['tool-panel__item_active']
+                    )}
+                    onMouseDown={(e) => {
+                        e.preventDefault()
+                        toggleInlineStyle(value)
+                    }}
+                >
+                    { value }
+                </button>
+ */

@@ -77,6 +77,33 @@ const IconImages = {
     CalendarWithDate: {
         blue: require('./Images/calendar_with_date.png'),
     },
+
+    Dropdown: {
+        Select: {
+            gray: require('./Images/Dropdown/IconSelect.png'),
+        },
+        Clear: {
+            blue: require('./Images/Dropdown/IconClear.png'),
+        },
+    },
+
+    TextEditor: {
+        Bold: {
+            black: require('./Images/TextEditor/bold.png'),
+        },
+        Italic: {
+            black: require('./Images/TextEditor/italic.png'),
+        },
+        Underline: {
+            black: require('./Images/TextEditor/underline.png'),
+        },
+        Link: {
+            black: require('./Images/TextEditor/link.png'),
+        },
+        File: {
+            black: require('./Images/TextEditor/file.png'),
+        },
+    },
 }
 
 const getIconByType = (type: Enums.IconType): string => {
@@ -117,6 +144,20 @@ const getIconByType = (type: Enums.IconType): string => {
             return IconImages.Calendar.gray
         case 'CalendarWithDate':
             return IconImages.CalendarWithDate.blue
+        case 'DropdownSelect':
+            return IconImages.Dropdown.Select.gray
+        case 'DropdownClear':
+            return IconImages.Dropdown.Clear.blue
+        case 'TextEditorBold':
+            return IconImages.TextEditor.Bold.black
+        case 'TextEditorItalic':
+            return IconImages.TextEditor.Italic.black
+        case 'TextEditorUnderline':
+            return IconImages.TextEditor.Underline.black
+        case 'TextEditorLink':
+            return IconImages.TextEditor.Link.black
+        case 'TextEditorFile':
+            return IconImages.TextEditor.File.black
         default:
             throw new Error('Error icon type!')
     }

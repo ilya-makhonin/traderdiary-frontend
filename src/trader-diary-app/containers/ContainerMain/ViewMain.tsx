@@ -233,8 +233,8 @@ const renderGoal = (props: IProps) => {
                     props.inputMainGoalEdit
                         ? <div className={'MainGoalIconUploader'}>
                                 <Uploader
-                                type={'Default'}
-                                onSubmit={(formData: FormData) => null}
+                                type={'OneFile'}
+                                onSubmit={(formData: File[]) => null}
                             />
                         </div>
                         : null

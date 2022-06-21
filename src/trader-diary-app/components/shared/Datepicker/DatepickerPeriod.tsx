@@ -33,6 +33,12 @@ const renderDefault = (props: Models.IDatepickerPeriodProps): React.ReactElement
     return (
         <div className={`${classes.container} ${classes.periodContainer}`}>
             <div className={classes.periodWrapper}>
+                <div className={classes.periodIcon}>
+                    <Icon
+                        type={'Calendar'}
+                        size={'Small'}
+                    />
+                </div>
                 <DatePicker
                     selected={props.startDate}
                     onChange={(date: Date | null) => props.onChangeStartDate(date ? date : new Date())}
@@ -41,9 +47,18 @@ const renderDefault = (props: Models.IDatepickerPeriodProps): React.ReactElement
                     disabled={!props.isEnabled}
                     className={classes.period}
                     placeholderText={'ДД.ММ.ГГГГ'}
+                    renderCustomHeader={(params: ReactDatePickerCustomHeaderProps) => {
+                        return renderCustomCalendarHeader(params, classes)
+                    }}
                 />
             </div>
             <div className={classes.periodWrapper}>
+                <div className={classes.periodIcon}>
+                    <Icon
+                        type={'Calendar'}
+                        size={'Small'}
+                    />
+                </div>
                 <DatePicker
                     selected={props.endDate}
                     onChange={(date: Date | null) => props.onChangeEndDate(date ? date : new Date())}
@@ -53,6 +68,9 @@ const renderDefault = (props: Models.IDatepickerPeriodProps): React.ReactElement
                     minDate={props.startDate}
                     className={classes.period}
                     placeholderText={'ДД.ММ.ГГГГ'}
+                    renderCustomHeader={(params: ReactDatePickerCustomHeaderProps) => {
+                        return renderCustomCalendarHeader(params, classes)
+                    }}
                 />
             </div>
         </div>

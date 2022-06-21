@@ -6,6 +6,7 @@ import {
     IFileWithMeta,
     StatusValue,
     IUploadParams,
+    IPreviewProps,
 } from 'react-dropzone-uploader'
 
 import {
@@ -30,6 +31,29 @@ const getUploadParams = (file: IFileWithMeta): IUploadParams | Promise<IUploadPa
 
 const handleChangeStatus = (file: IFileWithMeta, status: StatusValue, allFiles: IFileWithMeta[]): void => {
     // console.log(file)
+}
+
+const handleChangeStatusOneFile = (
+    file: IFileWithMeta,
+    status: StatusValue,
+    allFiles: IFileWithMeta[],
+    props: Models.IUploaderProps,
+) => {
+    if (status === 'done') {
+        props.onSubmit([ file.file ])
+    }
+}
+
+const handleSubmit = (successFiles: IFileWithMeta[], allFiles: IFileWithMeta[], props: Models.IUploaderProps): void => {
+    let result: File[] = []
+
+    successFiles.forEach((value: IFileWithMeta): void => {
+        result.push(value.file)
+    })
+
+    allFiles.forEach((item: IFileWithMeta) => item.remove())
+
+    props.onSubmit(result)
 }
 
 const renderInputLabelDefault = (inputLabelStyle: string) => {
@@ -71,7 +95,7 @@ const renderInputLabelDefault = (inputLabelStyle: string) => {
     )
 }
 
-const renderInputLabelTitle = () => {
+const renderInputLabelTable = () => {
     const classes = UploaderStyles()
 
     return (
@@ -111,24 +135,16 @@ const renderInputLabelTitle = () => {
 const renderDefault = (props: Models.IUploaderProps): React.ReactElement<Models.IUploaderProps> => {
     const classes = UploaderStyles()
 
-    const handleSubmit = (successFiles: IFileWithMeta[], allFiles: IFileWithMeta[]): void => {
-        let formData = new FormData()
-
-        successFiles.forEach((value: IFileWithMeta): void => {
-            formData.append(value.file.name, value.file)
-        })
-
-        allFiles.forEach((f: IFileWithMeta) => f.remove())
-
-        props.onSubmit(formData)
-    }
-
     return (
         <div className={classes.containerDefault}>
             <Dropzone
                 getUploadParams={isFixParam ? getUploadParams : undefined}
                 onChangeStatus={isChangeParam ? handleChangeStatus : undefined}
-                onSubmit={handleSubmit}
+                onSubmit={(successFiles: IFileWithMeta[], allFiles: IFileWithMeta[]) => handleSubmit(
+                    successFiles,
+                    allFiles,
+                    props,
+                )}
                 accept={getAcceptTypeListByType(props.acceptList)}
                 inputContent={renderInputLabelDefault(classes.inputLabelDefault)}
                 classNames={{
@@ -142,29 +158,47 @@ const renderDefault = (props: Models.IUploaderProps): React.ReactElement<Models.
 const renderTable = (props: Models.IUploaderProps): React.ReactElement<Models.IUploaderProps> => {
     const classes = UploaderStyles()
 
-    const handleSubmit = (successFiles: IFileWithMeta[], allFiles: IFileWithMeta[]): void => {
-        let formData = new FormData()
-
-        successFiles.forEach((value: IFileWithMeta): void => {
-            formData.append(value.file.name, value.file)
-        })
-
-        allFiles.forEach((f: IFileWithMeta) => f.remove())
-
-        props.onSubmit(formData)
-    }
-
     return (
         <div className={classes.containerTable}>
             <Dropzone
                 getUploadParams={isFixParam ? getUploadParams : undefined}
                 onChangeStatus={isChangeParam ? handleChangeStatus : undefined}
-                onSubmit={handleSubmit}
+                onSubmit={(successFiles: IFileWithMeta[], allFiles: IFileWithMeta[]) => handleSubmit(
+                    successFiles,
+                    allFiles,
+                    props,
+                )}
                 accept={getAcceptTypeListByType(props.acceptList)}
-                inputContent={renderInputLabelTitle()}
+                inputContent={renderInputLabelTable()}
                 classNames={{
                     dropzone: `dzu-dropzone ${classes.dropzone}`,
                 }}
+            />
+        </div>
+    )
+}
+
+const renderOneFile = (props: Models.IUploaderProps) => {
+    const classes = UploaderStyles()
+
+    return (
+        <div className={classes.containerDefault}>
+            <Dropzone
+                getUploadParams={isFixParam ? getUploadParams : undefined}
+                onChangeStatus={(file: IFileWithMeta, status: StatusValue, allFiles: IFileWithMeta[]) => handleChangeStatusOneFile(
+                    file,
+                    status,
+                    allFiles,
+                    props,
+                )}
+                accept={getAcceptTypeListByType(props.acceptList)}
+                inputContent={renderInputLabelDefault(classes.inputLabelDefault)}
+                classNames={{
+                    dropzone: `dzu-dropzone ${classes.dropzone}`,
+                    preview: classes.previewOneFile,
+                    previewImage: classes.previewOneFileImage,
+                }}
+                maxFiles={1}
             />
         </div>
     )
@@ -176,6 +210,8 @@ const Uploader: React.FunctionComponent<Models.IUploaderProps> = (props: Models.
             return renderDefault(props)
         case 'Table':
             return renderTable(props)
+        case 'OneFile':
+            return renderOneFile(props)
         default:
             return renderDefault(props)
     }

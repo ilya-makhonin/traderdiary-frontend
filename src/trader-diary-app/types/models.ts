@@ -205,7 +205,7 @@ declare module 'trader-diary-models' {
 
         interface IUploaderProps {
             type: Enums.UploaderType,
-            onSubmit: (formData: FormData) => void,
+            onSubmit: (formData: File[]) => void,
             acceptList?: Enums.AcceptUploaderType[],
         }
 

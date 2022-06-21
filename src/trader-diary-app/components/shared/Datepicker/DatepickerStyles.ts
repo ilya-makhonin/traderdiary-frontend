@@ -38,7 +38,34 @@ const Styles = createUseStyles({
     periodWrapper: {
         maxWidth: 152,
         maxheight: 50,
-        overflow: 'hidden',
+        position: 'relative',
+
+        '& .react-datepicker__header--custom': {
+            backgroundColor: '#FFFFFF',
+            border: 'none',
+            padding: 0,
+        },
+
+        '& .react-datepicker__day-name': {
+            color: 'rgba(0, 32, 51, 0.3)',
+        },
+
+        '& .react-datepicker-popper': {
+            inset: 'auto !important',
+            transform: 'none !important',
+        },
+
+        '& .react-datepicker': {
+            border: 'none',
+            boxShadow: '0px 4px 4px rgba(0, 32, 51, 0.04), 0px 8px 24px rgba(0, 32, 51, 0.12)',
+        },
+    },
+
+    periodIcon: {
+        position: 'absolute',
+        right: 10,
+        top: 10,
+        zIndex: 500,
     },
 
     period: {

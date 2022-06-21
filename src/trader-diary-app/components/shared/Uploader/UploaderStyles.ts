@@ -53,6 +53,20 @@ const Styles = createUseStyles({
         margin: 0,
         marginLeft: 11,
     },
+
+    previewOneFile: {
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        boxSizing: 'border-box',
+        overflow: 'hidden',
+    },
+
+    previewOneFileImage: {
+        height: '100%',
+    }
 })
 
 export default Styles

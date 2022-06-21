@@ -148,6 +148,7 @@ export class DefaultValues {
     UploaderTypeList: Enums.UploaderType[] = [
         'Default',
         'Table',
+        'OneFile',
     ]
 
     UploaderAcceptFileTypeList: Enums.AcceptUploaderType[] = [

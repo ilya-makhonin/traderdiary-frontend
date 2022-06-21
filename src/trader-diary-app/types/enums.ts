@@ -95,6 +95,13 @@ declare module 'trader-diary-enums' {
             | 'ArrowRight'
             | 'Calendar'
             | 'CalendarWithDate'
+            | 'DropdownClear'
+            | 'DropdownSelect'
+            | 'TextEditorBold'
+            | 'TextEditorItalic'
+            | 'TextEditorUnderline'
+            | 'TextEditorLink'
+            | 'TextEditorFile'
         )
 
         type IconSizeType = (
@@ -199,6 +206,7 @@ declare module 'trader-diary-enums' {
         type UploaderType = (
             | 'Default'
             | 'Table'
+            | 'OneFile'
         )
 
         type AcceptUploaderType = (

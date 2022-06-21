@@ -22,18 +22,15 @@ export const NoteRowStyles = createUseStyles({
     },
 
     dateCell: {
-        fontFamily: 'Roboto',
-        fontSize: 18,
-        letterSpacing: -0.64,
-        width: 92,
-        opacity: 1.0,
-        paddingLeft: 24,
+        width: 120,
+        textAlign: 'center',
+        paddingLeft: 10,
     },
 
     noteCell: {
         width: 'calc(100% - 200px)',
         maxWidth: 1300,
-        marginLeft: 42,
+        paddingLeft: 22,
         cursor: 'pointer',
     },
     /** Base styles -END */
@@ -54,12 +51,12 @@ export const NoteStyles = createUseStyles({
     },
 
     headerDate: {
-        width: 119,
+        width: 120,
         paddingLeft: 10,
     },
 
     headerTitle: {
-        paddingLeft: 21,
+        paddingLeft: 22,
     },
     /** Base styles -END */
 })

@@ -1,6 +1,8 @@
 import React from 'react'
 import moment from 'moment'
 
+import { Text } from 'trader-diary-app'
+
 import { Input } from '../Input/Input'
 
 import { NoteRowProps } from '../type'
@@ -20,7 +22,15 @@ export const NoteRow: React.FunctionComponent<NoteRowProps> = (props: NoteRowPro
     return (
         <div className={classes.rowContainer}>
             <div className={classes.dateCell}>
-                { moment(props.date).format('DD.MM.YYYY').toString() }
+                <Text
+                    type={'Roboto'}
+                    sizeType={'SubTitle'}
+                    whiteSpace={'PreWrap'}
+                    weightType={'Regular'}
+                    color={'Black'}
+                >{
+                    moment(props.date).format('DD.MM.YYYY').toString()
+                }</Text>
             </div>
             <div className={classes.noteCell}>
                 <Input
