@@ -43,3 +43,4 @@ yarn.lock
 
 # Only for prototype. Remove at release version
 !src/**/copyright_image.d.ts
+!src/**/png.d.ts
