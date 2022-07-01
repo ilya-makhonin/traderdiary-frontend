@@ -7,7 +7,7 @@ build_dev:
   stage: build
   script:
     - cp "$environtent_vars_dev"  .env
-    - docker-compose up --build -d
+    - sudo docker-compose up --build -d
   only:
     - dev
 
