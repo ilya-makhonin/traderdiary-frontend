@@ -9,5 +9,5 @@ build_dev:
     - cp "$environtent_vars_dev"  .env
     - docker-compose up --build -d
   only:
-    - master
+    - dev
 
