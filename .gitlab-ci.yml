@@ -1,0 +1,13 @@
+stages:
+  - build
+
+build_dev:
+  tags:
+    - develop
+  stage: build
+  script:
+    - cp "$environtent_vars_dev"  .env
+    - docker-compose up --build -d
+  only:
+    - master
+
