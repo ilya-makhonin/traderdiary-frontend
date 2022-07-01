@@ -30,7 +30,7 @@ const Config: Models.IConfig = {
             return host
         }
 
-        return `${host}:${port}`
+        return host
     },
 
     getIsDevelopmentMode(): boolean {

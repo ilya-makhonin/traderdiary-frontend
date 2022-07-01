@@ -3,9 +3,12 @@ import {
     Method,
     AxiosResponse,
     AxiosRequestConfig,
+    AxiosInstance
 } from 'axios'
 
-import { Models } from 'trader-diary-models'
+import {Models} from 'trader-diary-models'
+import {Config} from 'trader-diary-app'
+
 
 const axios = <T>(
     url: string,
@@ -18,6 +21,10 @@ const axios = <T>(
         resolve: (value: AxiosResponse<T>) => void,
         reject: (reason: Models.IError) => void
     ): void => {
+        const instance: AxiosInstance = defaultAxios.create({
+            baseURL: Config.getUrl(),
+        })
+
         const config: AxiosRequestConfig = {
             url: url,
             method: method,
@@ -26,7 +33,7 @@ const axios = <T>(
             headers: headers,
         }
 
-        defaultAxios(config)
+        instance(config)
             .then((value: AxiosResponse<T>): void => {
                 resolve(value)
             })
