@@ -1,14 +1,29 @@
 import React from 'react'
 
-import { Text } from 'trader-diary-app'
+import {
+    Loader,
+    Text,
+} from 'trader-diary-app'
 
-import { NoteRow } from './NoteRow'
+import { NoteRow, EmptyNoteRow } from './NoteRow'
 
 import { NoteProps, NoteDataItem } from '../type'
 
 import { NoteStyles } from './NoteStyles'
 
-const renderHeader = (): React.ReactElement => {
+const renderLoader = (props: NoteProps) => {
+    return (
+        <Loader
+            type={'Default'}
+            colorType={'Dark'}
+            backgroundColor={'Nevada'}
+            isAbsolute={true}
+            isVisible={props.isDataLoading}
+        />
+    )
+}
+
+const renderHeader = (props: NoteProps): React.ReactElement => {
     const classes = NoteStyles()
 
     return (
@@ -24,6 +39,7 @@ const renderHeader = (): React.ReactElement => {
                 >
                     Дата последнего изменения
                 </Text>
+                { /** TODO - Filter */ }
             </div>
             <div className={classes.headerTitle}>
                 <Text
@@ -36,6 +52,7 @@ const renderHeader = (): React.ReactElement => {
                 >
                     Оглавление
                 </Text>
+                { /** TODO - Filter */ }
             </div>
         </div>
     )
@@ -46,19 +63,42 @@ export const Note: React.FunctionComponent<NoteProps> = (props: NoteProps): Reac
 
     return (
         <div className={classes.container}>
-            { renderHeader() }
-            {
-                props.dataList.map((value: NoteDataItem, index: number) => {
-                    return (
-                        <NoteRow
-                            date={value.date}
-                            noteText={value.noteText}
-                            isColor={index % 2 !== 0}
-                            key={`${value.id}`}
-                        />
-                    )
-                })
-            }
+            { renderLoader(props) }
+            { renderHeader(props) }
+            <div
+                className={classes.bodyContainer}
+                onScroll={(event: React.UIEvent<HTMLDivElement, UIEvent>) => {
+                    const scrollTop = event.currentTarget.scrollTop
+                    const scrollHeight = event.currentTarget.scrollHeight
+                    const elementHeight = event.currentTarget.getBoundingClientRect().height
+
+                    if (Math.floor(scrollHeight - elementHeight) === Math.floor(scrollTop)) {
+                        if (!props.isDataLoading) {
+                            props.getNewData()
+                        }
+                    }
+
+                }}
+            >
+                <EmptyNoteRow
+                    isColor={true}
+                    onChange={props.onChange}
+                />
+                {
+                    props.dataList.map((value: NoteDataItem, index: number) => {
+                        return (
+                            <NoteRow
+                                id={value.id}
+                                date={value.date}
+                                noteText={value.noteText}
+                                isColor={index % 2 !== 0}
+                                key={`${value.id}-${index}`}
+                                onChange={props.onChange}
+                            />
+                        )
+                    })
+                }
+            </div>
         </div>
     )
 }

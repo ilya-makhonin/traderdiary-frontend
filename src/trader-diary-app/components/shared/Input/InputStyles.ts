@@ -117,10 +117,10 @@ const Styles = createUseStyles({
     emailError: {},
 
     textarea: {
-        maxWidth: 405,
+        maxWidth: 400,
         width: '100%',
-        height: '50%',
-        maxHeight: 165,
+        height: '100%',
+        maxHeight: 200,
         padding: 0,
         margin: 0,
     },
@@ -165,6 +165,35 @@ const Styles = createUseStyles({
         padding: '0 12px',
     },
     percentError: {},
+
+    textEditor: {
+        width: '100%',
+        position: 'relative',
+        margin: 0,
+        padding: 0,
+    },
+    textEditorInput: {
+        fontFamily: 'Roboto',
+        fontSize: 14,
+        textAlign: 'center',
+        width: '100%',
+        height: 56,
+        borderRadius: 6,
+        border: 'none',
+        outline: 'none',
+        boxSizing: 'border-box',
+        padding: '0 30px',
+    },
+    textEditorError: {
+        position: 'absolute',
+        fontFamily: 'Roboto',
+        fontSize: 14,
+        color: ColorsPlatform.getColorsByType('Red'),
+        top: '50%',
+        right: 30,
+        transform: 'translate(0, -50%)',
+        zIndex: 999,
+    },
     /** Base styles -END */
 })
 

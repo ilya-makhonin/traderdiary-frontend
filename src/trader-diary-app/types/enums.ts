@@ -97,11 +97,13 @@ declare module 'trader-diary-enums' {
             | 'CalendarWithDate'
             | 'DropdownClear'
             | 'DropdownSelect'
+
             | 'TextEditorBold'
             | 'TextEditorItalic'
             | 'TextEditorUnderline'
             | 'TextEditorLink'
             | 'TextEditorFile'
+            | 'TextEditorBlockquote'
         )
 
         type IconSizeType = (
@@ -162,6 +164,11 @@ declare module 'trader-diary-enums' {
             | 'Overlay'
         )
 
+        type LoaderColorType = (
+            | 'White'
+            | 'Dark'
+        )
+
         type ButtonType = (
             | 'Default'
             | 'FullWidth'
@@ -192,6 +199,7 @@ declare module 'trader-diary-enums' {
             | 'TextArea'
             | 'Percent'
             | 'MainGoal'
+            | 'TextEditor'
         )
 
         type TextEditorType = (

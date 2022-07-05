@@ -24,9 +24,9 @@ export const TextEditorMock: Story<Models.ITextEditorProps> = (args: Models.ITex
             <TextEditor
                 { ...args }
                 html={args.html && args.html.length ? args.html : undefined}
-                onExport={(value: string) => {
+                onClickSave={(value: Models.ITextEditorExportData) => {
                     if (ref.current) {
-                        ref.current.innerHTML = value
+                        ref.current.innerHTML = value.text
                     }
                 }}
             />
@@ -44,8 +44,9 @@ export const TextEditorMock: Story<Models.ITextEditorProps> = (args: Models.ITex
 
 TextEditorMock.args = {
     type: 'Default',
-    onExport: (value: string) => null,
     html: '',
+    title: '',
+    onClickClose: () => null,
 }
 
 TextEditorMock.argTypes = {

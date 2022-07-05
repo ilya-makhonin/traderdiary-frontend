@@ -259,6 +259,35 @@ const renderPercent = (props: Models.IInputProps): React.ReactElement<Models.IIn
     )
 }
 
+const renderTextEditor = (props: Models.IInputProps): React.ReactElement<Models.IInputProps> => {
+    const classes = InputStyles()
+
+    return (
+        <label className={classes.textEditor}>
+            <input
+                className={classes.textEditorInput}
+                type={'text'}
+                value={props.value}
+                placeholder={props.placeholder}
+                onChange={
+                    (event: React.ChangeEvent<HTMLInputElement>): void => props.onChange(event.target.value)
+                }
+                onFocus={
+                    (event: React.FocusEvent<HTMLInputElement>): void => props.onFocus && props.onFocus(event)
+                }
+                onBlur={
+                    (event: React.FocusEvent<HTMLInputElement>): void => props.onBlur && props.onBlur(event)
+                }
+            />
+            {
+                props.isError
+                    ? <span className={classes.textEditorError}>Введите заголовок</span>
+                    : null
+            }
+        </label>
+    )
+}
+
 const Input: React.FunctionComponent<Models.IInputProps> = (props: Models.IInputProps): React.ReactElement<Models.IInputProps> => {
     switch (props.type) {
         case 'Default':
@@ -279,6 +308,8 @@ const Input: React.FunctionComponent<Models.IInputProps> = (props: Models.IInput
             return renderPercent(props)
         case 'MainGoal':
             return renderMainGoal(props)
+        case 'TextEditor':
+            return renderTextEditor(props)
         default:
             return renderDefault(props)
     }

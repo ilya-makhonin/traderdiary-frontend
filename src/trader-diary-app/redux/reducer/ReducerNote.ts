@@ -44,13 +44,16 @@ const reducerAuthorized = handleActionsCustom({
 
         GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsNote.PERFORM_CALL_GET_NOTE_SUCCESS)
 
+        const oldData: Models.INoteResponseItem[] = state.note.data ? state.note.data.data : []
+        const newData: Models.INoteResponseItem[] = action.payload.data.data
+
         let result: State.INoteState = {
             ...state,
             note: {
                 ...state.note,
                 phase: 'Success',
                 date: new Date(),
-                data: action.payload.data,
+                data: { data: oldData.concat(newData) },
             }
         }
 
@@ -87,6 +90,20 @@ const reducerAuthorized = handleActionsCustom({
         }
 
         GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsNote.PERFORM_CONTAINER_INIT, 100, isDev)
+
+        return result
+    },
+
+    [actionsNote.PERFORM_INPUT_NEW_ROW_DATA]: (state: State.INoteState, action: Models.IAction<actionsNote.PERFORM_INPUT_NEW_ROW_DATA_PAYLOAD>): State.INoteState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsNote.PERFORM_INPUT_NEW_ROW_DATA)
+
+        let result: State.INoteState = {
+            ...state,
+            inputNewRow: action.payload.data,
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsNote.PERFORM_INPUT_NEW_ROW_DATA, 100, isDev)
 
         return result
     },

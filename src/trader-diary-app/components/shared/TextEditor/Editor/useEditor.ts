@@ -12,6 +12,7 @@ import {
 import {
     BlockType,
     InlineStyle,
+    InlineColorStyle,
     EntityType,
     KeyCommand,
 } from './config'
@@ -20,24 +21,32 @@ import { HTMLtoState, stateToHTML } from '../convert'
 
 import LinkDecorator from '../Link'
 
+type InputTextEditor = {
+    value: string,
+    isError: boolean,
+}
+
 export type EditorApi = {
     state: EditorState
     onChange: (state: EditorState) => void
     toggleBlockType: (blockType: BlockType) => void
     currentBlockType: BlockType
-    toggleInlineStyle: (inlineStyle: InlineStyle) => void
+    toggleInlineStyle: (inlineStyle: InlineStyle | InlineColorStyle) => void
     hasInlineStyle: (inlineStyle: InlineStyle) => boolean
     addLink: (url: string) => void
     setEntityData: (entityKey: string, data: Record<string, string>) => void
     handleKeyCommand: (command: KeyCommand, editorState: EditorState) => DraftHandleValue
     handlerKeyBinding: (e: React.KeyboardEvent) => KeyCommand | null
+    getColorByType: (color: string) => InlineColorStyle
     toHtml: () => string
+    inputValue: InputTextEditor
+    changeInputValue: (newValue: InputTextEditor) => void
 }
 
 const decorator = new CompositeDecorator([LinkDecorator])
 
-export const useEditor = (html?: string): EditorApi => {
-    const [state, setState] = React.useState(() =>
+export const useEditor = (html?: string, title?: string): EditorApi => {
+    const [state, setState] = React.useState<EditorState>(() =>
         html
             ? EditorState.createWithContent(HTMLtoState(html), decorator)
             : EditorState.createEmpty(decorator)
@@ -58,7 +67,7 @@ export const useEditor = (html?: string): EditorApi => {
         return block.getType() as BlockType
     }, [ state ])
 
-    const toggleInlineStyle = React.useCallback((inlineStyle: InlineStyle) => {
+    const toggleInlineStyle = React.useCallback((inlineStyle: InlineStyle | InlineColorStyle) => {
         setState((currentState) => RichUtils.toggleInlineStyle(currentState, inlineStyle))
     }, [])
 
@@ -127,10 +136,25 @@ export const useEditor = (html?: string): EditorApi => {
         return getDefaultKeyBinding(e)
     }, [])
 
+    const getColorByType = (color: string): InlineColorStyle => {
+        const result: InlineColorStyle | undefined = Object.values(InlineColorStyle).find((value: InlineColorStyle) => {
+            return value === color
+        })
+
+        return result
+            ? result
+            : InlineColorStyle.BLACK
+    }
+
     const toHtml = React.useCallback(
         () => stateToHTML(state.getCurrentContent()),
         [state]
     )
+
+    const [inputValue, changeInputValue] = React.useState<InputTextEditor>({
+        value: title ? title : '',
+        isError: false,
+    })
 
     return React.useMemo(() => ({
         state,
@@ -143,7 +167,10 @@ export const useEditor = (html?: string): EditorApi => {
         setEntityData,
         handleKeyCommand,
         handlerKeyBinding,
+        getColorByType,
         toHtml,
+        inputValue,
+        changeInputValue,
     }), [
         state,
         toggleBlockType,
@@ -154,6 +181,9 @@ export const useEditor = (html?: string): EditorApi => {
         setEntityData,
         handleKeyCommand,
         handlerKeyBinding,
+        getColorByType,
         toHtml,
+        inputValue,
+        changeInputValue,
     ])
 }

@@ -21,6 +21,7 @@ const renderDefault = (props: Models.IDatepickerProps): React.ReactElement<Model
                 dateFormat={'dd.MM.yyyy'}
                 disabled={!props.isEnabled}
                 className={classes.default}
+                showPopperArrow={false}
             />
         </div>
     )
@@ -38,6 +39,7 @@ const renderInput = (props: Models.IDatepickerProps): React.ReactElement<Models.
                 locale={ru}
                 dateFormat={'dd.MM.yyyy'}
                 disabled={!props.isEnabled}
+                showPopperArrow={false}
             />
         </div>
     )

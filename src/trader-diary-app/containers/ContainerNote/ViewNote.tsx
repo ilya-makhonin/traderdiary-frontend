@@ -9,6 +9,8 @@ import { connect } from 'react-redux'
 
 import {
 
+    Loader,
+
     TitleComposite,
 
     Config,
@@ -18,7 +20,7 @@ import {
 
 import { Models } from 'trader-diary-models'
 
-import { Note } from '../../components/shared/Table'
+import { Note, Type } from '../../components/shared/Table'
 
 import './ViewNoteStyles.css'
 
@@ -40,6 +42,19 @@ const Content = (props: IProps) => {
                 <Note
                     type={'Default'}
                     dataList={props.note.data ? props.note.data.data : []}
+                    onChange={(newData: Type.NewRowData) => props.performInputNewRow(newData)}
+                    isDataLoading={props.note.phase === 'InProgress'}
+                    getNewData={() => {
+                        if (
+                            Config.getIsDevelopmentMode() &&
+                            props.note.data &&
+                            props.note.data.data.length > 100
+                        ) {
+                            return
+                        }
+
+                        props.callGetNote()
+                    }}
                 />
             </div>
         </div>

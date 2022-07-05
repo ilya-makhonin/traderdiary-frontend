@@ -28,6 +28,7 @@ declare module 'trader-diary-app' {
         }
 
         interface INoteState {
+            inputNewRow: Models.IRowNoteData | null,
             note: Models.IServiceResponse<Models.INoteResponse | null>,
         }
 
@@ -146,6 +147,9 @@ declare module 'trader-diary-app' {
 
     export const Popover: React.FunctionComponent<Models.IPopoverProps>
     export type Popover = React.FunctionComponent<Models.IPopoverProps>
+
+    export const PopoverPosition: React.FunctionComponent<Models.IPopoverPositionProps>
+    export type PopoverPosition = React.FunctionComponent<Models.IPopoverPositionProps>
 
     export const Switcher: React.FunctionComponent<Models.ISwitcherProps>
     export type Switcher = React.FunctionComponent<Models.ISwitcherProps>

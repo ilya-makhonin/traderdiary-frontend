@@ -14,6 +14,8 @@ import TextEditor from '../shared/TextEditor/TextEditor'
 export default { title: 'Popover' }
 
 export const PopoverMock: Story<Models.IPopoverProps> = (args: Models.IPopoverProps): React.ReactElement<Element> => {
+    const [state, setState] = React.useState(false)
+
     return (
         <div
             style={{
@@ -25,6 +27,11 @@ export const PopoverMock: Story<Models.IPopoverProps> = (args: Models.IPopoverPr
         >
             <Popover
                 {...args}
+                isOpen={state}
+                onTapTarget={() => setState(true)}
+                onTapLayout={() => {
+                    setState(false)
+                }}
                 target={
                     <Button
                         type={'Icon'}
@@ -46,8 +53,8 @@ export const PopoverMock: Story<Models.IPopoverProps> = (args: Models.IPopoverPr
                 >
                     <TextEditor
                         type={'Default'}
-                        html={undefined}
-                        onExport={() => null}
+                        onClickSave={() => null}
+                        onClickClose={() => null}
                     />
                 </div>
             </Popover>

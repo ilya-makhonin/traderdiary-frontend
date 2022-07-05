@@ -148,6 +148,13 @@ const renderBillList = (props: IProps) => {
 }
 
 const renderGoal = (props: IProps) => {
+    GlobalUtil.logger.log(
+        true,
+        props.inputMainImage,
+        props.inputMainImage && typeof props.inputMainImage !== 'string'
+           ? getImageSrcFromBlob(props.inputMainImage, '*')
+           : props.inputMainImage
+    )
     return (
         <div className={'MainGoalContainer'} >
             <div className={'MainGoalTitleContainer'}>
@@ -232,7 +239,7 @@ const renderGoal = (props: IProps) => {
                 {
                     props.inputMainGoalEdit
                         ? <div className={'MainGoalIconUploader'}>
-                                <Uploader
+                            <Uploader
                                 type={'OneFile'}
                                 onSubmit={(formData: File[]) => null}
                             />

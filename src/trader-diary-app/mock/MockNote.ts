@@ -14,7 +14,7 @@ import { Config } from 'trader-diary-app'
 
 const isDev: boolean = Config.getIsDevelopmentMode()
 
-const callGetNoteTimeout: number = 200
+const callGetNoteTimeout: number = 1000
 
 export const callGetNote = (
     success: (response: Models.IResponseData<Models.INoteResponse>) => void,

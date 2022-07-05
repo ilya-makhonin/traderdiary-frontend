@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Editor } from 'draft-js'
+import { Editor, DraftInlineStyle, ContentBlock } from 'draft-js'
 
 import {
     BLOCK_RENDER_MAP,

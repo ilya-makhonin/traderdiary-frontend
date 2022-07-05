@@ -15,6 +15,7 @@ export const initialState = {
     get state(): State.INoteState {
         return {
             /* START - Reducer Note default state values for additional fields. */
+            inputNewRow: null,
             note: defaultValues.ServiceStatus,
             /* END - Reducer Note default state values for additional fields. */
         }
@@ -22,4 +23,5 @@ export const initialState = {
 }
 
 export type ICallGetNote = () => void
+export type IPerformInputNewRow = (newData: Models.IRowNoteData) => void
 export type IPerformContainerInit = () => void

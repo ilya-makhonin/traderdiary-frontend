@@ -11,6 +11,8 @@ export const PERFORM_CALL_GET_NOTE: string = 'CONTAINER_NOTE_PERFORM_CALL_GET_NO
 export const PERFORM_CALL_GET_NOTE_SUCCESS: string = 'CONTAINER_NOTE_PERFORM_CALL_GET_NOTE_SUCCESS'
 export const PERFORM_CALL_GET_NOTE_FAILURE: string = 'CONTAINER_NOTE_PERFORM_CALL_GET_NOTE_FAILURE'
 
+export const PERFORM_INPUT_NEW_ROW_DATA: string = 'CONTAINER_NOTE_PERFORM_INPUT_NEW_ROW_DATA'
+
 export const PERFORM_CONTAINER_INIT: string = 'CONTAINER_NOTE_PERFORM_CONTAINER_INIT'
 
 export type PERFORM_CALL_GET_NOTE_PAYLOAD = {}
@@ -32,6 +34,14 @@ export const callGetNoteFailure = (error: Models.IError): Models.IAction<PERFORM
     type: PERFORM_CALL_GET_NOTE_FAILURE,
     payload: {
         error: error,
+    },
+})
+
+export type PERFORM_INPUT_NEW_ROW_DATA_PAYLOAD = { data: Models.IRowNoteData }
+export const performInputNewRowData = (data: Models.IRowNoteData): Models.IAction<PERFORM_INPUT_NEW_ROW_DATA_PAYLOAD> => ({
+    type: PERFORM_INPUT_NEW_ROW_DATA,
+    payload: {
+        data: data,
     },
 })
 

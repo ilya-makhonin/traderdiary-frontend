@@ -29,7 +29,7 @@ export const NoteRowStyles = createUseStyles({
 
     noteCell: {
         width: 'calc(100% - 200px)',
-        maxWidth: 1300,
+        maxWidth: 1600,
         paddingLeft: 22,
         cursor: 'pointer',
     },
@@ -40,6 +40,8 @@ export const NoteStyles = createUseStyles({
     /** Base styles -START */
     container: {
         width: '100%',
+        height: 'calc(100vh - 297px)',
+        position: 'relative',
     },
 
     headerContainer: {
@@ -57,6 +59,11 @@ export const NoteStyles = createUseStyles({
 
     headerTitle: {
         paddingLeft: 22,
+    },
+
+    bodyContainer: {
+        height: 'calc(100% - 105px)',
+        overflow: 'auto',
     },
     /** Base styles -END */
 })

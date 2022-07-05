@@ -26,14 +26,25 @@ const renderOverlay = (props: Models.ILoaderProps): React.ReactElement => {
 }
 
 const renderDefault = (props: Models.ILoaderProps): React.ReactElement => {
-    const classes = LoaderStyles({opacity: null})
+    const classes = LoaderStyles({
+        opacity: null,
+        backgroundColor: props.backgroundColor,
+        isAbsolute: props.isAbsolute,
+    })
 
     return (
-        <div className={classes.container}>
-            <div className={classes.loader}>
-                <div className={classes.loaderWhite} />
+        props.isVisible
+            ? <div className={classes.container}>
+                <div className={classes.loader}>
+                    <div
+                        className={
+                            props.colorType === 'White'
+                                ? classes.loaderWhite
+                                : classes.loaderDark
+                        } />
+                </div>
             </div>
-        </div>
+            : <div />
     )
 }
 

@@ -1,14 +1,32 @@
 import React from 'react'
 
-import { Text } from 'trader-diary-app'
+import {
+    Loader,
+    Text,
+} from 'trader-diary-app'
 
 import { GoalRow } from './GoalRow'
 
-import { GoalProps, GoalDataItem } from '../type'
+import {
+    GoalProps,
+    GoalDataItem,
+} from '../type'
 
 import { GoalStyles } from './GoalStyles'
 
-const renderHeader = (): React.ReactElement => {
+const renderLoader = (props: GoalProps) => {
+    return (
+        <Loader
+            type={'Default'}
+            colorType={'Dark'}
+            backgroundColor={'Nevada'}
+            isAbsolute={true}
+            isVisible={props.isDataLoading}
+        />
+    )
+}
+
+const renderHeader = (props: GoalProps): React.ReactElement => {
     const classes = GoalStyles()
 
     return (
@@ -81,22 +99,40 @@ export const Goal: React.FunctionComponent<GoalProps> = (props: GoalProps): Reac
 
     return (
         <div className={classes.container}>
-            { renderHeader() }
-            {
-                props.dataList.map((value: GoalDataItem, index: number) => {
-                    return (
-                        <GoalRow
-                            date={value.date}
-                            goalText={value.goalText}
-                            comment={value.comment}
-                            finishDate={value.finishDate}
-                            otherComment={value.otherComment}
-                            isColor={index % 2 !== 0}
-                            key={`${value.id}`}
-                        />
-                    )
-                })
-            }
+            { renderLoader(props) }
+            { renderHeader(props) }
+            <div
+                className={classes.bodyContainer}
+                onScroll={(event: React.UIEvent<HTMLDivElement, UIEvent>) => {
+                    const scrollTop = event.currentTarget.scrollTop
+                    const scrollHeight = event.currentTarget.scrollHeight
+                    const elementHeight = event.currentTarget.getBoundingClientRect().height
+
+                    if (Math.floor(scrollHeight - elementHeight) === Math.floor(scrollTop)) {
+                        if (!props.isDataLoading) {
+                            props.getNewData()
+                        }
+                    }
+
+                }}
+            >
+                {
+                    props.dataList.map((value: GoalDataItem, index: number) => {
+                        return (
+                            <GoalRow
+                                date={value.date}
+                                goalText={value.goalText}
+                                comment={value.comment}
+                                finishDate={value.finishDate}
+                                otherComment={value.otherComment}
+                                isColor={index % 2 !== 0}
+                                key={`${value.id}`}
+                                onChange={props.onChange}
+                            />
+                        )
+                    })
+                }
+            </div>
         </div>
     )
 }

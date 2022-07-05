@@ -13,10 +13,6 @@ const Popover: React.FunctionComponent<Models.IPopoverProps> = (props: Models.IP
     const refTarget: React.MutableRefObject<HTMLDivElement | null> = React.useRef(null)
     const refPopover: React.MutableRefObject<HTMLDivElement | null> = React.useRef(null)
 
-    React.useEffect(() => {
-        // TODO
-    })
-
     return (
         <div
             className={classes.container}
@@ -28,15 +24,13 @@ const Popover: React.FunctionComponent<Models.IPopoverProps> = (props: Models.IP
             >
                 { props.target }
             </div>
-            <div
-                ref={refPopover}
-                className={classes.popover}
-                style={{
-                    display: props.isOpen ? 'block' : 'none',
-                }}
-            >
-                { props.children }
-            </div>
+            {
+                props.isOpen
+                    ? <div className={classes.popover}>
+                        { props.children }
+                    </div>
+                    : null
+            }
         </div>
     )
 }

@@ -4,6 +4,7 @@ import { EditorApi, useEditor } from './useEditor'
 export type EditorProviderProps = {
     children: React.ReactNode
     html?: string
+    title?: string
 }
 
 const EditorContext = React.createContext<EditorApi | undefined>(undefined)
@@ -18,7 +19,7 @@ export const useEditorApi = (): EditorApi => {
 }
 
 export const EditorProvider: React.FC<EditorProviderProps> = (props: EditorProviderProps): React.ReactElement<EditorProviderProps> => {
-    const editorApi = useEditor(props.html)
+    const editorApi = useEditor(props.html, props.title)
 
     return (
         <EditorContext.Provider value={editorApi}>

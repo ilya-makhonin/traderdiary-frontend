@@ -31,7 +31,7 @@ const renderDefault = (props: Models.IDatepickerPeriodProps): React.ReactElement
     const classes = DatepickerStyles()
 
     return (
-        <div className={`${classes.container} ${classes.periodContainer}`}>
+        <div className={classes.periodContainer}>
             <div className={classes.periodWrapper}>
                 <div className={classes.periodIcon}>
                     <Icon
@@ -47,6 +47,7 @@ const renderDefault = (props: Models.IDatepickerPeriodProps): React.ReactElement
                     disabled={!props.isEnabled}
                     className={classes.period}
                     placeholderText={'ДД.ММ.ГГГГ'}
+                    showPopperArrow={false}
                     renderCustomHeader={(params: ReactDatePickerCustomHeaderProps) => {
                         return renderCustomCalendarHeader(params, classes)
                     }}
@@ -68,6 +69,7 @@ const renderDefault = (props: Models.IDatepickerPeriodProps): React.ReactElement
                     minDate={props.startDate}
                     className={classes.period}
                     placeholderText={'ДД.ММ.ГГГГ'}
+                    showPopperArrow={false}
                     renderCustomHeader={(params: ReactDatePickerCustomHeaderProps) => {
                         return renderCustomCalendarHeader(params, classes)
                     }}
@@ -144,7 +146,7 @@ const renderDatePickerWithCalendar = (props: Models.IDatepickerPeriodProps) => {
     })
 
     return (
-        <div className={`${classes.container} ${classes.periodWithCalendarContainer}`}>
+        <div className={classes.periodWithCalendarContainer}>
             <div className={classes.periodWithCalendarWrapper}>
                 <div className={classes.periodWithCalendarIcon}>
                     <Icon
@@ -163,6 +165,7 @@ const renderDatePickerWithCalendar = (props: Models.IDatepickerPeriodProps) => {
                     className={classes.periodWithCalendar}
                     placeholderText={'ДД.ММ.ГГГГ'}
                     open={state.isStartOpen}
+                    showPopperArrow={false}
                     onFocus={() => {
                         if (!state.isStartOpen) {
                             setState({
@@ -197,6 +200,7 @@ const renderDatePickerWithCalendar = (props: Models.IDatepickerPeriodProps) => {
                     className={classes.periodWithCalendar}
                     placeholderText={'ДД.ММ.ГГГГ'}
                     open={state.isEndOpen}
+                    showPopperArrow={false}
                     onFocus={() => {
                         if (!state.isEndOpen) {
                             setState({

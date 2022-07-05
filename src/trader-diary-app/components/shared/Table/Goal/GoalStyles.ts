@@ -11,7 +11,7 @@ export const GoalRowStyles = createUseStyles({
     /** Base styles -START */
     rowContainer: {
         width: '100%',
-        height: 120,
+        minHeight: 120,
         display: 'flex',
         justifyContent: 'space-between',
         backgroundColor: (props: IStylesProps) => (
@@ -20,44 +20,60 @@ export const GoalRowStyles = createUseStyles({
                 : ColorsPlatform.getColorsByType('White')
         ),
         boxSizing: 'border-box',
-        paddingLeft: 24,
-        paddingRight: 24,
+        paddingTop: 8,
+        paddingBottom: 8,
+        paddingLeft: 20,
+        paddingRight: 20,
     },
 
     cellStartDate: {
         width: '10%',
-        height: '100%',
         display: 'flex',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        paddingLeft: 0,
+        paddingRight: 8,
     },
 
     cellGoal: {
         width: '20%',
-        height: '100%',
         display: 'flex',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        cursor: 'pointer',
+        paddingLeft: 8,
+        paddingRight: 8,
     },
 
     cellComment: {
-        width: '32%',
-        height: '100%',
+        width: '30%',
         display: 'flex',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        cursor: 'pointer',
+        paddingLeft: 8,
+        paddingRight: 16,
     },
 
     cellFinishDate: {
         width: '10%',
-        height: '100%',
         display: 'flex',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        cursor: 'pointer',
+        paddingLeft: 8,
+        paddingRight: 8,
     },
 
     cellOtherComment: {
-        width: '28%',
-        height: '100%',
+        width: '30%',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        cursor: 'pointer',
+        paddingLeft: 8,
+        paddingRight: 0,
     },
     /** Base styles -END */
 })
@@ -66,6 +82,8 @@ export const GoalStyles = createUseStyles({
     /** Base styles -START */
     container: {
         width: '100%',
+        height: 'calc(100vh - 297px)',
+        position: 'relative',
     },
 
     headerContainer: {
@@ -76,15 +94,18 @@ export const GoalStyles = createUseStyles({
         alignItems: 'center',
         backgroundColor: ColorsPlatform.getColorsByType('Denim'),
         boxSizing: 'border-box',
-        paddingLeft: 24,
-        paddingRight: 24,
+        paddingLeft: 20,
+        paddingRight: 20,
     },
 
     headerStartDate: {
-        width: '15%',
+        width: '10%',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        paddingLeft: 0,
+        paddingRight: 8,
     },
 
     headerGoal: {
@@ -92,13 +113,19 @@ export const GoalStyles = createUseStyles({
         height: '100%',
         display: 'flex',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        paddingLeft: 8,
+        paddingRight: 8,
     },
 
     headerComment: {
-        width: '25%',
+        width: '30%',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        paddingLeft: 8,
+        paddingRight: 8,
     },
 
     headerFinishDate: {
@@ -106,6 +133,9 @@ export const GoalStyles = createUseStyles({
         height: '100%',
         display: 'flex',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        paddingLeft: 8,
+        paddingRight: 8,
     },
 
     headerOtherComment: {
@@ -114,6 +144,14 @@ export const GoalStyles = createUseStyles({
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
+        boxSizing: 'border-box',
+        paddingLeft: 8,
+        paddingRight: 0,
+    },
+
+    bodyContainer: {
+        height: 'calc(100% - 105px)',
+        overflow: 'auto',
     },
     /** Base styles -END */
 })

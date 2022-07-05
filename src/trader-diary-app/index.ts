@@ -17,6 +17,7 @@ import Loader from './components/shared/Loader/Loader'
 import Modal from './components/shared/Modal/Modal'
 import Point from './components/shared/Point/Point'
 import Popover from './components/shared/Popover/Popover'
+import PopoverPosition from './components/shared/Popover/PopoverPosition'
 import Switcher from './components/shared/Switcher/Switcher'
 import Tab from './components/shared/Tab/Tab'
 import Text from './components/shared/Text/Text'
@@ -61,6 +62,7 @@ export {
     Modal,
     Point,
     Popover,
+    PopoverPosition,
     Switcher,
     Tab,
     Text,

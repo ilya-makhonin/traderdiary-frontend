@@ -9,6 +9,7 @@ const Styles = createUseStyles({
         top: 0,
         left: 0,
         zIndex: 500,
+        cursor: 'default',
     },
 
     containerVisible: {

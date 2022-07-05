@@ -15,6 +15,15 @@ const Styles = createUseStyles({
         transform: 'translate(50%, 0)',
         zIndex: 500,
     },
+
+    layout: {
+        width: '100vw',
+        height: '100vh',
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        zIndex: 500,
+    }
     /** Base styles - END */
 })
 

@@ -5,11 +5,7 @@ import '../../../common/CommonStyles.css'
 
 const Styles = createUseStyles({
     /** Base styles -START */
-    container: {
-        '& .react-datepicker__triangle': {
-            display: 'none !important',
-        },
-    },
+    container: {},
 
     default: {
         fontFamily: 'Roboto',
@@ -178,7 +174,7 @@ const Styles = createUseStyles({
     headerCalendarButton: {
         width: 40,
         height: 40,
-    }
+    },
     /** Base styles -END */
 })
 

@@ -40,6 +40,9 @@ const Content = (props: IProps) => {
                 <Goal
                     type={'Default'}
                     dataList={props.goal.data ? props.goal.data.data : []}
+                    isDataLoading={false}
+                    getNewData={() => null}
+                    onChange={() => null}
                 />
             </div>
         </div>

@@ -58,6 +58,20 @@ export const callGetNote = () => (dispatch: Function, getState: () => State.IRoo
 
 }
 
+export const performInputNewRowData = (data: Models.IRowNoteData) => (dispatch: Function, getState: () => State.IRootState): void => {
+    let state = getState()
+    let reducerState = getInstanceReducerState(state)
+
+    /* START - Container Note thunk performInputNewRowData before execute code. */
+    /* END - Container Note thunk performInputNewRowData before execute code. */
+
+    dispatch(actionNote.performInputNewRowData(data))
+
+    /* START - Container Note thunk performInputNewRowData after execute code. */
+    /* END - Container Note thunk performInputNewRowData after execute code. */
+
+}
+
 export const performContainerInit = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)
@@ -69,7 +83,9 @@ export const performContainerInit = () => (dispatch: Function, getState: () => S
 
     /* START - Container Note thunk performContainerInit after execute code. */
     {
-        dispatch(callGetNote())
+        if (!(reducerState.note.data && reducerState.note.data.data.length > 0)) {
+            dispatch(callGetNote())
+        }
     }
     /* END - Container Note thunk performContainerInit after execute code. */
 

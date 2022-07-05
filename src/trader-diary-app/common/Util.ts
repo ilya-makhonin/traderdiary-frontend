@@ -15,7 +15,7 @@ export const urlConfig = {
     sprinkler: {
         callGetSprinkler: <P>(token: string): Models.IUrl<P> => {
             return {
-                url: `${BASE_URL}/sprinkler/`,
+                url: `${BASE_URL}/`,
                 header: {
                     'Authorization': 'Bearer ' + token,
                 },

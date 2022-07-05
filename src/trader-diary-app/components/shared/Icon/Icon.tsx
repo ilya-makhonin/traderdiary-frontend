@@ -88,6 +88,9 @@ const IconImages = {
     },
 
     TextEditor: {
+        Blockquote: {
+            black: require('./Images/TextEditor/blockquote.png'),
+        },
         Bold: {
             black: require('./Images/TextEditor/bold.png'),
         },
@@ -158,6 +161,8 @@ const getIconByType = (type: Enums.IconType): string => {
             return IconImages.TextEditor.Link.black
         case 'TextEditorFile':
             return IconImages.TextEditor.File.black
+        case 'TextEditorBlockquote':
+            return IconImages.TextEditor.Blockquote.black
         default:
             throw new Error('Error icon type!')
     }

@@ -2,12 +2,12 @@ import React from 'react'
 import moment from 'moment'
 
 import {
-    Datepicker,
-    Input,
+    PopoverPosition,
     Text,
 } from 'trader-diary-app'
 
-import { Input as TableInput } from '../Input/Input'
+import { InputDate } from '../Input/InputDate/InputDate'
+import { TextArea } from '../Input/TextArea/TextArea'
 
 import { GoalRowProps } from '../type'
 
@@ -34,8 +34,8 @@ export const GoalRow: React.FunctionComponent<GoalRowProps> = (props: GoalRowPro
             <div className={classes.cellStartDate}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'Caption'}
-                    whiteSpace={'Normal'}
+                    sizeType={'SubTitle'}
+                    whiteSpace={'PreWrap'}
                     weightType={'Regular'}
                     color={'Black'}
                     align={'Center'}
@@ -44,29 +44,69 @@ export const GoalRow: React.FunctionComponent<GoalRowProps> = (props: GoalRowPro
                 </Text>
             </div>
             <div className={classes.cellGoal}>
-                <Input
-                    type={'TextArea'}
-                    value={state.goalText}
-                    placeholder={''}
-                    label={null}
-                    onChange={(value: string) => setState({ ...state, goalText: value })}
-                    isError={false}
-                    checkError={() => null}
+                <PopoverPosition
+                    type={'Default'}
+                    getTarget={() => (
+                        <Text
+                            type={'Roboto'}
+                            sizeType={'SubTitle'}
+                            whiteSpace={'PreWrap'}
+                            weightType={'Regular'}
+                            color={'Black'}
+                        >
+                            { state.goalText }
+                        </Text>
+                    )}
+                    getPopover={(onClose: () => void) => (
+                        <div style={{ width: 450, height: 250, }}>
+                            <TextArea
+                                type={'Default'}
+                                value={state.goalText}
+                                placeholder={'placeholder'}
+                                onSave={(value: string) => {
+                                    setState({ ...state, goalText: value })
+                                    onClose()
+                                }}
+                                onFocus={() => null}
+                                onBlur={() => null}
+                            />
+                        </div>
+                    )}
                 />
             </div>
             <div className={classes.cellComment}>
-                <Input
-                    type={'TextArea'}
-                    value={state.comment}
-                    placeholder={''}
-                    label={null}
-                    onChange={(value: string) => setState({ ...state, comment: value })}
-                    isError={false}
-                    checkError={() => null}
+                <PopoverPosition
+                    type={'Default'}
+                    getTarget={() => (
+                        <Text
+                            type={'Roboto'}
+                            sizeType={'SubTitle'}
+                            whiteSpace={'PreWrap'}
+                            weightType={'Regular'}
+                            color={'Black'}
+                        >
+                            { state.comment }
+                        </Text>
+                    )}
+                    getPopover={(onClose: () => void) => (
+                        <div style={{ width: 450, height: 250, cursor: 'text' }}>
+                            <TextArea
+                                type={'Default'}
+                                value={state.comment}
+                                placeholder={'placeholder'}
+                                onSave={(value: string) => {
+                                    setState({ ...state, comment: value })
+                                    onClose()
+                                }}
+                                onFocus={() => null}
+                                onBlur={() => null}
+                            />
+                        </div>
+                    )}
                 />
             </div>
             <div className={classes.cellFinishDate}>
-                <Datepicker
+                <InputDate
                     type={'Default'}
                     isEnabled={true}
                     selectedDate={state.finishDate}
@@ -74,14 +114,34 @@ export const GoalRow: React.FunctionComponent<GoalRowProps> = (props: GoalRowPro
                 />
             </div>
             <div className={classes.cellOtherComment}>
-                <Input
-                    type={'TextArea'}
-                    value={state.otherComment}
-                    placeholder={''}
-                    label={null}
-                    onChange={(value: string) => setState({ ...state, otherComment: value })}
-                    isError={false}
-                    checkError={() => null}
+                <PopoverPosition
+                    type={'Default'}
+                    getTarget={() => (
+                        <Text
+                            type={'Roboto'}
+                            sizeType={'SubTitle'}
+                            whiteSpace={'PreWrap'}
+                            weightType={'Regular'}
+                            color={'Black'}
+                        >
+                            { state.otherComment }
+                        </Text>
+                    )}
+                    getPopover={(onClose: () => void) => (
+                        <div style={{ width: 450, height: 250, }}>
+                            <TextArea
+                                type={'Default'}
+                                value={state.otherComment}
+                                placeholder={'placeholder'}
+                                onSave={(value: string) => {
+                                    setState({ ...state, otherComment: value })
+                                    onClose()
+                                }}
+                                onFocus={() => null}
+                                onBlur={() => null}
+                            />
+                        </div>
+                    )}
                 />
             </div>
         </div>

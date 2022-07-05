@@ -160,6 +160,9 @@ declare module 'trader-diary-models' {
 
         interface ILoaderProps {
             type: Enums.LoaderType,
+            colorType: Enums.LoaderColorType,
+            backgroundColor?: Enums.ColorType,
+            isAbsolute?: boolean,
             isVisible?: boolean,
         }
 
@@ -189,10 +192,17 @@ declare module 'trader-diary-models' {
             checkError: (isError: boolean) => void,
         }
 
+        interface ITextEditorExportData {
+            title: string,
+            text: string,
+        }
+
         interface ITextEditorProps {
             type: Enums.TextEditorType,
-            onExport: (value: string) => void,
+            onClickSave: (value: ITextEditorExportData) => void,
+            onClickClose: () => void,
             html?: string,
+            title?: string,
         }
 
         interface ISwitcherProps {
@@ -290,6 +300,16 @@ declare module 'trader-diary-models' {
             children: React.ReactNode,
             isOpen: boolean,
             onTapTarget: () => void,
+            onTapLayout?: () => void
+        }
+
+        interface IPopoverPositionProps {
+            type: Enums.PopoverType,
+            getTarget: () => React.ReactNode,
+            getPopover: (
+                onClose: () => void,
+            ) => React.ReactNode,
+            onClickLayout?: () => void,
         }
         /** Components interfaces - END */
 
@@ -446,6 +466,14 @@ declare module 'trader-diary-models' {
             title: string,
             value: number,
             color?: Enums.ColorType,
+        }
+
+        interface IRowNoteData {
+            id: string,
+            date: Date,
+            text: string,
+            fileList: File[],
+            isNewRow: boolean,
         }
         /** Models - END */
     }

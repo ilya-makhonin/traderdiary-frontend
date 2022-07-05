@@ -26,6 +26,7 @@ export const LoaderMock: Story<Models.ILoaderProps> = (args: Models.ILoaderProps
 
 LoaderMock.args = {
     type: 'Default',
+    colorType: 'White',
     isVisible: false,
 }
 

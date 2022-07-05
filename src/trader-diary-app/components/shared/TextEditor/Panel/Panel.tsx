@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { GithubPicker, GithubPickerProps, ColorResult } from 'react-color'
 
 import {
     Icon,
@@ -7,16 +8,17 @@ import {
     GlobalUtil,
 } from 'trader-diary-app'
 
-import { BlockType, InlineStyle } from '../Editor/config'
+import {
+    BlockType,
+    InlineStyle,
+    InlineColorStyle,
+} from '../Editor/config'
+
 import { useEditorApi } from '../Editor'
 
 import PanelStyles from './PanelStyles'
 
-export type PanelProps = {
-    onExport: (value: string) => void
-}
-
-const Panel: React.FC<PanelProps> = (props: PanelProps): React.ReactElement<PanelProps> => {
+const Panel: React.FC= (): React.ReactElement => {
     const classes = PanelStyles()
 
     const {
@@ -25,7 +27,7 @@ const Panel: React.FC<PanelProps> = (props: PanelProps): React.ReactElement<Pane
         toggleInlineStyle,
         hasInlineStyle,
         addLink,
-        toHtml,
+        getColorByType,
     } = useEditorApi()
 
     return (
@@ -53,18 +55,6 @@ const Panel: React.FC<PanelProps> = (props: PanelProps): React.ReactElement<Pane
                 }}
             >
                 Подзаголовок
-            </button>
-            <button
-                className={GlobalUtil.classNames(
-                    classes['tool-panel__item'],
-                    currentBlockType === BlockType.cite && classes['tool-panel__item_active']
-                )}
-                onMouseDown={(e) => {
-                    e.preventDefault()
-                    toggleBlockType(BlockType.cite)
-                }}
-            >
-                Сноска
             </button>
 
             {Object.values(InlineStyle).filter((value: InlineStyle) => value !== InlineStyle.ACCENT).map((value: InlineStyle) => (
@@ -98,6 +88,28 @@ const Panel: React.FC<PanelProps> = (props: PanelProps): React.ReactElement<Pane
                 </div>
             ))}
 
+            <div
+                className={GlobalUtil.classNames(
+                    classes['tool-panel__item'],
+                    currentBlockType === BlockType.cite && classes['tool-panel__item_active']
+                )}
+            >
+                <Button
+                        type={'Icon'}
+                        onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                            event.preventDefault()
+                            toggleBlockType(BlockType.cite)
+                        }}
+                        isEnabled={true}
+                        isLoading={false}
+                    >
+                        <Icon
+                            type={'TextEditorBlockquote'}
+                            size={'Small'}
+                        />
+                    </Button>
+            </div>
+
             <div className={classes['tool-panel__item']}>
                 <Button
                     type={'Icon'}
@@ -118,12 +130,15 @@ const Panel: React.FC<PanelProps> = (props: PanelProps): React.ReactElement<Pane
                 </Button>
             </div>
 
-            <button
-                className={classes['tool-panel__item']}
-                onClick={() => props.onExport(toHtml())}
-            >
-                Print
-            </button>
+            <GithubPicker
+                colors={Object.values(InlineColorStyle)}
+                onChange={(color: ColorResult, event: React.ChangeEvent<HTMLInputElement>) => {
+                    event.persist()
+                    setTimeout(() => toggleInlineStyle(getColorByType(color.hex.toUpperCase())), 0)
+                    
+                }}
+                triangle={'hide'}
+            />
         </div>
     )
 }
