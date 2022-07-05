@@ -101,6 +101,11 @@ export type GoalRowProps = {
     onChange: (data: GoalRowData) => void,
 }
 
+export type EmptyGoalRowProps = {
+    isColor: boolean,
+    onChange: (data: GoalRowData) => void,
+}
+
 export type WatchTabelType = (
     | 'Default'
 )

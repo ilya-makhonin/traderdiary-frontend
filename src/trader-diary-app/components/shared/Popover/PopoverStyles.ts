@@ -3,10 +3,17 @@ import {createUseStyles} from 'react-jss'
 const Styles = createUseStyles({
     /** Base styles - START */
     container: {
+        width: '100%',
+        height: '100%',
         position: 'relative',
     },
 
-    target: {},
+    target: {
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        alignItems: 'center',
+    },
 
     popover: {
         position: 'absolute',

@@ -8,11 +8,23 @@ const renderDefault = (props: TextAreaProps): React.ReactElement<TextAreaProps> 
     const classes = TextAreaStyles()
 
     const [value, changeValue] = React.useState<string>(props.value)
+    const textareaRef: React.MutableRefObject<HTMLTextAreaElement | null> = React.useRef(null)
+
+    React.useEffect(() => {
+        if (textareaRef.current) {
+            textareaRef.current.focus()
+            textareaRef.current.setSelectionRange(
+                textareaRef.current.value.length,
+                textareaRef.current.value.length,
+            )
+        }
+    })
 
     return (
         <label className={classes.default}>
             <textarea
                 className={classes.defaultTextArea}
+                ref={textareaRef}
                 value={value}
                 onChange={(event: React.ChangeEvent<HTMLTextAreaElement>) => {
                     changeValue(event.target.value)

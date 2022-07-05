@@ -18,7 +18,7 @@ import { useEditorApi } from '../Editor'
 
 import PanelStyles from './PanelStyles'
 
-const Panel: React.FC= (): React.ReactElement => {
+const Panel: React.FC = (): React.ReactElement => {
     const classes = PanelStyles()
 
     const {
@@ -135,7 +135,6 @@ const Panel: React.FC= (): React.ReactElement => {
                 onChange={(color: ColorResult, event: React.ChangeEvent<HTMLInputElement>) => {
                     event.persist()
                     setTimeout(() => toggleInlineStyle(getColorByType(color.hex.toUpperCase())), 0)
-                    
                 }}
                 triangle={'hide'}
             />

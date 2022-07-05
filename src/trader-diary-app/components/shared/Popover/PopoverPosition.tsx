@@ -14,10 +14,10 @@ const Y_OFFSET: number = 20
 
 const getX = (x: number, windowWidth: number, popoverWidth: number) => {
     if (x + popoverWidth <= windowWidth) {
-        return x - X_OFFSET
+        return x
     }
 
-    return windowWidth - popoverWidth - Y_OFFSET
+    return windowWidth - popoverWidth - X_OFFSET
 }
 
 const getY = (y: number, windowHeight: number, popoverHeight: number): number => {
@@ -87,7 +87,7 @@ const PopoverPosition: React.FunctionComponent<Models.IPopoverPositionProps> = (
     })
 
     return (
-        <div>
+        <div className={classes.container}>
             <div
                 ref={refTarget}
                 className={classes.target}
@@ -103,7 +103,19 @@ const PopoverPosition: React.FunctionComponent<Models.IPopoverPositionProps> = (
                             if (event.target === event.currentTarget) {
                                 setIsOpen(false)
                                 setPosition({ x: null, y: null })
-                                props.onClickLayout && props.onClickLayout()
+
+                                if (refPopover.current && props.isExtractTargetValue) {
+                                    const inputSelect: HTMLInputElement | null = refPopover.current.querySelector('input')
+                                    const textareaSelect: HTMLTextAreaElement | null = refPopover.current.querySelector('textarea')
+
+                                    const result: string | null = inputSelect
+                                        ? inputSelect.value
+                                        : textareaSelect
+                                            ? textareaSelect.value
+                                            : ''
+
+                                    props.onClickLayout(result)
+                                }
                             }
                         }}
                     >

@@ -37,8 +37,6 @@ export const GoalRowStyles = createUseStyles({
 
     cellGoal: {
         width: '20%',
-        display: 'flex',
-        alignItems: 'center',
         boxSizing: 'border-box',
         cursor: 'pointer',
         paddingLeft: 8,
@@ -47,8 +45,6 @@ export const GoalRowStyles = createUseStyles({
 
     cellComment: {
         width: '30%',
-        display: 'flex',
-        alignItems: 'center',
         boxSizing: 'border-box',
         cursor: 'pointer',
         paddingLeft: 8,
@@ -67,9 +63,6 @@ export const GoalRowStyles = createUseStyles({
 
     cellOtherComment: {
         width: '30%',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
         boxSizing: 'border-box',
         cursor: 'pointer',
         paddingLeft: 8,

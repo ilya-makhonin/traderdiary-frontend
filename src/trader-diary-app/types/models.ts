@@ -309,7 +309,8 @@ declare module 'trader-diary-models' {
             getPopover: (
                 onClose: () => void,
             ) => React.ReactNode,
-            onClickLayout?: () => void,
+            onClickLayout: (value: string) => void,
+            isExtractTargetValue?: boolean,
         }
         /** Components interfaces - END */
 

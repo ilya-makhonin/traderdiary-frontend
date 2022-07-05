@@ -5,7 +5,10 @@ import {
     Text,
 } from 'trader-diary-app'
 
-import { GoalRow } from './GoalRow'
+import {
+    GoalRow,
+    EmptyGoalRow,
+} from './GoalRow'
 
 import {
     GoalProps,
@@ -116,6 +119,10 @@ export const Goal: React.FunctionComponent<GoalProps> = (props: GoalProps): Reac
 
                 }}
             >
+                <EmptyGoalRow
+                    isColor={true}
+                    onChange={props.onChange}
+                />
                 {
                     props.dataList.map((value: GoalDataItem, index: number) => {
                         return (

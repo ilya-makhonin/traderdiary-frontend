@@ -6,7 +6,7 @@ import DatePicker, {
 import moment from 'moment'
 import ru from 'date-fns/locale/ru'
 
-import { 
+import {
     Button,
     Icon,
     Text,
