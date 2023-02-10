@@ -12,6 +12,7 @@ export const BillRowStyles = createUseStyles({
     rowContainer: {
         width: '100%',
         height: 84,
+        position: 'relative',
         display: 'flex',
         justifyContent: 'space-between',
         backgroundColor: (props: IStylesProps) => (
@@ -28,17 +29,25 @@ export const BillRowStyles = createUseStyles({
         width: '6.6%',
         height: '100%',
         display: 'flex',
-        justifyContent: 'center',
+        // justifyContent: 'center',
         alignItems: 'center',
+        cursor: 'pointer',
     },
 
     cellBig: {
         width: '7.6%',
         height: '100%',
         display: 'flex',
-        justifyContent: 'center',
+        // justifyContent: 'center',
         alignItems: 'center',
+        cursor: 'pointer',
     },
+
+    cellClose: {
+        position: 'absolute',
+        top: 30,
+        right: 6,
+    }
     /** Base styles -END */
 })
 
@@ -46,6 +55,8 @@ export const BillStyles = createUseStyles({
     /** Base styles -START */
     container: {
         width: '100%',
+        height: 'calc(100vh - 297px)',
+        position: 'relative',
     },
 
     headerContainer: {
@@ -64,7 +75,7 @@ export const BillStyles = createUseStyles({
         width: '6.6%',
         height: '100%',
         display: 'flex',
-        justifyContent: 'center',
+        // justifyContent: 'center',
         alignItems: 'center',
     },
 
@@ -72,8 +83,13 @@ export const BillStyles = createUseStyles({
         width: '7.6%',
         height: '100%',
         display: 'flex',
-        justifyContent: 'center',
+        // justifyContent: 'center',
         alignItems: 'center',
+    },
+
+    bodyContainer: {
+        height: 'calc(100% - 105px)',
+        overflow: 'auto',
     },
     /** Base styles -END */
 })

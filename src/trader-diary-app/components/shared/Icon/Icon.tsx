@@ -61,6 +61,10 @@ const IconImages = {
         blue: require('./Images/close.png'),
     },
 
+    FileIcon: {
+        blue: require('./Images/fileIcon.png'),
+    },
+
     Arrow: {
         Left: {
             blue: require('./Images/arrow_left.png'),
@@ -163,6 +167,8 @@ const getIconByType = (type: Enums.IconType): string => {
             return IconImages.TextEditor.File.black
         case 'TextEditorBlockquote':
             return IconImages.TextEditor.Blockquote.black
+        case 'FileIcon':
+            return IconImages.FileIcon.blue
         default:
             throw new Error('Error icon type!')
     }

@@ -2,6 +2,7 @@ import React from 'react'
 import DatePicker, {
     ReactDatePickerCustomHeaderProps
 } from 'react-datepicker'
+import * as Popper from '@popperjs/core'
 
 import moment from 'moment'
 import ru from 'date-fns/locale/ru'
@@ -12,13 +13,35 @@ import {
     Text,
 } from 'trader-diary-app'
 
-import { InputDateProps } from '../../type'
+import {
+    InputDatePositionType,
+    InputDateProps,
+} from '../../type'
 
 import InputDateStyles from './InputDateStyles'
 
 import 'react-datepicker/dist/react-datepicker.css'
 
 moment.locale('ru')
+
+const getPopperPlacement = (type?: InputDatePositionType): Popper.Placement => {
+    if (!type) {
+        return 'bottom'
+    }
+
+    switch (type) {
+        case 'Bottom':
+            return 'bottom'
+        case 'Left':
+            return 'left-start'
+        case 'Right':
+            return 'right-start'
+        case 'Top':
+            return 'top'
+        default:
+            return 'bottom'
+    }
+}
 
 const renderCustomCalendarHeader = (params: ReactDatePickerCustomHeaderProps, classes: any) => {
     const headerTitle: string = moment(params.date).format('MMM YYYY')
@@ -82,9 +105,9 @@ export const InputDate: React.FunctionComponent<InputDateProps> =
                 dateFormat={'dd.MM.yyyy'}
                 disabled={!props.isEnabled}
                 className={classes.period}
-                placeholderText={'ДД.ММ.ГГГГ'}
+                placeholderText={'Д.М.Г'}
                 showPopperArrow={false}
-                popperPlacement={'bottom'}
+                popperPlacement={getPopperPlacement(props.positionType)}
                 renderCustomHeader={(params: ReactDatePickerCustomHeaderProps) => {
                     return renderCustomCalendarHeader(params, classes)
                 }}

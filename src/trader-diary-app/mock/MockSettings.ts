@@ -5,6 +5,7 @@
  */
 
 import { Models } from 'trader-diary-models'
+import { Service } from 'trader-diary-service'
 
 import { defaultValues } from '../common/DefaultValues'
 
@@ -16,11 +17,11 @@ const callGetSettingsTimeout: number = 200
 
 export const callGetSettings = (
     success: (response: Models.IResponseData<any>) => void,
-    failure: (response: Models.IError) => void,
+    failure: (response: Service.IError) => void,
 ): void => {
 
     let mockData: null = null
-    let mockErrorData: Models.IError = { ...defaultValues.Error }
+    let mockErrorData: Service.IError = { ...defaultValues.Error }
     let isMockError: boolean = false
 
     setTimeout(() => {

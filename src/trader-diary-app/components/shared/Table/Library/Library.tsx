@@ -1,14 +1,32 @@
 import React from 'react'
 
-import { Text } from 'trader-diary-app'
+import {
+    Loader,
+    Text,
+} from 'trader-diary-app'
 
-import { LibraryRow } from './LibraryRow'
+import {
+    LibraryRow,
+    EmptyLibraryRow,
+} from './LibraryRow'
 
 import { LibraryProps, LibraryDataItem } from '../type'
 
 import { LibraryStyles } from './LibraryStyles'
 
-const renderHeader = (): React.ReactElement => {
+const renderLoader = (props: LibraryProps) => {
+    return (
+        <Loader
+            type={'Default'}
+            colorType={'Dark'}
+            backgroundColor={'Nevada'}
+            isAbsolute={true}
+            isVisible={props.isDataLoading}
+        />
+    )
+}
+
+const renderHeader = (props: LibraryProps): React.ReactElement => {
     const classes = LibraryStyles()
 
     return (
@@ -17,9 +35,9 @@ const renderHeader = (): React.ReactElement => {
                 <div className={classes.headerBook}>
                     <Text
                         type={'Roboto'}
-                        sizeType={'SubTitle'}
+                        sizeType={'Title'}
                         whiteSpace={'Normal'}
-                        weightType={'Regular'}
+                        weightType={'Bold'}
                         color={'White'}
                         align={'Center'}
                     >
@@ -29,9 +47,9 @@ const renderHeader = (): React.ReactElement => {
                 <div className={classes.headerAuthor}>
                     <Text
                         type={'Roboto'}
-                        sizeType={'SubTitle'}
+                        sizeType={'Title'}
                         whiteSpace={'Normal'}
-                        weightType={'Regular'}
+                        weightType={'Bold'}
                         color={'White'}
                         align={'Center'}
                     >
@@ -42,9 +60,9 @@ const renderHeader = (): React.ReactElement => {
             <div className={classes.headerRead}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                     align={'Center'}
                 >
@@ -60,20 +78,40 @@ export const Library: React.FunctionComponent<LibraryProps> = (props: LibraryPro
 
     return (
         <div className={classes.container}>
-            { renderHeader() }
-            {
-                props.dataList.map((value: LibraryDataItem, index: number) => {
-                    return (
-                        <LibraryRow
-                            author={value.author}
-                            title={value.title}
-                            isRead={value.isRead}
-                            isColor={index % 2 !== 0}
-                            key={`${value.id}`}
-                        />
-                    )
-                })
-            }
+            { renderLoader(props) }
+            { renderHeader(props) }
+            <div
+                className={classes.bodyContainer}
+                onScroll={(event: React.UIEvent<HTMLDivElement, UIEvent>) => {
+                    const scrollTop = event.currentTarget.scrollTop
+                    const scrollHeight = event.currentTarget.scrollHeight
+                    const elementHeight = event.currentTarget.getBoundingClientRect().height
+
+                    if (Math.floor(scrollHeight - elementHeight) === Math.floor(scrollTop)) {
+                        if (!props.isDataLoading) {
+                            props.getNewData()
+                        }
+                    }
+
+                }}
+            >
+                <EmptyLibraryRow onChange={props.onChange} />
+                {
+                    props.dataList.map((value: LibraryDataItem, index: number) => {
+                        return (
+                            <LibraryRow
+                                id={value.id}
+                                author={value.author}
+                                title={value.title}
+                                isRead={value.isRead}
+                                isColor={index % 2 !== 0}
+                                key={`${value.id}`}
+                                onChange={props.onChange}
+                            />
+                        )
+                    })
+                }
+            </div>
         </div>
     )
 }

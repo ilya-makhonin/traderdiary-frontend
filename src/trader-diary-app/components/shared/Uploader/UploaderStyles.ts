@@ -14,6 +14,8 @@ const Styles = createUseStyles({
         width: '100%',
         margin: 0,
         padding: 0,
+        overflow: 'hidden',
+        position: 'relative'
     },
 
     dropzone: {
@@ -34,6 +36,7 @@ const Styles = createUseStyles({
         justifyContent: 'space-between',
         alignItems: 'center',
         height: 84,
+        overflow: 'hidden',
     },
 
     inputLabelTableButton: {
@@ -66,7 +69,13 @@ const Styles = createUseStyles({
 
     previewOneFileImage: {
         height: '100%',
-    }
+    },
+
+    closeButton: {
+        position: 'absolute',
+        right: 0,
+        zIndex: 1,
+    },
 })
 
 export default Styles

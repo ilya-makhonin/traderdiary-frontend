@@ -24,6 +24,7 @@ import {
 } from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
+import { Service } from 'trader-diary-service'
 
 import {
     linkContact,
@@ -31,8 +32,6 @@ import {
     linkFaq,
     mainPageLinkList,
 } from '../../modules/Routes'
-
-import { getImageSrcFromBlob } from '../../common/Util'
 
 import './ViewMainStyles.css'
 
@@ -42,6 +41,8 @@ import {
 
     IProps,
 } from './MainConnection'
+
+import { getImageSrcFromBlob } from '../../common/Util'
 
 const renderHeader = (props: IProps) => {
     return (
@@ -92,29 +93,33 @@ const renderBillList = (props: IProps) => {
                 >
                     Счета
                 </Text>
-                <div className={'MainBillListAddBill'}>
-                    <Button
-                        type={'Icon'}
-                        isEnabled={true}
-                        isLoading={false}
-                        onClick={() => props.inputNewBill
-                            ? props.performInputNewBillOff()
-                            : props.performInputNewBillOn()
-                        }
-                    >
-                        <Icon
-                            type={
-                                props.inputNewBill
-                                    ? 'AccountVerifier'
-                                    : 'BluePlus'
-                            }
-                            size={'Logout'}
-                        />
-                    </Button>
-                </div>
+                {
+                    props.billList.data && props.billList.data.data.length < 10
+                        ? <div className={'MainBillListAddBill'}>
+                            <Button
+                                type={'Icon'}
+                                isEnabled={true}
+                                isLoading={props.billList.phase === 'InProgress'}
+                                onClick={() => props.inputNewBill
+                                    ? props.performInputNewBillOff()
+                                    : props.performInputNewBillOn()
+                                }
+                            >
+                                <Icon
+                                    type={
+                                        props.inputNewBill
+                                            ? 'AccountVerifier'
+                                            : 'BluePlus'
+                                    }
+                                    size={'Logout'}
+                                />
+                            </Button>
+                        </div>
+                        : null
+                }
             </div>
             {
-                props.inputNewBill
+                props.inputNewBill && props.billList.data && props.billList.data.data.length < 10
                     ? <div className={'MainBillListInput'}>
                         <Input
                             type={'MainGoal'}
@@ -124,21 +129,26 @@ const renderBillList = (props: IProps) => {
                             onChange={(value: string) => props.performInputNewBillName(value)}
                             isError={false}
                             checkError={(isError: boolean) => null}
+                            onClickEnter={() => props.performInputNewBillOff()}
                         />
                     </div>
                     : null
             }
             <div className={'MainBillList'}>
                 {
-                    props.main.data && props.main.data.billList.length
+                    props.billList.phase === 'Success' && props.billList.data
                         ? <List
                             type={'NavigationList'}
                             dataList={
-                                props.main.data.billList.map((item: Models.IMainBillItem): Models.ILinkItem => ({
+                                props.billList.data.data.map((item: Service.IMainBillItem): Models.ILinkItem => ({
                                     title: item.title,
                                     path: 'bill/' + item.id,
                                 }))
                             }
+                            isEdited={true}
+                            isDeleted={true}
+                            onGetData={(value: Models.IBillNameEdit) => props.performInputBillNameEdit(value)}
+                            onDeleteData={(value: string) => props.performInputBillDelete(value)}
                         />
                         : null
                 }
@@ -148,13 +158,6 @@ const renderBillList = (props: IProps) => {
 }
 
 const renderGoal = (props: IProps) => {
-    GlobalUtil.logger.log(
-        true,
-        props.inputMainImage,
-        props.inputMainImage && typeof props.inputMainImage !== 'string'
-           ? getImageSrcFromBlob(props.inputMainImage, '*')
-           : props.inputMainImage
-    )
     return (
         <div className={'MainGoalContainer'} >
             <div className={'MainGoalTitleContainer'}>
@@ -172,7 +175,7 @@ const renderGoal = (props: IProps) => {
                     <div className={'MainGoalTitleButton'}>
                         <Button
                             type={'RoundIcon'}
-                            isEnabled={true}
+                            isEnabled={!!(props.inputMainGoal && props.inputMainGoal.length > 0)}
                             isLoading={false}
                             onClick={() => {
                                 if (props.inputMainGoalEdit) {
@@ -198,7 +201,7 @@ const renderGoal = (props: IProps) => {
                         props.inputMainGoalEdit
                             ? <Input
                                 type={'MainGoal'}
-                                value={props.inputMainGoal}
+                                value={props.inputMainGoal || ''}
                                 placeholder={''}
                                 label={''}
                                 onChange={(value: string) => props.performInputMainGoal(value)}
@@ -213,14 +216,18 @@ const renderGoal = (props: IProps) => {
                                 color={'Black'}
                                 align={'Center'}
                             >
-                                { props.inputMainGoal }
+                                {
+                                    props.primaryTarget.data
+                                        ? props.primaryTarget.data.title
+                                        : ''
+                                }
                             </Text>
                     }
                 </div>
             </div>
             <div className={'MainGoalIconContainer'}>
                 {
-                    props.inputMainImage
+                    props.primaryTarget.phase === 'Success' && props.primaryTarget.data
                         ? <img
                             className={'MainGoalIcon'}
                             style={{
@@ -229,9 +236,12 @@ const renderGoal = (props: IProps) => {
                                     : 1,
                             }}
                             src={
-                                typeof props.inputMainImage !== 'string'
-                                    ? getImageSrcFromBlob(props.inputMainImage, '*')
-                                    : props.inputMainImage
+                                props.inputMainImage
+                                    ? getImageSrcFromBlob(
+                                        props.inputMainImage,
+                                        props.inputMainImage.name.split('.')[1],
+                                    )
+                                    : props.primaryTarget.data.imageUrl
                             }
                         />
                         : null
@@ -241,7 +251,13 @@ const renderGoal = (props: IProps) => {
                         ? <div className={'MainGoalIconUploader'}>
                             <Uploader
                                 type={'OneFile'}
-                                onSubmit={(formData: File[]) => null}
+                                onSubmit={(file: File[]) => {
+                                    if (file.length > 0) {
+                                        props.performInputMainImage(file[0])
+                                    } else {
+                                        props.performInputMainImage(null)
+                                    }
+                                }}
                             />
                         </div>
                         : null
@@ -318,7 +334,9 @@ class ContainerMain extends React.PureComponent<IProps> {
     isDev: boolean = Config.getIsDevelopmentMode()
 
     componentDidMount() {
-        this.props.performContainerInit()
+        if (this.props.primaryTarget.phase === 'Never' || this.props.billList.phase === 'Never') {
+            this.props.performContainerInit()
+        }
 
         GlobalUtil.logger.log(this.isDev, this.props.containerName + ' componentDidMount')
     }

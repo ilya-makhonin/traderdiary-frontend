@@ -7,6 +7,7 @@
 
 import { Enums } from 'trader-diary-enums'
 import { Models } from 'trader-diary-models'
+import { Service } from 'trader-diary-service'
 
 /* START - Additional imports for mobile application. */
 
@@ -19,12 +20,12 @@ export class DefaultValues {
 
     /** Models - START */
 
-    Error: Models.IError = {
+    Error: Service.IError = {
         type: 'UnknownError',
         message: this.string,
     }
 
-    ServiceStatus: Models.IServiceResponse<null> = {
+    ServiceStatus: Models.IServiceResponse<any> = {
         phase: 'Never',
         error: null,
         date: null,
@@ -184,34 +185,120 @@ export class DefaultValues {
         'Default'
     ]
 
-    MainResponse: Models.IMainResponse = {
+    MainResponse: Service.IMainResponse = {
         mainGoal: '',
         billList: [],
         image: '',
     }
 
-    NoteResponse: Models.INoteResponse = {
+    NoteResponse: Service.INoteResponse = {
         data: [],
     }
 
-    LibraryResponse: Models.ILibraryResponse = {
+    BookItem: Service.ILibraryListResponseItem = {
+        id: this.string,
+        author: this.string,
+        title: this.string,
+        isRead: this.boolean,
+    }
+
+    BookDetail: Service.IDetail = {
+        id: this.string,
+        detail: this.string,
+    }
+
+    LibraryResponse: Service.ILibraryListResponse = {
+        data: [],
+        page: 0,
+        totalDataCount: 0,
+    }
+
+    GoalResponse: Service.IGoalResponse = {
         data: [],
     }
 
-    GoalResponse: Models.IGoalResponse = {
+    WatchItem: Service.IWatchListResponseItem = {
+        id: this.string,
+        date: new Date(),
+        tiker: this.string,
+        commentTitle: this.string,
+        comment: this.string,
+        fileList: null,
+    }
+
+    WatchResponse: Service.IWatchListResponse = {
+        data: [],
+        page: this.number,
+        totalDataCount: this.number,
+    }
+
+    NoteItem: Service.INoteListResponseItem = {
+        id: this.string,
+        date: new Date(),
+        title: this.string,
+        comment: this.string,
+        fileList: null,
+    }
+
+    GoalItem: Service.IGoalListResponseItem = {
+        id: this.string,
+        startDate: new Date(),
+        title: this.string,
+        text: this.string,
+        comment: this.string,
+        commentTitle: this.string,
+        endDate: new Date(),
+        fileList: null,
+    }
+
+    PositionItem: Service.IPositionListResponseItem = {
+        id: this.string,
+        date: new Date(),
+        ticker: this.string,
+        currency: this.string,
+        isShort: this.boolean,
+        leverage: this.number,
+        comment: this.string,
+        commentTitle: this.string,
+        inDate: new Date(),
+        outDate: new Date(),
+        result: this.number,
+        percent: this.number,
+        amount: this.number,
+        inAmount: this.number,
+        outAmount: this.number,
+        inPrice: this.number,
+        outPrice: this.number,
+        inSum: this.number,
+        outSum: this.number,
+        fee: this.number,
+        fileInfoList: null,
+        exchangeList: null,
+    }
+
+    ExchangeItem: Service.IExchangeResponse = {
+        id: this.string,
+        amount: this.number,
+        inPrice: null,
+        inDate: null,
+        outPrice: null,
+        outDate: null,
+        inSum: null,
+        outSum: null,
+    }
+
+    BillResponse: Service.IBillResponse = {
         data: [],
     }
 
-    WatchResponse: Models.IWatchResponse = {
+    BillArchiveResponse: Service.IBillArchiveResponse = {
         data: [],
     }
 
-    BillResponse: Models.IBillResponse = {
-        data: [],
-    }
-
-    BillArchiveResponse: Models.IBillArchiveResponse = {
-        data: [],
+    FileItem: Service.IFileInfoResponse = {
+        id: this.string,
+        name: this.string,
+        date: new Date(),
     }
 
     SettingsTabList: Models.ITabItem<Enums.CentFixType>[] = [

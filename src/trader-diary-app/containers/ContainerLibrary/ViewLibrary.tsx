@@ -18,7 +18,7 @@ import {
 
 import { Models } from 'trader-diary-models'
 
-import { Library } from '../../components/shared/Table'
+import { Library, Type } from '../../components/shared/Table'
 
 import './ViewLibraryStyles.css'
 
@@ -39,7 +39,17 @@ const Content = (props: IProps) => {
             <div className={'LibraryTableContainer'}>
                 <Library
                     type={'Default'}
-                    dataList={props.library.data ? props.library.data.data : []}
+                    dataList={props.libraryTotalData ? props.libraryTotalData.data : []}
+                    isDataLoading={props.libraryList.phase === 'InProgress'}
+                    onChange={(data: Type.LibraryRowData) => props.performInputLibraryRow({
+                        id: data.id,
+                        author: data.author,
+                        title: data.book,
+                        isRead: data.isRead,
+                        isNewRow: data.isNewRow,
+                        isDeleteRow: data.isDeleteRow,
+                    })}
+                    getNewData={() => props.callGetLibraryList()}
                 />
             </div>
         </div>
@@ -51,7 +61,9 @@ class ContainerLibrary extends React.PureComponent<IProps> {
     isDev: boolean = Config.getIsDevelopmentMode()
 
     componentDidMount() {
-        this.props.performContainerInit()
+        if (this.props.libraryList.phase === 'Never') {
+            this.props.performContainerInit()
+        }
 
         GlobalUtil.logger.log(this.isDev, this.props.containerName + ' componentDidMount')
     }

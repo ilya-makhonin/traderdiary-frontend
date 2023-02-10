@@ -24,24 +24,24 @@ export const performInputBrokerCommission = (commission: string): Models.IAction
     },
 })
 
-export type PERFORM_INPUT_ARCHIVE_BILL_PAYLOAD = { bill: string }
-export const performInputArchiveBill = (bill: string): Models.IAction<PERFORM_INPUT_ARCHIVE_BILL_PAYLOAD> => ({
+export type PERFORM_INPUT_ARCHIVE_BILL_PAYLOAD = { bill: string | null }
+export const performInputArchiveBill = (bill: string | null): Models.IAction<PERFORM_INPUT_ARCHIVE_BILL_PAYLOAD> => ({
     type: PERFORM_INPUT_ARCHIVE_BILL,
     payload: {
         bill: bill,
     },
 })
 
-export type PERFORM_INPUT_ARCHIVE_START_DATE_PAYLOAD = { startDate: Date }
-export const performInputArchiveStartDate = (startDate: Date): Models.IAction<PERFORM_INPUT_ARCHIVE_START_DATE_PAYLOAD> => ({
+export type PERFORM_INPUT_ARCHIVE_START_DATE_PAYLOAD = { startDate: Date | null }
+export const performInputArchiveStartDate = (startDate: Date | null): Models.IAction<PERFORM_INPUT_ARCHIVE_START_DATE_PAYLOAD> => ({
     type: PERFORM_INPUT_ARCHIVE_START_DATE,
     payload: {
         startDate: startDate,
     },
 })
 
-export type PERFORM_INPUT_ARCHIVE_END_DATE_PAYLOAD = { endDate: Date }
-export const performInputArchiveEndDate = (endDate: Date): Models.IAction<PERFORM_INPUT_ARCHIVE_END_DATE_PAYLOAD> => ({
+export type PERFORM_INPUT_ARCHIVE_END_DATE_PAYLOAD = { endDate: Date | null }
+export const performInputArchiveEndDate = (endDate: Date | null): Models.IAction<PERFORM_INPUT_ARCHIVE_END_DATE_PAYLOAD> => ({
     type: PERFORM_INPUT_ARCHIVE_END_DATE,
     payload: {
         endDate: endDate,

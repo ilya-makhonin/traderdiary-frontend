@@ -13,6 +13,7 @@ import Dropdown from './components/shared/Dropdown/Dropdown'
 import Icon from './components/shared/Icon/Icon'
 import Input from './components/shared/Input/Input'
 import List from './components/shared/List/List'
+import ListStatistic from './components/shared/List/ListStatistic'
 import Loader from './components/shared/Loader/Loader'
 import Modal from './components/shared/Modal/Modal'
 import Point from './components/shared/Point/Point'
@@ -21,7 +22,7 @@ import PopoverPosition from './components/shared/Popover/PopoverPosition'
 import Switcher from './components/shared/Switcher/Switcher'
 import Tab from './components/shared/Tab/Tab'
 import Text from './components/shared/Text/Text'
-import TextEditor from './components/shared/TextEditor/TextEditor'
+import { TextEditor } from './components/shared/TextEditor/index'
 import Uploader from './components/shared/Uploader/Uploader'
 
 import ArchiveComposite from './components/composite/ArchiveComposite/ArchiveComposite'
@@ -58,6 +59,7 @@ export {
     Icon,
     Input,
     List,
+    ListStatistic,
     Loader,
     Modal,
     Point,

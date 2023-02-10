@@ -7,6 +7,13 @@
     padding-top: 60px;
 }
 
+.BillArchiveTableContainer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 50px;
+}
+
+
 .BillArchiveTableRouteContainer {
     width: 100%;
     position: absolute;

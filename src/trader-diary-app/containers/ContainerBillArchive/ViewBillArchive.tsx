@@ -12,7 +12,6 @@ import {
 
     Button,
     Modal,
-    Text,
 
     ArchiveComposite,
     ModalComposite,
@@ -24,8 +23,13 @@ import {
 } from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
+import { Service } from 'trader-diary-service'
 
-import { Bill } from '../../components/shared/Table'
+import {
+    AverageArchive,
+    BillArchive,
+    Type,
+} from '../../components/shared/Table'
 
 import {
     mainData,
@@ -45,6 +49,7 @@ import {
 
 const BillTable = (props: IProps) => {
     const navigate = useNavigate()
+
     return (
         <div className={'BillArchiveBill'}>
             <div className={'BillArchiveBillButton'}>
@@ -58,38 +63,56 @@ const BillTable = (props: IProps) => {
                     Назад
                 </Button>
             </div>
-            <Bill
-                type={'Default'}
-                dataList={props.bill.data ? props.bill.data.data : []}
-            />
+            <div className={'BillArchiveTableContainer'}>
+                <BillArchive
+                    type={'Default'}
+                    dataList={props.archiveItem.data ? props.archiveItem.data.positionList : []}
+                    isDataLoading={props.archiveItem.phase === 'InProgress'}
+                    onGetExchange={(exchangeList: Type.BillArchiveDataExchangeItem[] | null) => props.performInputModalExchange(exchangeList)}
+                />
+            </div>
+            <Modal
+                type={'Glass'}
+                isVisible={props.inputModalExchange !== null}
+                onClickLayout={() => props.performInputModalExchange(null)}
+            >
+                <AverageArchive
+                    type={'Default'}
+                    dataList={props.inputModalExchange ? props.inputModalExchange : []}
+                    isDataLoading={!props.inputModalExchange}
+                />
+            </Modal>
         </div>
     )
 }
 
 const BillList = (props: IProps) => {
+    if (!props.archiveList.data || !props.archiveList.data.data) {
+        return null
+    }
+
     return (
         <ArchiveComposite
             type={'Default'}
-            dataList={mainData.billList.map((value: IMainBillItem): Models.IArchiveCompositeDataItem => {
+            dataList={props.archiveList.data.data.map((value: Service.IArchiveListResponseItem): Models.IArchiveCompositeDataItem => {
                 return {
                     billId: value.id,
-                    date: new Date(),
+                    date: value.date,
                     title: value.title,
                     path: '/archive/' + value.id,
                     period: {
-                        start: new Date(),
-                        end: new Date(),
+                        start: value.startDate,
+                        end: value.endDate,
                     },
                 }
             })}
-            deleteArciveBill={(billId: string) => props.performInputArchiveBillId(billId)}
+            onArciveBill={(billId: string) => props.performInputArchiveBillId(billId)}
         />
     )
 }
 
 const Content = (props: IProps) => {
     const params = useParams<string>()
-    const navigate = useNavigate()
     const billItem: IMainBillItem | undefined = mainData.billList.find((value: IMainBillItem) => value.id === params.billid)
     const modalData: IMainBillItem | undefined = mainData.billList.find((value: IMainBillItem) => value.id === props.inputArchiveBillId)
 

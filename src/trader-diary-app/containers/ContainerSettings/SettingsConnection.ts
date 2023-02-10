@@ -41,7 +41,7 @@ export const mapStateToProps = (state: State.IRootState): IStateProps => {
         inputEndArchiveDate: settingsState.inputEndArchiveDate,
         inputCentFix: settingsState.inputCentFix,
 
-        billList: mainState.main.data ? mainState.main.data.billList : null,
+        billList: mainState.billList,
         /** Settings own state - END */
         test: '',
     }
@@ -52,13 +52,13 @@ export const mapDispatchToProps = (dispatch: CallableFunction): IDispatchProps =
         performInputBrokerCommission: (commission: string): void => {
             dispatch(ThunkSettings.performInputBrokerCommission(commission))
         },
-        performInputArchiveBill: (bill: string): void => {
+        performInputArchiveBill: (bill: string | null): void => {
             dispatch(ThunkSettings.performInputArchiveBill(bill))
         },
-        performInputArchiveStartDate: (startDate: Date): void => {
+        performInputArchiveStartDate: (startDate: Date | null): void => {
             dispatch(ThunkSettings.performInputArchiveStartDate(startDate))
         },
-        performInputArchiveEndDate: (endDate: Date): void => {
+        performInputArchiveEndDate: (endDate: Date | null): void => {
             dispatch(ThunkSettings.performInputArchiveEndDate(endDate))
         },
         performInputCentFix: (centFixType: Enums.CentFixType): void => {

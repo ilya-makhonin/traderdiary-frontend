@@ -1,5 +1,6 @@
 declare module 'trader-diary-models' {
     import { Enums } from 'trader-diary-enums'
+    import { Service } from 'trader-diary-service'
 
     import { Action } from 'redux-actions'
 
@@ -13,6 +14,7 @@ declare module 'trader-diary-models' {
         }
 
         interface IUrl<P> {
+            type: Enums.RequestMethodType,
             url: string,
             header: object,
             params?: P,
@@ -24,17 +26,19 @@ declare module 'trader-diary-models' {
             status: number,
             statusText: string,
             headers: any,
+            request?: any
         }
 
         interface IResponseData<T> {
-            data: T,
+            data: T | null,
             status: string,
-            headers?: any,
+            header?: any,
+            request?: any
         }
 
         interface IServiceResponse<T> {
             phase: Enums.StatusType,
-            error: IError | null,
+            error: Service.IError | null,
             date: Date | null,
             data: T | null,
         }
@@ -190,6 +194,7 @@ declare module 'trader-diary-models' {
             onBlur?: (value: React.FocusEvent<HTMLInputElement>) => void,
             isError: boolean,
             checkError: (isError: boolean) => void,
+            onClickEnter?: () => void,
         }
 
         interface ITextEditorExportData {
@@ -199,10 +204,13 @@ declare module 'trader-diary-models' {
 
         interface ITextEditorProps {
             type: Enums.TextEditorType,
-            onClickSave: (value: ITextEditorExportData) => void,
-            onClickClose: () => void,
-            html?: string,
-            title?: string,
+            data: string | null,
+            title: string | null,
+            panelOptionList: Enums.TextEditorPanelType[] | null,
+            onChange?: (contentState: string) => void,
+            onBlur?: (contentState: string) => void,
+            onSave: (data: ITextEditorExportData) => void,
+            onClose: () => void,
         }
 
         interface ISwitcherProps {
@@ -216,12 +224,30 @@ declare module 'trader-diary-models' {
         interface IUploaderProps {
             type: Enums.UploaderType,
             onSubmit: (formData: File[]) => void,
+            onClose?: () => void,
             acceptList?: Enums.AcceptUploaderType[],
+            maxFileCount?: number,
         }
 
         interface IListProps {
             type: Enums.ListType,
-            dataList: ILinkItem[],
+            dataList: ILinkItem[] | null,
+            isEdited?: boolean
+            isDeleted?: boolean,
+            onGetData?: (value: Models.IBillNameEdit) => void,
+            onDeleteData?: (value: string) => void,
+        }
+
+        interface IListStatisticItem {
+            title: string,
+            value: Enums.StatisticModeType,
+        }
+
+        interface IListStatisticProps {
+            type: Enums.ListStatisticType,
+            dataList: IListStatisticItem[] | null,
+            inputMode: Enums.StatisticModeType,
+            onChange: (inputMode: Enums.StatisticModeType) => void,
         }
 
         interface IPointProps {
@@ -232,7 +258,7 @@ declare module 'trader-diary-models' {
         interface IDiagramData {
             title: string,
             value: number,
-            color?: Enums.ColorType,
+            color?: string,
         }
 
         interface  IDiagramDataFormatted {
@@ -349,7 +375,7 @@ declare module 'trader-diary-models' {
         interface IArchiveCompositeProps {
             type: Enums.ArchiveCompositeType,
             dataList: IArchiveCompositeDataItem[] | null,
-            deleteArciveBill: (billId: string) => void,
+            onArciveBill: (billId: string) => void,
         }
 
         interface IModalCompositeProps {
@@ -372,96 +398,6 @@ declare module 'trader-diary-models' {
         /** Composite interfaces - END */
 
         /** Models - START */
-        interface IError {
-            type: Enums.ErrorType,
-            message: string,
-        }
-
-        interface ISprinklerResponse {
-            // FIXME - hide tslint error
-            [key: string]: string,
-        }
-
-        interface IMainBillItem {
-            id: string,
-            title: string,
-        }
-
-        interface IMainResponse {
-            mainGoal: string,
-            billList: IMainBillItem[],
-            image: string,
-        }
-
-        interface IBillResponseItem {
-            id: string,
-            tiker: string,
-            dateBuy: Date,
-            countBuy: number,
-            costBuy: number,
-            currency: string,
-            tax: string,
-            dateSell: Date,
-            countSell: number,
-            costSell: number,
-            isShort: boolean,
-            comment: string,
-        }
-
-        interface IBillResponse {
-            data: IBillResponseItem[],
-        }
-
-        interface IBillArchiveResponse {
-            data: IBillResponseItem[],
-        }
-
-        interface INoteResponseItem {
-            id: string,
-            date: Date,
-            noteText: string,
-        }
-
-        interface INoteResponse {
-            data: INoteResponseItem[],
-        }
-
-        interface ILibraryResponseItem {
-            id: string,
-            title: string,
-            author: string,
-            isRead: boolean,
-        }
-
-        interface ILibraryResponse {
-            data: ILibraryResponseItem[],
-        }
-
-        interface IGoalResponseItem {
-            id: string,
-            date: Date,
-            goalText: string,
-            comment: string,
-            finishDate: Date,
-            otherComment: string,
-        }
-
-        interface IGoalResponse {
-            data: IGoalResponseItem[],
-        }
-
-        interface IWatchResponseItem {
-            id: string,
-            date: Date,
-            tiker: string,
-            comment: string,
-            fileList: FileList | null,
-        }
-
-        interface IWatchResponse {
-            data: IWatchResponseItem[],
-        }
-
         interface IStatisticDiagramItem {
             id: string,
             title: string,
@@ -469,13 +405,272 @@ declare module 'trader-diary-models' {
             color?: Enums.ColorType,
         }
 
-        interface IRowNoteData {
+        interface INoteOnChangeData {
             id: string,
             date: Date,
-            text: string,
+            title: string,
+            comment: string,
+            fileList: IFileInfo[],
+            isNewRow: boolean,
+            isDeleteRow: boolean,
+        }
+
+        interface INoteOnChangeNewRowData {
+            title: string,
+            comment: string,
             fileList: File[],
+        }
+
+        interface ILibraryOnChangeData {
+            id: string,
+            author: string,
+            title: string,
+            isRead: boolean,
+            isNewRow: boolean,
+            isDeleteRow: boolean,
+        }
+
+        interface IFileInfo {
+            id: string,
+            name: string | null,
+        }
+
+        interface IWatchTotalDataItem {
+            id: string,
+            date: Date,
+            tiker: string,
+            commentTitle: string,
+            comment: string,
+            fileInfoList: IFileInfo[] | null,
+        }
+
+        interface IWatchTotalData {
+            data: IWatchTotalDataItem[],
+            page: number,
+            totalDataCount: number,
+        }
+
+        interface IWatchOnChangeData {
+            id: string,
+            tiker: string,
+            commentTitle: string,
+            comment: string,
+            fileList: IFileInfo[],
+            isNewRow: boolean,
+            isDeleteRow: boolean,
+        }
+
+        interface IWatchOnChangeNewRowData {
+            tiker: string,
+            commentTitle: string,
+            comment: string,
+            fileList: File[],
+        }
+
+        interface IGoalOnChangeData {
+            id: string,
+            title: string,
+            text: string,
+            comment: string,
+            commentTitle: string,
+            endDate: Date,
+            fileList: IFileInfo[],
+            isNewRow: boolean,
+            isDeleteRow: boolean,
+        }
+
+        interface IGoalOnChangeNewRowData {
+            title: string,
+            text: string,
+            comment: string,
+            commentTitle: string,
+            endDate: Date,
+            fileList: File[],
+        }
+
+        interface IPositionOnChangeNewRowDataExchange {
+            amount: number,
+            inPrice: number | null,
+            inDate: Date | null,
+            outPrice: number | null,
+            outDate: Date | null,
+        }
+
+        interface IPositionOnChangeData {
+            id: string,
+            ticker: string,
+            currency: string,
+            isShort: boolean,
+            leverage: number,
+            comment: string,
+            commentTitle: string,
+            date: Date | null,
+            exchangeList: IPositionOnChangeNewRowDataExchange[],
+            fileList: IFileInfo[],
+            isNewRow: boolean,
+            isDeleteRow?: boolean,
+        }
+
+        interface IPositionOnChangeNewRowData {
+            ticker: string,
+            currency: string,
+            isShort: boolean,
+            leverage: number,
+            comment: string,
+            commentTitle: string,
+            date: Date,
+            exchangeList: IPositionOnChangeNewRowDataExchange[],
+            fileList: File[],
+        }
+
+        interface IExchangeOnChangeData {
+            id: string,
+            amount: number,
+            inPrice: number | null,
+            inDate: Date | null,
+            outPrice: number | null,
+            outDate: Date | null,
             isNewRow: boolean,
         }
+
+        interface IExchangeOnChangeNewRowData {
+            amount: number,
+            inPrice: number | null,
+            inDate: Date | null,
+            outPrice: number | null,
+            outDate: Date | null,
+        }
+
+        interface IFileListForUpload {
+            rowId: string,
+            fileList: File[] | null,
+        }
+
+        interface IUploadedFile {
+            fileInfo: Service.IFileInfoResponse,
+            error: Service.IError | null,
+        }
+
+        interface IUploadedFileListData {
+            rowId: string,
+            fileList: IUploadedFile[] | null,
+        }
+
+        interface INoteTotalDataItem {
+            id: string,
+            date: Date,
+            title: string,
+            comment: string,
+            fileInfoList: IFileInfo[] | null,
+        }
+
+        interface INoteTotalData {
+            data: INoteTotalDataItem[],
+            page: number,
+            totalDataCount: number,
+        }
+
+        interface ILibraryTotalDataItem {
+            id: string,
+            title: string,
+            author: string,
+            isRead: boolean,
+        }
+
+        interface ILibraryTotalData {
+            data: ILibraryTotalDataItem[],
+            page: number,
+            totalDataCount: number,
+        }
+
+        interface IGoalTotalDataItem {
+            id: string,
+            startDate: Date,
+            title: string,
+            text: string,
+            comment: string,
+            commentTitle: string,
+            endDate: Date,
+            fileInfoList: IFileInfo[] | null,
+        }
+
+        interface IGoalTotalData {
+            data: IGoalTotalDataItem[],
+            page: number,
+            totalDataCount: number,
+        }
+
+        interface IPositionTotalDataExchangeItem {
+            id: string,
+            amount: number,
+            inPrice: number | null,
+            inDate: Date | null,
+            outPrice: number | null,
+            outDate: Date | null,
+            inSum: number | null,
+            outSum: number | null,
+        }
+
+        interface IPositionTotalDataItem {
+            id: string,
+            date: Date | null,
+            ticker: string,
+            currency: string,
+            isShort: boolean,
+            leverage: number,
+            comment: string,
+            commentTitle: string,
+            inDate: Date | null,
+            outDate: Date | null,
+            result: number,
+            percent: number,
+            amount: number,
+            inAmount: number,
+            outAmount: number,
+            inPrice: number,
+            outPrice: number,
+            inSum: number,
+            outSum: number,
+            fee: number,
+            fileInfoList: IFileInfo[] | null,
+            exchangeList: IPositionTotalDataExchangeItem[] | null,
+        }
+
+        interface IPositionTotalData {
+            data: IPositionTotalDataItem[],
+            page: number,
+            totalDataCount: number,
+        }
+
+        interface IExchangeTotalDataItem {
+            id: string,
+            amount: number,
+            inPrice: number | null,
+            inDate: Date | null,
+            outPrice: number | null,
+            outDate: Date | null,
+            inSum: number | null,
+            outSum: number | null,
+        }
+
+        interface IExchangeTotalData {
+            data: IExchangeTotalDataItem[],
+        }
+
+        interface IArchiveRequestData {
+            id: string,
+            data: Service.IArchiveRequest,
+        }
+
+        interface IBillNameEdit {
+            id: string,
+            title: string,
+        }
         /** Models - END */
+
+        interface IStatisticMenuItem {
+            title: string,
+            value: Enums.StatisticModeType,
+        }
     }
 }

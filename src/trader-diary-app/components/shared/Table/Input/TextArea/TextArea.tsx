@@ -11,7 +11,7 @@ const renderDefault = (props: TextAreaProps): React.ReactElement<TextAreaProps> 
     const textareaRef: React.MutableRefObject<HTMLTextAreaElement | null> = React.useRef(null)
 
     React.useEffect(() => {
-        if (textareaRef.current) {
+        if (textareaRef.current && props.isFocus !== false) {
             textareaRef.current.focus()
             textareaRef.current.setSelectionRange(
                 textareaRef.current.value.length,
@@ -26,6 +26,7 @@ const renderDefault = (props: TextAreaProps): React.ReactElement<TextAreaProps> 
                 className={classes.defaultTextArea}
                 ref={textareaRef}
                 value={value}
+                placeholder={props.placeholder}
                 onChange={(event: React.ChangeEvent<HTMLTextAreaElement>) => {
                     changeValue(event.target.value)
                 }}
@@ -33,7 +34,7 @@ const renderDefault = (props: TextAreaProps): React.ReactElement<TextAreaProps> 
                 onBlur={props.onBlur}
                 onKeyDown={(event: React.KeyboardEvent<HTMLTextAreaElement>) => {
                     if (!event.shiftKey && event.key === 'Enter') {
-                        props.onSave(value)
+                        props.onSave(value.trim())
                     }
                 }}
             />

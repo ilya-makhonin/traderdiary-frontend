@@ -25,32 +25,40 @@ export const WatchRowStyles = createUseStyles({
     },
 
     cellDate: {
-        width: '15%',
+        width: '10%',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
     },
 
     cellTiker: {
-        width: '15%',
+        width: '10%',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
     },
 
     cellComment: {
-        width: '35%',
+        width: '45%',
+        height: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        boxSizing: 'border-box',
+        paddingRight: 35,
+    },
+
+    cellFile: {
+        width: '32%',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
     },
 
-    cellFile: {
-        width: '35%',
-        height: '100%',
+    closeCell: {
+        width: '3%',
         display: 'flex',
-        alignItems: 'center',
-    },
+        justifyContent: 'center',
+    }
     /** Base styles -END */
 })
 
@@ -58,6 +66,8 @@ export const WatchStyles = createUseStyles({
     /** Base styles -START */
     container: {
         width: '100%',
+        height: 'calc(100vh - 297px)',
+        position: 'relative',
     },
 
     headerContainer: {
@@ -73,21 +83,21 @@ export const WatchStyles = createUseStyles({
     },
 
     headerDate: {
-        width: '15%',
+        width: '10%',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
     },
 
     headerTiker: {
-        width: '15%',
+        width: '10%',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
     },
 
     headerComment: {
-        width: '35%',
+        width: '45%',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
@@ -98,6 +108,11 @@ export const WatchStyles = createUseStyles({
         height: '100%',
         display: 'flex',
         alignItems: 'center',
+    },
+
+    bodyContainer: {
+        height: 'calc(100% - 105px)',
+        overflow: 'auto',
     },
     /** Base styles -END */
 })

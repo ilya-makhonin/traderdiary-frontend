@@ -9,7 +9,8 @@ declare module 'trader-diary-app' {
 
     import { Enums } from 'trader-diary-enums'
     import { Models } from 'trader-diary-models'
-    import Schemes from 'trader-diary-schemes'
+    import { Service } from 'trader-diary-service'
+    import { Schemes } from 'trader-diary-schemes'
 
     export namespace State {
         interface IAuthorizationState {
@@ -19,46 +20,156 @@ declare module 'trader-diary-app' {
         }
 
         interface IMainState {
-            inputMainGoal: string,
+            inputMainGoal: string | null,
             inputNewBillName: string,
-            inputMainImage: File | string | null,
+            inputBillNameEdit: Models.IBillNameEdit | null,
+            inputMainImage: File | null,
             inputMainGoalEdit: boolean,
             inputNewBill: boolean,
-            main: Models.IServiceResponse<Models.IMainResponse | null>,
+            inputBillDelete: string | null,
+            primaryTarget: Models.IServiceResponse<Service.IPrimaryTargetResponse>,
+            primaryTargetCreate: Models.IServiceResponse<Service.IPrimaryTargetResponse>,
+            billList: Models.IServiceResponse<Service.IBillListResponse>,
+            billCreate: Models.IServiceResponse<Service.IBillItemResponse>,
+            billItem: Models.IServiceResponse<Service.IBillItemResponse>,
+            billUpdate: Models.IServiceResponse<Service.IBillItemResponse>,
+            billDelete: Models.IServiceResponse<Service.IBillItemResponse>,
+            file: Models.IServiceResponse<any>,
+            fileCreate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileInfo: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileUpdate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileDelete: Models.IServiceResponse<Service.IFileInfoResponse>,
         }
 
         interface INoteState {
-            inputNewRow: Models.IRowNoteData | null,
-            note: Models.IServiceResponse<Models.INoteResponse | null>,
+            inputNewNoteRow: Models.INoteOnChangeNewRowData | null,
+            inputFileListForUpload: Models.IFileListForUpload | null,
+            inputUploadedFileList: Models.IUploadedFileListData | null,
+            inputNoteRow: Models.INoteOnChangeData | null,
+            noteTotalData: Models.INoteTotalData | null,
+            noteList: Models.IServiceResponse<Service.INoteListResponse>,
+            noteCreate: Models.IServiceResponse<Service.INoteListResponseItem>,
+            noteItem: Models.IServiceResponse<Service.INoteListResponseItem>,
+            noteUpdate: Models.IServiceResponse<Service.INoteListResponseItem>,
+            noteDelete: Models.IServiceResponse<Service.INoteListResponseItem>,
+            file: Models.IServiceResponse<any>,
+            fileCreate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileListCreate: Models.IServiceResponse<Models.IUploadedFileListData>,
+            fileInfo: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileUpdate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileDelete: Models.IServiceResponse<Service.IFileInfoResponse>,
         }
 
         interface ILibraryState {
-            library: Models.IServiceResponse<Models.ILibraryResponse | null>,
+            inputLibraryRow: Models.ILibraryOnChangeData | null,
+            libraryTotalData: Models.ILibraryTotalData | null,
+            libraryList: Models.IServiceResponse<Service.ILibraryListResponse>,
+            bookCreate: Models.IServiceResponse<Service.ILibraryListResponseItem>,
+            bookItem: Models.IServiceResponse<Service.ILibraryListResponseItem>,
+            bookUpdate: Models.IServiceResponse<Service.ILibraryListResponseItem>,
+            bookDelete: Models.IServiceResponse<Service.ILibraryListResponseItem>,
+            bookMarkRead: Models.IServiceResponse<Service.IDetail>,
         }
 
         interface IGoalState {
-            goal: Models.IServiceResponse<Models.IGoalResponse | null>,
+            inputNewGoalRow: Models.IGoalOnChangeNewRowData | null,
+            inputFileListForUpload: Models.IFileListForUpload | null,
+            inputUploadedFileList: Models.IUploadedFileListData | null,
+            inputGoalRow: Models.IGoalOnChangeData | null,
+            goalTotalData: Models.IGoalTotalData | null,
+            goalList: Models.IServiceResponse<Service.IGoalListResponse>,
+            goalCreate: Models.IServiceResponse<Service.IGoalListResponseItem>,
+            goalItem: Models.IServiceResponse<Service.IGoalListResponseItem>,
+            goalUpdate: Models.IServiceResponse<Service.IGoalListResponseItem>,
+            goalDelete: Models.IServiceResponse<Service.IGoalListResponseItem>,
+            file: Models.IServiceResponse<any>,
+            fileCreate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileListCreate: Models.IServiceResponse<Models.IUploadedFileListData>,
+            fileInfo: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileUpdate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileDelete: Models.IServiceResponse<Service.IFileInfoResponse>,
         }
 
         interface IWatchState {
-            watch: Models.IServiceResponse<Models.IWatchResponse | null>,
+            inputNewWatchRow: Models.IWatchOnChangeNewRowData | null,
+            inputFileListForUpload: Models.IFileListForUpload | null,
+            inputUploadedFileList: Models.IUploadedFileListData | null,
+            inputWatchRow: Models.IWatchOnChangeData | null,
+            watchTotalData: Models.IWatchTotalData | null,
+            watchList: Models.IServiceResponse<Service.IWatchListResponse>,
+            watchCreate: Models.IServiceResponse<Service.IWatchListResponseItem>,
+            watchItem: Models.IServiceResponse<Service.IWatchListResponseItem>,
+            watchUpdate: Models.IServiceResponse<Service.IWatchListResponseItem>,
+            watchDelete: Models.IServiceResponse<Service.IWatchListResponseItem>,
+            file: Models.IServiceResponse<any>,
+            fileCreate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileListCreate: Models.IServiceResponse<Models.IUploadedFileListData>,
+            fileInfo: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileUpdate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileDelete: Models.IServiceResponse<Service.IFileInfoResponse>,
         }
 
         interface IBillState {
-            bill: Models.IServiceResponse<Models.IBillResponse | null>,
+            inputNewPositionRow: Models.IPositionOnChangeNewRowData | null,
+            inputFileListForUpload: Models.IFileListForUpload | null,
+            inputUploadedFileList: Models.IUploadedFileListData | null,
+            inputPositionRow: Models.IPositionOnChangeData | null,
+
+            inputNewExchangeRow: Models.IExchangeOnChangeNewRowData | null,
+            inputExchangeRow: Models.IExchangeOnChangeData | null,
+
+            positionTotalData: Models.IPositionTotalData | null,
+            exchangeTotalData: Models.IExchangeTotalData | null,
+
+            exchangeCreate: Models.IServiceResponse<Service.IExchangeResponse>,
+            exchangeItem: Models.IServiceResponse<Service.IExchangeResponse>,
+            exchangeUpdate: Models.IServiceResponse<Service.IExchangeResponse>,
+            exchangeDelete: Models.IServiceResponse<Service.IExchangeResponse>,
+
+            positionList: Models.IServiceResponse<Service.IPositionListResponse>,
+            positionCreate: Models.IServiceResponse<Service.IPositionListResponseItem>,
+            positionItem: Models.IServiceResponse<Service.IPositionListResponseItem>,
+            positionUpdate: Models.IServiceResponse<Service.IPositionListResponseItem>,
+            positionDelete: Models.IServiceResponse<Service.IPositionListResponseItem>,
+
+            file: Models.IServiceResponse<any>,
+            fileCreate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileListCreate: Models.IServiceResponse<Models.IUploadedFileListData>,
+            fileInfo: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileUpdate: Models.IServiceResponse<Service.IFileInfoResponse>,
+            fileDelete: Models.IServiceResponse<Service.IFileInfoResponse>,
+
+            billList: Service.IBillItemResponse[] | null,
+
+            inputModalExchange: string | null,
+            inputModal: boolean,
+            inputEmptyExchangeList: Models.IExchangeTotalDataItem[] | null,
         }
 
         interface IBillArchiveState {
-            inputArchiveBillId: string,
+            inputArchiveBillId: string | null,
             inputModalDeleteBill: boolean,
-            bill: Models.IServiceResponse<Models.IBillResponse | null>,
+
+            inputModalExchange: Service.IArchiveExchangeResponseItem[] | null,
+            inputArchiveBill: Models.IArchiveRequestData | null,
+
+            archiveList: Models.IServiceResponse<Service.IArchiveListResponse>,
+            archiveCreate: Models.IServiceResponse<Service.IArchiveResponse>,
+            archiveItem: Models.IServiceResponse<Service.IArchiveResponse>,
+            archiveDelete: Models.IServiceResponse<Service.IArchiveResponse>,
         }
 
         interface IStatisticState {
-            test: string
+            inputMode: Enums.StatisticModeType,
             inputDatePeriodSelect: boolean,
             inputStartDate: Date | null,
             inputEndDate: Date | null,
+            inputTicker: string | null,
+            ticker: Models.IServiceResponse<Service.ITickerResponseItem[]>,
+            statisticSummary: Models.IServiceResponse<Service.IStatisticSummaryResponse>,
+            statisticProfit: Models.IServiceResponse<Service.IStatisticProfitResponse>,
+            statisticLongShort: Models.IServiceResponse<Service.IStatisticLongShortResponse>,
+            inputDiagramDataList: Models.IDiagramData[] | null,
         }
 
         interface ISettingsState {
@@ -68,7 +179,7 @@ declare module 'trader-diary-app' {
             inputEndArchiveDate: Date | null,
             inputCentFix: Enums.CentFixType,
 
-            billList: Models.IMainBillItem[] | null,
+            billList: Models.IServiceResponse<Service.IBillListResponse>,
         }
 
         interface IRootState {
@@ -135,6 +246,9 @@ declare module 'trader-diary-app' {
 
     export const List: React.FunctionComponent<Models.IListProps>
     export type List = React.FunctionComponent<Models.IListProps>
+
+    export const ListStatistic: React.FunctionComponent<Models.IListStatisticProps>
+    export type ListStatistic = React.FunctionComponent<Models.IListStatisticProps>
 
     export const Loader: React.FunctionComponent<Models.ILoaderProps>
     export type Loader = React.FunctionComponent<Models.ILoaderProps>

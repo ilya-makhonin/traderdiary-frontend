@@ -31,19 +31,20 @@ const Styles = createUseStyles({
         fontSize: 18,
         letterSpacing: -0.64,
         maxWidth: 152,
+        width: '100%',
         height: 50,
         background: 'transparent',
         border: '1px solid transparent',
         borderRadius: 4,
         outline: 'none',
         boxSizing: 'border-box',
-        padding: '9px 0 9px 12px',
+        padding: '9px 0 9px 0',
         margin: 0,
         caretColor: 'transparent',
         cursor: 'pointer',
 
-        '&:focus': {
-            border: `1px solid rgba(0, 66, 105, 0.28)`,
+        '&::placeholder': {
+            color: ColorsPlatform.getColorsByType('RegentGray'),
         },
     },
 

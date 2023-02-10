@@ -13,15 +13,28 @@ interface IStateProps extends State.IMainState {
 }
 
 export interface IDispatchProps {
-    callGetMain: ModelsMain.ICallGetMain,
     performInputMainGoal: ModelsMain.IPerformInputMainGoal,
     performInputMainImage: ModelsMain.IPerformInputMainImage,
     performInputNewBillName: ModelsMain.IPerformInputNewBillName,
+    performInputBillNameEdit: ModelsMain.IPerformInputBillNameEdit,
     performSignOut: ModelsAuthorization.PerformSignOut,
     performInputMainGoalEditOn: ModelsMain.IPerformInputMainGoalEditOn,
     performInputMainGoalEditOff: ModelsMain.IPerformInputMainGoalEditOff,
     performInputNewBillOn: ModelsMain.IPerformInputNewBillOn,
     performInputNewBillOff: ModelsMain.IPerformInputNewBillOff,
+    performInputBillDelete: ModelsMain.IPerformInputBillDelete,
+    callGetPrimaryTarget: ModelsMain.ICallGetPrimaryTarget,
+    callPostPrimaryTargetCreate: ModelsMain.ICallPostPrimaryTargetCreate,
+    callGetBillList: ModelsMain.ICallGetBillList,
+    callPostBillCreate: ModelsMain.ICallPostBillCreate,
+    callGetBillItem: ModelsMain.ICallGetBillItem,
+    callPutBillUpdate: ModelsMain.ICallPutBillUpdate,
+    callDeleteBillDelete: ModelsMain.ICallDeleteBillDelete,
+    callGetFile: ModelsMain.ICallGetFile,
+    callPostFileUpload: ModelsMain.ICallPostFileUpload,
+    callGetFileInfo: ModelsMain.ICallGetFileInfo,
+    callPutFileUpdate: ModelsMain.ICallPutFileUpdate,
+    callDeleteFileDelete: ModelsMain.ICallDeleteFileDelete,
     performContainerInit: ModelsMain.IPerformContainerInit,
 }
 
@@ -37,9 +50,22 @@ export const mapStateToProps = (state: State.IRootState): IStateProps => {
         inputMainGoal: mainState.inputMainGoal,
         inputMainImage: mainState.inputMainImage,
         inputNewBillName: mainState.inputNewBillName,
+        inputBillNameEdit: mainState.inputBillNameEdit,
         inputMainGoalEdit: mainState.inputMainGoalEdit,
         inputNewBill: mainState.inputNewBill,
-        main: mainState.main,
+        inputBillDelete: mainState.inputBillDelete,
+        primaryTarget: mainState.primaryTarget,
+        primaryTargetCreate: mainState.primaryTargetCreate,
+        billList: mainState.billList,
+        billCreate: mainState.billCreate,
+        billItem: mainState.billItem,
+        billUpdate: mainState.billUpdate,
+        billDelete: mainState.billDelete,
+        file: mainState.file,
+        fileCreate: mainState.fileCreate,
+        fileInfo: mainState.fileInfo,
+        fileUpdate: mainState.fileUpdate,
+        fileDelete: mainState.fileDelete,
         /** Main own state - END */
         test: '',
     }
@@ -47,17 +73,17 @@ export const mapStateToProps = (state: State.IRootState): IStateProps => {
 
 export const mapDispatchToProps = (dispatch: CallableFunction): IDispatchProps => {
     return {
-        callGetMain: (): void => {
-            dispatch(ThunkMain.callGetMain())
-        },
-        performInputMainGoal: (goal: string): void => {
+        performInputMainGoal: (goal: string | null): void => {
             dispatch(ThunkMain.performInputMainGoal(goal))
         },
-        performInputMainImage: (image: File | string): void => {
+        performInputMainImage: (image: File | null): void => {
             dispatch(ThunkMain.performInputMainImage(image))
         },
         performInputNewBillName: (newBill: string): void => {
             dispatch(ThunkMain.performInputNewBillName(newBill))
+        },
+        performInputBillNameEdit: (billName: Models.IBillNameEdit): void => {
+            dispatch(ThunkMain.performInputBillNameEdit(billName))
         },
         performSignOut: (): void => {
             dispatch(ThunkAuthorization.performSignOut())
@@ -73,6 +99,45 @@ export const mapDispatchToProps = (dispatch: CallableFunction): IDispatchProps =
         },
         performInputNewBillOff: (): void => {
             dispatch(ThunkMain.performInputNewBillOff())
+        },
+        performInputBillDelete: (inputBillDelete: string | null): void => {
+            dispatch(ThunkMain.performInputBillDelete(inputBillDelete))
+        },
+        callGetPrimaryTarget: (): void => {
+            dispatch(ThunkMain.callGetPrimaryTarget())
+        },
+        callPostPrimaryTargetCreate: (): void => {
+            dispatch(ThunkMain.callPostPrimaryTargetCreate())
+        },
+        callGetBillList: (): void => {
+            dispatch(ThunkMain.callGetBillList())
+        },
+        callPostBillCreate: (): void => {
+            dispatch(ThunkMain.callPostBillCreate())
+        },
+        callGetBillItem: (): void => {
+            dispatch(ThunkMain.callGetBillItem())
+        },
+        callPutBillUpdate: (): void => {
+            dispatch(ThunkMain.callPutBillUpdate())
+        },
+        callDeleteBillDelete: (): void => {
+            dispatch(ThunkMain.callDeleteBillDelete())
+        },
+        callGetFile: (): void => {
+            dispatch(ThunkMain.callGetFile())
+        },
+        callPostFileUpload: (): void => {
+            dispatch(ThunkMain.callPostFileUpload())
+        },
+        callGetFileInfo: (): void => {
+            dispatch(ThunkMain.callGetFileInfo())
+        },
+        callPutFileUpdate: (): void => {
+            dispatch(ThunkMain.callPutFileUpdate())
+        },
+        callDeleteFileDelete: (): void => {
+            dispatch(ThunkMain.callDeleteFileDelete())
         },
         performContainerInit: (): void => {
             dispatch(ThunkMain.performContainerInit())

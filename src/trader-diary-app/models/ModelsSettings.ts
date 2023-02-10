@@ -21,16 +21,16 @@ export const initialState = {
             inputEndArchiveDate: null,
             inputCentFix: 'Two',
 
-            billList: null,
+            billList: defaultValues.ServiceStatus,
             /* END - Reducer Settings default state values for additional fields. */
         }
     }
 }
 
 export type IPerformInputBrokerCommission = (commission: string) => void
-export type IPerformInputArchiveBill = (bill: string) => void
-export type IPerformInputArchiveStartDate = (startDate: Date) => void
-export type IPerformInputArchiveEndDate = (endDate: Date) => void
+export type IPerformInputArchiveBill = (bill: string | null) => void
+export type IPerformInputArchiveStartDate = (startDate: Date | null) => void
+export type IPerformInputArchiveEndDate = (endDate: Date | null) => void
 export type IPerformArchive = () => void
 export type IPerformInputCentFix = (centFixType: Enums.CentFixType) => void
 export type IPerformContainerInit = () => void

@@ -41,20 +41,14 @@ const Content = (props: IProps) => {
             <div className={'NoteTableContainer'}>
                 <Note
                     type={'Default'}
-                    dataList={props.note.data ? props.note.data.data : []}
-                    onChange={(newData: Type.NewRowData) => props.performInputNewRow(newData)}
-                    isDataLoading={props.note.phase === 'InProgress'}
-                    getNewData={() => {
-                        if (
-                            Config.getIsDevelopmentMode() &&
-                            props.note.data &&
-                            props.note.data.data.length > 100
-                        ) {
-                            return
-                        }
-
-                        props.callGetNote()
-                    }}
+                    dataList={props.noteTotalData ? props.noteTotalData.data : []}
+                    isDataLoading={props.noteList.phase === 'InProgress'}
+                    onChange={(newData: Type.NewRowData) => props.performInputNoteRow(newData)}
+                    onNewRowChange={(data: Type.NewNewRowData) => props.performInputNewNoteRow(data)}
+                    onFileLoad={(rowId: string, fileList: File[]) => null}
+                    onGetFile={(fileId: string) => props.callGetFile(fileId)}
+                    onFileDelete={(rowId: string, fileId: string) => props.callDeleteFileDelete(rowId, fileId)}
+                    getNewData={() => props.callGetNoteList()}
                 />
             </div>
         </div>
@@ -66,7 +60,9 @@ class ContainerNote extends React.PureComponent<IProps> {
     isDev: boolean = Config.getIsDevelopmentMode()
 
     componentDidMount() {
-        this.props.performContainerInit()
+        if (this.props.noteList.phase === 'Never') {
+            this.props.performContainerInit()
+        }
 
         GlobalUtil.logger.log(this.isDev, this.props.containerName + ' componentDidMount')
     }

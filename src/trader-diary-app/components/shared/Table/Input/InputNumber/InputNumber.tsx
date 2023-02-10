@@ -1,35 +1,32 @@
 import React from 'react'
 
-import { InputProps } from '../type'
+import { InputNumberProps } from '../../type'
 
-import InputStyles from './InputStyles'
+import InputStyles from './InputNumberStyles'
 
-const renderDefault = (props: InputProps): React.ReactElement<InputProps> => {
+const renderDefault = (props: InputNumberProps): React.ReactElement<InputNumberProps> => {
     const classes = InputStyles()
     const ref = React.useRef<HTMLInputElement | null>(null)
 
     React.useEffect(() => {
-        const current = ref.current
-
-        if (current) {
-            current.addEventListener('keyup', (event: KeyboardEvent) => {
-                if (event.keyCode === 13) {
-                    current.blur()
-                }
-            })
+        if (ref.current && props.isFocus) {
+            ref.current.focus()
         }
-    }, [props.type])
+    })
 
     return (
         <label className={classes.default}>
             <input
                 ref={ref}
                 className={classes.defaultInput}
-                type={'text'}
+                type={'number'}
                 value={props.value}
                 placeholder={props.placeholder}
+                maxLength={props.maxLength}
                 onChange={
-                    (event: React.ChangeEvent<HTMLInputElement>): void => props.onChange(event.target.value)
+                    (event: React.ChangeEvent<HTMLInputElement>): void => props.onChange(
+                        event.target.value.replace(/\,/g, '.')
+                    )
                 }
                 onFocus={
                     (event: React.FocusEvent<HTMLInputElement>): void => props.onFocus(event)
@@ -37,12 +34,17 @@ const renderDefault = (props: InputProps): React.ReactElement<InputProps> => {
                 onBlur={
                     (event: React.FocusEvent<HTMLInputElement>): void => props.onBlur(event)
                 }
+                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                    if (event.key === 'Enter' && ref.current) {
+                        ref.current.blur()
+                    }
+                }}
             />
         </label>
     )
 }
 
-export const Input: React.FunctionComponent<InputProps> = (props: InputProps): React.ReactElement<InputProps> => {
+export const InputNumber: React.FunctionComponent<InputNumberProps> = (props: InputNumberProps): React.ReactElement<InputNumberProps> => {
     switch (props.type) {
         case 'Default':
             return renderDefault(props)

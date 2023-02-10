@@ -2,6 +2,8 @@ import React from 'react'
 import moment from 'moment'
 
 import {
+    Button,
+    Icon,
     Modal,
     Text,
     TextEditor,
@@ -9,28 +11,38 @@ import {
 
 import { Models } from 'trader-diary-models'
 
+import { TextArea } from '../Input/TextArea/TextArea'
+import { InputString } from '../Input/InputString/InputString'
+
 import {
     NoteRowProps,
     EmptyNoteRowProps,
+    FileItem,
 } from '../type'
 
 import { NoteRowStyles } from './NoteStyles'
 
 interface IState {
     isOpenEditor: boolean,
+    title: string,
+    comment: string,
+    fileList: FileItem[] | null,
 }
 
-interface IEmptyRowState extends IState {
-    text: string,
-    placeholder: string,
+interface INewRowState {
+    isOpenEditor: boolean,
+    title: string,
+    comment: string,
+    fileList: File[] | null,
 }
 
 export const EmptyNoteRow: React.FunctionComponent<EmptyNoteRowProps> = (props: EmptyNoteRowProps) => {
-    const classes = NoteRowStyles({ isColor: props.isColor })
-    const [state, setState] = React.useState<IEmptyRowState>({
+    const classes = NoteRowStyles({ isColor: true })
+    const [state, setState] = React.useState<INewRowState>({
         isOpenEditor: false,
-        text: '',
-        placeholder: 'Ваша заметка',
+        title: '',
+        comment: '',
+        fileList: null
     })
 
     return (
@@ -54,31 +66,44 @@ export const EmptyNoteRow: React.FunctionComponent<EmptyNoteRowProps> = (props: 
                         whiteSpace={'PreWrap'}
                         weightType={'Regular'}
                         color={'RegentGray'}
-                    >{
-                        state.placeholder
-                    }</Text>
+                    >Ваша заметка</Text>
                 </div>
                 <Modal
                     type={'Dark'}
                     isVisible={state.isOpenEditor}
                     onClickLayout={() => setState({ ...state, isOpenEditor: false })}
                 >
-                    <div style={{ width: '50%', height: '50%' }}>
+                    <div style={{
+                        width: '50%',
+                        height: '50%',
+                        minHeight: 480,
+                        background: '#FFFFFF',
+                        paddingLeft: 20,
+                        paddingRight: 20,
+                    }}>
                         <TextEditor
                             type={'Default'}
-                            html={'<p>kjhkjhlkjh <span class="#B80000" style="color:#B80000">jkjlkjl</span>;<span class="#004DCF" style="color:#004DCF">kj</span> <span class="#B80000" style="color:#B80000">jhsjhvsdkv</span> <span class="#008B02" style="color:#008B02">jhgsdjvsdlivh</span> <span class="#DB3E00" style="color:#DB3E00">hvkjsdhvskdjh <span class="#000000" style="color:#000000">vdbafbbasbfs</span></span></p>'}
-                            onClickSave={(value: Models.ITextEditorExportData) => {
-                                setState({ ...state, isOpenEditor: false })
+                            title={state.title}
+                            data={state.comment}
+                            panelOptionList={null}
+                            onClose={() => setState({ ...state, isOpenEditor: false })}
+                            onSave={(data: Models.ITextEditorExportData) => {
+                                if (data.title && data.text) {
+                                    props.onChange({
+                                        title: data.title,
+                                        comment: data.text,
+                                        fileList: state.fileList ? state.fileList : [],
+                                    })
 
-                                props.onChange({
-                                    id: '',
-                                    date: new Date(),
-                                    text: state.text,
-                                    fileList: [],
-                                    isNewRow: true,
-                                })
+                                    setState({
+                                        ...state,
+                                        title: '',
+                                        comment: '',
+                                        fileList: null,
+                                        isOpenEditor: false,
+                                    })
+                                }
                             }}
-                            onClickClose={() => setState({ ...state, isOpenEditor: false })}
                         />
                     </div>
                 </Modal>
@@ -91,7 +116,23 @@ export const NoteRow: React.FunctionComponent<NoteRowProps> = (props: NoteRowPro
     const classes = NoteRowStyles({ isColor: props.isColor })
     const [state, setState] = React.useState<IState>({
         isOpenEditor: false,
+        title: props.title,
+        comment: props.comment,
+        fileList: props.fileList,
     })
+
+    React.useEffect(() => {
+        setState({
+            ...state,
+            title: props.title,
+            comment: props.comment,
+            fileList: props.fileList,
+        })
+    }, [
+        props.title,
+        props.comment,
+        props.fileList,
+    ])
 
     return (
         <div className={classes.rowContainer}>
@@ -107,7 +148,7 @@ export const NoteRow: React.FunctionComponent<NoteRowProps> = (props: NoteRowPro
                 }</Text>
             </div>
             <div className={classes.noteCell}>
-                <div onClick={() => setState({ isOpenEditor: true })}>
+                <div onClick={() => setState({ ...state, isOpenEditor: true })}>
                     <Text
                         type={'Roboto'}
                         sizeType={'SubTitle'}
@@ -115,34 +156,76 @@ export const NoteRow: React.FunctionComponent<NoteRowProps> = (props: NoteRowPro
                         weightType={'Regular'}
                         color={'Black'}
                     >{
-                        props.noteText
+                        state.title
                     }</Text>
                 </div>
                 <Modal
                     type={'Dark'}
                     isVisible={state.isOpenEditor}
-                    onClickLayout={() => setState({ isOpenEditor: false })}
+                    onClickLayout={() => setState({ ...state, isOpenEditor: false })}
                 >
-                    <div style={{ width: '50%', height: '50%' }}>
+                    <div style={{
+                        width: '50%',
+                        height: '50%',
+                        minHeight: 480,
+                        background: '#FFFFFF',
+                        paddingLeft: 20,
+                        paddingRight: 20,
+                    }}>
                         <TextEditor
                             type={'Default'}
-                            title={props.noteText}
-                            html={props.noteText}
-                            onClickSave={(value: Models.ITextEditorExportData) => {
-                                setState({ ...state, isOpenEditor: false })
-
-                                props.onChange({
-                                    id: props.id,
-                                    date: new Date(),
-                                    text: props.noteText,
-                                    fileList: [],
-                                    isNewRow: false,
+                            title={state.title}
+                            data={state.comment}
+                            panelOptionList={null}
+                            onClose={() => setState({ ...state, isOpenEditor: false })}
+                            onSave={(data: Models.ITextEditorExportData) => {
+                                setState({
+                                    ...state,
+                                    title: data.title,
+                                    comment: data.text,
+                                    isOpenEditor: false,
                                 })
+
+                                if (data.title && data.text) {
+                                    props.onChange({
+                                        id: props.id,
+                                        date: new Date(),
+                                        title: data.title,
+                                        comment: data.text,
+                                        fileList: state.fileList ? state.fileList.filter((item: FileItem) => {
+                                            return item.id.length > 0
+                                        }) : [],
+                                        isNewRow: false,
+                                        isDeleteRow: false,
+                                    })
+                                }
                             }}
-                            onClickClose={() => setState({ ...state, isOpenEditor: false })}
                         />
                     </div>
                 </Modal>
+            </div>
+            <div className={classes.closeCell}>
+                <Button
+                    type={'Icon'}
+                    isEnabled={true}
+                    isLoading={false}
+                    onClick={() => {
+                        props.onChange({
+                            id: props.id,
+                            date: new Date(),
+                            title: '',
+                            comment: '',
+                            fileList: [],
+                            isNewRow: false,
+                            isDeleteRow: true,
+                        })
+                    }}
+                >
+                    <Icon
+                        type={'Close'}
+                        size={'Small'}
+                    />
+                </Button>
             </div>
         </div>
     )

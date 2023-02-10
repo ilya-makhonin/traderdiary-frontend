@@ -37,9 +37,9 @@ const renderHeader = (props: GoalProps): React.ReactElement => {
             <div className={classes.headerStartDate}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                 >
                     Дата постановки
@@ -48,9 +48,9 @@ const renderHeader = (props: GoalProps): React.ReactElement => {
             <div className={classes.headerGoal}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                     align={'Center'}
                 >
@@ -60,9 +60,9 @@ const renderHeader = (props: GoalProps): React.ReactElement => {
             <div className={classes.headerComment}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                     align={'Center'}
                 >
@@ -72,11 +72,10 @@ const renderHeader = (props: GoalProps): React.ReactElement => {
             <div className={classes.headerFinishDate}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
-                    align={'Center'}
                 >
                     Предполагаемая дата выполнения
                 </Text>
@@ -84,9 +83,9 @@ const renderHeader = (props: GoalProps): React.ReactElement => {
             <div className={classes.headerOtherComment}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                     align={'Center'}
                 >
@@ -119,22 +118,25 @@ export const Goal: React.FunctionComponent<GoalProps> = (props: GoalProps): Reac
 
                 }}
             >
-                <EmptyGoalRow
-                    isColor={true}
-                    onChange={props.onChange}
-                />
+                <EmptyGoalRow onChange={props.onNewRowChange} />
                 {
                     props.dataList.map((value: GoalDataItem, index: number) => {
                         return (
                             <GoalRow
-                                date={value.date}
-                                goalText={value.goalText}
+                                id={value.id}
+                                startDate={value.startDate}
+                                title={value.title}
+                                text={value.text}
+                                endDate={value.endDate}
+                                commentTitle={value.commentTitle}
                                 comment={value.comment}
-                                finishDate={value.finishDate}
-                                otherComment={value.otherComment}
+                                fileInfoList={value.fileInfoList}
                                 isColor={index % 2 !== 0}
                                 key={`${value.id}`}
                                 onChange={props.onChange}
+                                onGetFile={props.onGetFile}
+                                onFileLoad={props.onFileLoad}
+                                onFileDelete={props.onFileDelete}
                             />
                         )
                     })

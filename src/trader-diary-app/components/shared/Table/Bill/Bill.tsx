@@ -1,14 +1,35 @@
 import React from 'react'
 
-import { Text } from 'trader-diary-app'
+import {
+    Loader,
+    Text,
+} from 'trader-diary-app'
 
-import { BillRow } from './BillRow'
+import {
+    BillRow,
+    EmptyBillRow,
+} from './BillRow'
 
-import { BillProps, BillDataItem } from '../type'
+import {
+    BillProps,
+    BillDataItem,
+} from '../type'
 
 import { BillStyles } from './BillStyles'
 
-const renderHeader = (): React.ReactElement => {
+const renderLoader = (props: BillProps) => {
+    return (
+        <Loader
+            type={'Default'}
+            colorType={'Dark'}
+            backgroundColor={'Nevada'}
+            isAbsolute={true}
+            isVisible={props.isDataLoading}
+        />
+    )
+}
+
+const renderHeader = (props: BillProps): React.ReactElement => {
     const classes = BillStyles()
 
     return (
@@ -31,7 +52,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Тикер
                 </Text>
@@ -43,7 +64,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Кол-во
                 </Text>
@@ -55,7 +76,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Цена покупки
                 </Text>
@@ -67,7 +88,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Валюта
                 </Text>
@@ -90,9 +111,9 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
-                    Плечо/налог
+                    Расходы
                 </Text>
             </div>
             <div className={classes.headerSmallCell}>
@@ -102,7 +123,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Дата продажи
                 </Text>
@@ -114,7 +135,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Кол-во
                 </Text>
@@ -126,7 +147,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Цена продажи
                 </Text>
@@ -149,7 +170,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Шорт
                 </Text>
@@ -161,7 +182,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Результат
                 </Text>
@@ -173,7 +194,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     %
                 </Text>
@@ -185,7 +206,7 @@ const renderHeader = (): React.ReactElement => {
                     whiteSpace={'Normal'}
                     weightType={'Regular'}
                     color={'White'}
-                    align={'Center'}
+                    align={'Left'}
                 >
                     Комментарии
                 </Text>
@@ -199,28 +220,66 @@ export const Bill: React.FunctionComponent<BillProps> = (props: BillProps): Reac
 
     return (
         <div className={classes.container}>
-            { renderHeader() }
-            {
-                props.dataList.map((value: BillDataItem, index: number) => {
-                    return (
-                        <BillRow
-                            tiker={value.tiker}
-                            dateBuy={value.dateBuy}
-                            countBuy={value.countBuy}
-                            costBuy={value.costBuy}
-                            currency={value.currency}
-                            tax={value.tax}
-                            dateSell={value.dateSell}
-                            countSell={value.countSell}
-                            costSell={value.costSell}
-                            isShort={value.isShort}
-                            comment={value.comment}
-                            isColor={index % 2 !== 0}
-                            key={`${value.id}`}
-                        />
-                    )
-                })
-            }
+            { renderLoader(props) }
+            { renderHeader(props) }
+            <div
+                className={classes.bodyContainer}
+                onScroll={(event: React.UIEvent<HTMLDivElement, UIEvent>) => {
+                    const scrollTop = event.currentTarget.scrollTop
+                    const scrollHeight = event.currentTarget.scrollHeight
+                    const elementHeight = event.currentTarget.getBoundingClientRect().height
+
+                    if (Math.floor(scrollHeight - elementHeight) === Math.floor(scrollTop)) {
+                        if (!props.isDataLoading) {
+                            props.getNewData()
+                        }
+                    }
+
+                }}
+            >
+                <EmptyBillRow
+                    centFix={props.centFix}
+                    onChange={props.onNewRowChange}
+                />
+                {
+                    props.dataList.map((value: BillDataItem, index: number) => {
+                        return (
+                            <BillRow
+                                id={value.id}
+                                isColor={index % 2 !== 0}
+                                date={value.date}
+                                ticker={value.ticker}
+                                currency={value.currency}
+                                isShort={value.isShort}
+                                leverage={value.leverage}
+                                comment={value.comment}
+                                commentTitle={value.commentTitle}
+                                inDate={value.inDate}
+                                outDate={value.outDate}
+                                result={value.result}
+                                percent={value.percent}
+                                amount={value.amount}
+                                inAmount={value.inAmount}
+                                outAmount={value.outAmount}
+                                inPrice={value.inPrice}
+                                outPrice={value.outPrice}
+                                inSum={value.inSum}
+                                outSum={value.outSum}
+                                fee={value.fee}
+                                fileList={value.fileInfoList}
+                                exchangeList={value.exchangeList}
+                                centFix={props.centFix}
+                                onChange={props.onChange}
+                                onModalExchange={props.onModalExchange}
+                                onFileLoad={props.onFileLoad}
+                                onGetFile={props.onGetFile}
+                                onFileDelete={props.onFileDelete}
+                                key={`${value.id}`}
+                            />
+                        )
+                    })
+                }
+            </div>
         </div>
     )
 }

@@ -26,20 +26,20 @@ export const LibraryRowStyles = createUseStyles({
     },
 
     rowLeftPart: {
-        width: 'calc(100% - 87px)',
+        width: 'calc(100% - 115px)',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
     },
 
     bookCell: {
-        width: '40%',
+        width: '50%',
         cursor: 'pointer',
         paddingLeft: -6,
     },
 
     authorCell: {
-        width: '60%',
+        width: '50%',
         cursor: 'pointer',
     },
 
@@ -48,6 +48,12 @@ export const LibraryRowStyles = createUseStyles({
         display: 'flex',
         justifyContent: 'center',
     },
+
+    closeCell: {
+        width: 28,
+        display: 'flex',
+        justifyContent: 'center',
+    }
     /** Base styles -END */
 })
 
@@ -55,6 +61,8 @@ export const LibraryStyles = createUseStyles({
     /** Base styles -START */
     container: {
         width: '100%',
+        height: 'calc(100vh - 297px)',
+        position: 'relative',
     },
 
     headerContainer: {
@@ -70,14 +78,14 @@ export const LibraryStyles = createUseStyles({
     },
 
     headerLeftPart: {
-        width: 'calc(100% - 87px)',
+        width: 'calc(100% - 115px)',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
     },
 
     headerBook: {
-        width: '40%',
+        width: '50%',
     },
 
     headerAuthor: {
@@ -85,7 +93,12 @@ export const LibraryStyles = createUseStyles({
     },
 
     headerRead: {
-        width: 87,
+        width: 115,
+    },
+
+    bodyContainer: {
+        height: 'calc(100% - 105px)',
+        overflow: 'auto',
     },
     /** Base styles -END */
 })

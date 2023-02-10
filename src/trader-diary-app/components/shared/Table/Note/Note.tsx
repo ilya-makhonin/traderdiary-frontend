@@ -31,9 +31,9 @@ const renderHeader = (props: NoteProps): React.ReactElement => {
             <div className={classes.headerDate}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                     align={'Center'}
                 >
@@ -44,9 +44,9 @@ const renderHeader = (props: NoteProps): React.ReactElement => {
             <div className={classes.headerTitle}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                     align={'Center'}
                 >
@@ -80,20 +80,22 @@ export const Note: React.FunctionComponent<NoteProps> = (props: NoteProps): Reac
 
                 }}
             >
-                <EmptyNoteRow
-                    isColor={true}
-                    onChange={props.onChange}
-                />
+                <EmptyNoteRow onChange={props.onNewRowChange} />
                 {
                     props.dataList.map((value: NoteDataItem, index: number) => {
                         return (
                             <NoteRow
                                 id={value.id}
                                 date={value.date}
-                                noteText={value.noteText}
+                                title={value.title}
+                                comment={value.comment}
+                                fileList={value.fileInfoList}
                                 isColor={index % 2 !== 0}
                                 key={`${value.id}-${index}`}
                                 onChange={props.onChange}
+                                onFileLoad={props.onFileLoad}
+                                onGetFile={props.onGetFile}
+                                onFileDelete={props.onFileDelete}
                             />
                         )
                     })

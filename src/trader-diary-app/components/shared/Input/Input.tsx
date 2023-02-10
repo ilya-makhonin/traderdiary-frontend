@@ -44,6 +44,11 @@ const renderDefault = (props: Models.IInputProps): React.ReactElement<Models.IIn
                 onBlur={
                     (event: React.FocusEvent<HTMLInputElement>): void => props.onBlur && props.onBlur(event)
                 }
+                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                    if (event.key === 'Enter' && props.onClickEnter) {
+                        props.onClickEnter()
+                    }
+                }}
             />
             {
                 props.isError
@@ -73,6 +78,11 @@ const renderMainGoal = (props: Models.IInputProps): React.ReactElement<Models.II
                 onBlur={
                     (event: React.FocusEvent<HTMLInputElement>): void => props.onBlur && props.onBlur(event)
                 }
+                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                    if (event.key === 'Enter' && props.onClickEnter) {
+                        props.onClickEnter()
+                    }
+                }}
             />
             {
                 props.isError
@@ -127,6 +137,11 @@ const renderLogin = (props: Models.IInputProps): React.ReactElement<Models.IInpu
                         }
                     }
                 }
+                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                    if (event.key === 'Enter' && props.onClickEnter) {
+                        props.onClickEnter()
+                    }
+                }}
             />
             {
                 props.isError
@@ -169,6 +184,11 @@ const renderPassword = (props: Models.IInputProps): React.ReactElement<Models.II
                     onBlur={
                         (event: React.FocusEvent<HTMLInputElement>): void => props.onBlur && props.onBlur(event)
                     }
+                    onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                        if (event.key === 'Enter' && props.onClickEnter) {
+                            props.onClickEnter()
+                        }
+                    }}
                 />
                 <span
                     className={classes.passwordShowButton}
@@ -200,6 +220,11 @@ const renderTextArea = (props: Models.IInputProps): React.ReactElement<Models.II
                 }
                 onFocus={(event: React.FocusEvent<HTMLTextAreaElement>) => null}
                 onBlur={(event: React.FocusEvent<HTMLTextAreaElement>) => null}
+                onKeyDown={(event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+                    if (event.key === 'Enter' && props.onClickEnter) {
+                        props.onClickEnter()
+                    }
+                }}
             />
         </label>
     )
@@ -249,6 +274,11 @@ const renderPercent = (props: Models.IInputProps): React.ReactElement<Models.IIn
                         }
                     }
                 }
+                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                    if (event.key === 'Enter' && props.onClickEnter) {
+                        props.onClickEnter()
+                    }
+                }}
             />
             {
                 props.isError
@@ -278,6 +308,11 @@ const renderTextEditor = (props: Models.IInputProps): React.ReactElement<Models.
                 onBlur={
                     (event: React.FocusEvent<HTMLInputElement>): void => props.onBlur && props.onBlur(event)
                 }
+                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                    if (event.key === 'Enter' && props.onClickEnter) {
+                        props.onClickEnter()
+                    }
+                }}
             />
             {
                 props.isError

@@ -52,7 +52,7 @@ export const GoalRowStyles = createUseStyles({
     },
 
     cellFinishDate: {
-        width: '10%',
+        width: '15%',
         display: 'flex',
         alignItems: 'center',
         boxSizing: 'border-box',
@@ -62,7 +62,19 @@ export const GoalRowStyles = createUseStyles({
     },
 
     cellOtherComment: {
-        width: '30%',
+        width: '22%',
+        display: 'flex',
+        alignItems: 'center',
+        boxSizing: 'border-box',
+        cursor: 'pointer',
+        paddingLeft: 8,
+        paddingRight: 0,
+    },
+
+    closeCell: {
+        width: '3%',
+        display: 'flex',
+        alignItems: 'center',
         boxSizing: 'border-box',
         cursor: 'pointer',
         paddingLeft: 8,
@@ -122,7 +134,7 @@ export const GoalStyles = createUseStyles({
     },
 
     headerFinishDate: {
-        width: '10%',
+        width: '15%',
         height: '100%',
         display: 'flex',
         alignItems: 'center',
@@ -132,7 +144,7 @@ export const GoalStyles = createUseStyles({
     },
 
     headerOtherComment: {
-        width: '30%',
+        width: '25%',
         height: '100%',
         display: 'flex',
         justifyContent: 'center',

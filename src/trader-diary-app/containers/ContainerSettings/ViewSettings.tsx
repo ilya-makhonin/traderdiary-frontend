@@ -104,17 +104,21 @@ const renderSettings = (props: IProps) => {
     return (
         <div className={'SettingsInputContainer'}>
             <div className={'SettingsInputColumnTitle'}>
-                <div className={'SettingsInputTitle'}>
-                    <Text
-                        type={'Roboto'}
-                        sizeType={'H2'}
-                        weightType={'Regular'}
-                        whiteSpace={'Normal'}
-                        color={'Denim'}
-                    >
-                        Комиссия брокера за сделки
-                    </Text>
-                </div>
+                {
+                    /*
+                        <div className={'SettingsInputTitle'}>
+                            <Text
+                                type={'Roboto'}
+                                sizeType={'H2'}
+                                weightType={'Regular'}
+                                whiteSpace={'Normal'}
+                                color={'Denim'}
+                            >
+                                Комиссия брокера за сделки
+                            </Text>
+                        </div>
+                     */
+                }
 
                 <div className={'SettingsInputTitle'}>
                     <Text
@@ -142,23 +146,27 @@ const renderSettings = (props: IProps) => {
             </div>
 
             <div className={'SettingsInputColumnInput'}>
-                <div className={'SettingsInput'}>
-                    <Input
-                        type={'Percent'}
-                        value={props.inputBrokerCommission || ''}
-                        label={''}
-                        placeholder={''}
-                        onChange={(value: string) => props.performInputBrokerCommission(value)}
-                        isError={false}
-                        checkError={() => null}
-                    />
-                </div>
+                {
+                    /*
+                        <div className={'SettingsInput'}>
+                            <Input
+                                type={'Percent'}
+                                value={props.inputBrokerCommission || ''}
+                                label={''}
+                                placeholder={''}
+                                onChange={(value: string) => props.performInputBrokerCommission(value)}
+                                isError={false}
+                                checkError={() => null}
+                            />
+                        </div>
+                     */
+                }
 
                 <div className={'SettingsArchiveInput'}>
                     <Dropdown
                         type={'Default'}
-                        isEnabled={true}
-                        dataList={props.billList}
+                        isEnabled={props.billList.phase === 'Success'}
+                        dataList={props.billList.data ? props.billList.data.data : []}
                         selectedItem={props.inputArchiveBill}
                         onChange={(value: string) => props.performInputArchiveBill(value)}
                     />
@@ -174,9 +182,15 @@ const renderSettings = (props: IProps) => {
                     </div>
                     <Button
                         type={'UpperTitleWithCountur'}
-                        isEnabled={true}
+                        isEnabled={
+                            props.billList.phase === 'Success' &&
+                            props.billList.data !== null &&
+                            props.inputArchiveBill !== null &&
+                            props.inputStartArchiveDate !== null &&
+                            props.inputEndArchiveDate !== null
+                        }
                         isLoading={false}
-                        onClick={props.performArchive}
+                        onClick={() => props.performArchive()}
                     >
                         Архивировать
                     </Button>
