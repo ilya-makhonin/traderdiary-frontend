@@ -18,7 +18,7 @@ import {
 
 import { Models } from 'trader-diary-models'
 
-import { Watch } from '../../components/shared/Table'
+import { Watch, Type } from '../../components/shared/Table'
 
 import './ViewWatchStyles.css'
 
@@ -39,7 +39,17 @@ const Content = (props: IProps) => {
             <div className={'WatchTableContainer'}>
                 <Watch
                     type={'Default'}
-                    dataList={props.watch.data ? props.watch.data.data : []}
+                    dataList={props.watchTotalData ? props.watchTotalData.data : []}
+                    isDataLoading={props.watchList.phase === 'InProgress'}
+                    onChange={(data: Type.WatchRowData) => props.performInputWatchRow(data)}
+                    onFileLoad={(rowId: string, fileList: File[]) => props.performInputFileListForUpload({
+                        rowId: rowId,
+                        fileList: fileList,
+                    })}
+                    onGetFile={(fileId: string) => props.callGetFile(fileId)}
+                    onNewRowChange={(date: Type.WatchNewRowData) => props.performInputNewWatchRow(date)}
+                    onFileDelete={(rowId: string, fileId: string) => props.callDeleteFileDelete(rowId, fileId)}
+                    getNewData={() => props.callGetWatchList()}
                 />
             </div>
         </div>

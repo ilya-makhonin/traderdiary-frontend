@@ -10,19 +10,23 @@ import { connect } from 'react-redux'
 import {
 
     Diagram,
+    Dropdown,
     Icon,
-    List,
+    ListStatistic,
     Popover,
 
     StatisticDatePeriodComposite,
     TitleComposite,
 
+    ColorsPlatform,
     Config,
     GlobalUtil,
 
 } from 'trader-diary-app'
 
-import { Models } from 'trader-diary-models'
+import { getStatisticMenu } from '../../common/Util'
+
+import { Service } from 'trader-diary-service'
 
 import './ViewStatisticStyles.css'
 
@@ -34,39 +38,6 @@ import {
 } from './StatisticConnection'
 
 const Content = (props: IProps) => {
-    const dataList: Models.ILinkItem[] = [
-        {
-            title: 'Главные показатели',
-            path: '',
-            onClick: () => null,
-        },
-        {
-            title: 'Пополнение/Снятие',
-            path: '',
-            onClick: () => null,
-        },
-        {
-            title: 'Оборот',
-            path: '',
-            onClick: () => null,
-        },
-        {
-            title: 'Статистика по акции',
-            path: '',
-            onClick: () => null,
-        },
-        {
-            title: 'Лонг/Шорт',
-            path: '',
-            onClick: () => null,
-        },
-        {
-            title: 'Дополнительные расходы ',
-            path: '',
-            onClick: () => null,
-        },
-    ]
-
     return (
         <div className={'StatisticContainer'}>
             <TitleComposite
@@ -99,7 +70,7 @@ const Content = (props: IProps) => {
                                 endDate={props.inputEndDate}
                                 onChangeStartDate={(newDate: Date) => props.performInputStartDate(newDate)}
                                 onChangeEndDate={(newDate: Date) => props.performInputEndDate(newDate)}
-                                onClickConfirm={() => null}
+                                onClickConfirm={() => props.performInputDate()}
                                 onClickClose={() => props.performInputDatePeriodSelectOff()}
                             />
                         </Popover>
@@ -108,38 +79,45 @@ const Content = (props: IProps) => {
             />
             <div className={'StatisticContentContainer'}>
                 <div className={'StatisticContentOptionList'}>
-                    <List
-                        type={'StatisticList'}
-                        dataList={dataList}
+                    <ListStatistic
+                        type={'Default'}
+                        dataList={getStatisticMenu()}
+                        inputMode={props.inputMode}
+                        onChange={props.performInputMode}
                     />
                 </div>
                 <div className={'StatisticContentGraph'}>
                     <Diagram
                         type={'Default'}
-                        dataList={[
-                            {
-                                title: 'Балансное перекрытие',
-                                value: 5,
-                            },
-                            {
-                                title: 'Убыточные сделки',
-                                value: 5,
-                            },
-                            {
-                                title: 'Общий убыток',
-                                value: 5,
-                            },
-                            {
-                                title: 'Прибыльные сделки ',
-                                value: 10,
-                            },
-                            {
-                                title: 'Общая прибыль',
-                                value: 2,
-                            },
-                        ]}
+                        dataList={
+                            props.inputDiagramDataList
+                                ? props.inputDiagramDataList
+                                : []
+                        }
                     />
                 </div>
+                {
+                    props.inputMode === 'Stock'
+                        ? <div>
+                            <Dropdown
+                                type={'Default'}
+                                isEnabled={props.ticker.phase === 'Success'}
+                                dataList={
+                                    props.ticker.data
+                                        ? props.ticker.data.map((value: Service.ITickerResponseItem) => {
+                                            return {
+                                                id: value.value,
+                                                title: value.value,
+                                            }
+                                        })
+                                        : []
+                                }
+                                selectedItem={props.inputTicker}
+                                onChange={(value: string) => props.performInputTicker(value)}
+                            />
+                        </div>
+                        : null
+                }
             </div>
         </div>
     )

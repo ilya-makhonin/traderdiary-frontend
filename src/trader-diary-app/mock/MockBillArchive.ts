@@ -5,39 +5,32 @@
  */
 
 import { Models } from 'trader-diary-models'
+import { Service } from 'trader-diary-service'
 
 import { defaultValues } from '../common/DefaultValues'
 
-import { billData, IBillItem } from './DataMock'
+import {
+    archiveItem,
+    archiveList,
+} from './DataMock'
 
 import { Config } from 'trader-diary-app'
 
 const isDev: boolean = Config.getIsDevelopmentMode()
 
-const callGetBillArchiveListTimeout: number = 200
+const callGetArchiveListTimeout: number = 200
 
-export const callGetBillArchiveList = (
-    success: (response: Models.IResponseData<Models.IBillArchiveResponse>) => void,
-    failure: (response: Models.IError) => void,
+export const callGetArchiveListMock = (
+    success: (response: Models.IResponseData<Service.IArchiveListResponse>) => void,
+    failure: (response: Service.IError) => void,
 ): void => {
 
-    let mockData: Models.IBillArchiveResponse = {
-        data: billData.map((item: IBillItem): Models.IBillResponseItem => ({
-            id: item.id,
-            tiker: item.tiker,
-            dateBuy: item.dateBuy,
-            countBuy: item.countBuy,
-            costBuy: item.costBuy,
-            currency: item.currency,
-            tax: item.tax,
-            dateSell: item.dateSell,
-            countSell: item.countSell,
-            costSell: item.costSell,
-            isShort: item.isShort,
-            comment: item.comment,
-        }))
+    let mockData: Service.IArchiveListResponse = {
+        data: [ ...archiveList ],
+        totalDataCount: 1,
+        page: 1,
     }
-    let mockErrorData: Models.IError = { ...defaultValues.Error }
+    let mockErrorData: Service.IError = { ...defaultValues.Error }
     let isMockError: boolean = false
 
     setTimeout(() => {
@@ -49,5 +42,68 @@ export const callGetBillArchiveList = (
         } else {
             failure(mockErrorData)
         }
-    }, isDev ? callGetBillArchiveListTimeout : Math.random() * (500) + 500)
+    }, isDev ? callGetArchiveListTimeout : Math.random() * (500) + 500)
+}
+
+export const callPostArchiveCreateMock = (
+    success: (response: Models.IResponseData<Service.IArchiveResponse>) => void,
+    failure: (response: Service.IError) => void,
+): void => {
+
+    let mockData: Service.IArchiveResponse = { ...archiveItem }
+    let mockErrorData: Service.IError = { ...defaultValues.Error }
+    let isMockError: boolean = false
+
+    setTimeout(() => {
+        if (isMockError === false) {
+            success({
+                data: mockData,
+                status: defaultValues.string,
+            })
+        } else {
+            failure(mockErrorData)
+        }
+    }, isDev ? callGetArchiveListTimeout : Math.random() * (500) + 500)
+}
+
+export const callGetArchiveItemMock = (
+    success: (response: Models.IResponseData<Service.IArchiveResponse>) => void,
+    failure: (response: Service.IError) => void,
+): void => {
+
+    let mockData: Service.IArchiveResponse = { ...archiveItem }
+    let mockErrorData: Service.IError = { ...defaultValues.Error }
+    let isMockError: boolean = false
+
+    setTimeout(() => {
+        if (isMockError === false) {
+            success({
+                data: mockData,
+                status: defaultValues.string,
+            })
+        } else {
+            failure(mockErrorData)
+        }
+    }, isDev ? callGetArchiveListTimeout : Math.random() * (500) + 500)
+}
+
+export const callDeleteArchiveDeleteMock = (
+    success: (response: Models.IResponseData<Service.IArchiveResponse>) => void,
+    failure: (response: Service.IError) => void,
+): void => {
+
+    let mockData: Service.IArchiveResponse = { ...archiveItem }
+    let mockErrorData: Service.IError = { ...defaultValues.Error }
+    let isMockError: boolean = false
+
+    setTimeout(() => {
+        if (isMockError === false) {
+            success({
+                data: mockData,
+                status: defaultValues.string,
+            })
+        } else {
+            failure(mockErrorData)
+        }
+    }, isDev ? callGetArchiveListTimeout : Math.random() * (500) + 500)
 }

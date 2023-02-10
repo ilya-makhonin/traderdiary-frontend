@@ -1,14 +1,35 @@
 import React from 'react'
 
-import { Text } from 'trader-diary-app'
+import {
+    Loader,
+    Text,
+} from 'trader-diary-app'
 
-import { WatchRow } from './WatchRow'
+import {
+    WatchRow,
+    EmptyWatchRow,
+} from './WatchRow'
 
-import { WatchProps, WatchDataItem } from '../type'
+import {
+    WatchProps,
+    WatchDataItem,
+} from '../type'
 
 import { WatchStyles } from './WatchStyles'
 
-const renderHeader = (): React.ReactElement => {
+const renderLoader = (props: WatchProps) => {
+    return (
+        <Loader
+            type={'Default'}
+            colorType={'Dark'}
+            backgroundColor={'Nevada'}
+            isAbsolute={true}
+            isVisible={props.isDataLoading}
+        />
+    )
+}
+
+const renderHeader = (props: WatchProps): React.ReactElement => {
     const classes = WatchStyles()
 
     return (
@@ -16,9 +37,9 @@ const renderHeader = (): React.ReactElement => {
             <div className={classes.headerDate}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                 >
                     Дата создания
@@ -27,9 +48,9 @@ const renderHeader = (): React.ReactElement => {
             <div className={classes.headerTiker}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                     align={'Center'}
                 >
@@ -39,9 +60,9 @@ const renderHeader = (): React.ReactElement => {
             <div className={classes.headerComment}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                     align={'Center'}
                 >
@@ -51,9 +72,9 @@ const renderHeader = (): React.ReactElement => {
             <div className={classes.headerFile}>
                 <Text
                     type={'Roboto'}
-                    sizeType={'SubTitle'}
+                    sizeType={'Title'}
                     whiteSpace={'Normal'}
-                    weightType={'Regular'}
+                    weightType={'Bold'}
                     color={'White'}
                     align={'Center'}
                 >
@@ -69,21 +90,45 @@ export const Watch: React.FunctionComponent<WatchProps> = (props: WatchProps): R
 
     return (
         <div className={classes.container}>
-            { renderHeader() }
-            {
-                props.dataList.map((value: WatchDataItem, index: number) => {
-                    return (
-                        <WatchRow
-                            date={value.date}
-                            tiker={value.tiker}
-                            comment={value.comment}
-                            fileList={value.fileList}
-                            isColor={index % 2 !== 0}
-                            key={`${value.id}`}
-                        />
-                    )
-                })
-            }
+            { renderLoader(props) }
+            { renderHeader(props) }
+            <div
+                className={classes.bodyContainer}
+                onScroll={(event: React.UIEvent<HTMLDivElement, UIEvent>) => {
+                    const scrollTop = event.currentTarget.scrollTop
+                    const scrollHeight = event.currentTarget.scrollHeight
+                    const elementHeight = event.currentTarget.getBoundingClientRect().height
+
+                    if (Math.floor(scrollHeight - elementHeight) === Math.floor(scrollTop)) {
+                        if (!props.isDataLoading) {
+                            props.getNewData()
+                        }
+                    }
+
+                }}
+            >
+                <EmptyWatchRow onChange={props.onNewRowChange} />
+                {
+                    props.dataList.map((value: WatchDataItem, index: number) => {
+                        return (
+                            <WatchRow
+                                id={value.id}
+                                date={value.date}
+                                tiker={value.tiker}
+                                commentTitle={value.commentTitle}
+                                comment={value.comment}
+                                fileList={value.fileInfoList}
+                                isColor={index % 2 !== 0}
+                                key={`${value.id}-${value.fileInfoList?.length}`}
+                                onChange={props.onChange}
+                                onGetFile={props.onGetFile}
+                                onFileLoad={props.onFileLoad}
+                                onFileDelete={props.onFileDelete}
+                            />
+                        )
+                    })
+                }
+            </div>
         </div>
     )
 }

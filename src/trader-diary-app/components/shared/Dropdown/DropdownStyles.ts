@@ -19,6 +19,7 @@ const Styles = createUseStyles({
         width: '100%',
         height: '100%',
         border: '1px solid #8692A6',
+        outline: 'none',
         borderRadius: 6,
         boxSizing: 'border-box',
         paddingLeft: 15,

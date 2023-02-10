@@ -53,7 +53,7 @@
         "no-trailing-whitespace": [true, "ignore-comments"],
         "no-consecutive-blank-lines": true,
         "no-any": false,
-        "no-empty-interface": true,
+        "no-empty-interface": false,
         "no-inferred-empty-object-type": true,
         "no-internal-module": true,
         "no-bitwise": false,
@@ -107,7 +107,6 @@
             "timelineEnd"
         ],
         "object-literal-key-quotes": false
-
     },
     "linterOptions": {
         "exclude": [

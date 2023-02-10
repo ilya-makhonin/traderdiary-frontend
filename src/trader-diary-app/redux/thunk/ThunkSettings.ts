@@ -23,6 +23,10 @@ import * as util from '../../common/Util'
 
 import * as SettingsMock from '../../mock/MockSettings'
 
+import * as ThunkBillArchive from './ThunkBillArchive'
+import * as ThunkMain from './ThunkMain'
+import { Service } from 'trader-diary-service'
+
 const isMockEnabled: boolean = Config.getIsMockEnabled().isEnabledSettingsMock
 
 export const getInstanceReducerState = (state: State.IRootState): State.ISettingsState => {
@@ -43,7 +47,7 @@ export const performInputBrokerCommission = (commission: string) => (dispatch: F
 
 }
 
-export const performInputArchiveBill = (bill: string) => (dispatch: Function, getState: () => State.IRootState): void => {
+export const performInputArchiveBill = (bill: string | null) => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)
 
@@ -57,7 +61,7 @@ export const performInputArchiveBill = (bill: string) => (dispatch: Function, ge
 
 }
 
-export const performInputArchiveStartDate = (startDate: Date) => (dispatch: Function, getState: () => State.IRootState): void => {
+export const performInputArchiveStartDate = (startDate: Date | null) => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)
 
@@ -71,7 +75,7 @@ export const performInputArchiveStartDate = (startDate: Date) => (dispatch: Func
 
 }
 
-export const performInputArchiveEndDate = (endDate: Date) => (dispatch: Function, getState: () => State.IRootState): void => {
+export const performInputArchiveEndDate = (endDate: Date | null) => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)
 
@@ -88,13 +92,44 @@ export const performInputArchiveEndDate = (endDate: Date) => (dispatch: Function
 export const performArchive = () => (dispatch: Function, getState: () => State.IRootState): void => {
     let state = getState()
     let reducerState = getInstanceReducerState(state)
+    let reducerMainState = ThunkMain.getInstanceReducerState(state)
 
     /* START - Container Settings thunk performArchive before execute code. */
+    if (
+        !reducerMainState.billList.data ||
+        !reducerState.inputArchiveBill ||
+        !reducerState.inputStartArchiveDate ||
+        !reducerState.inputEndArchiveDate
+    ) {
+        return
+    }
+
+    const bill: Service.IBillItemResponse | undefined = reducerMainState.billList.data.data.find((value: Service.IBillItemResponse) => {
+        return value.id === reducerState.inputArchiveBill
+    })
+
+    if (!bill) {
+        return
+    }
     /* END - Container Settings thunk performArchive before execute code. */
 
     dispatch(actionSettings.performArchive())
 
     /* START - Container Settings thunk performArchive after execute code. */
+    dispatch(ThunkBillArchive.performInputArchiveBill({
+        id: reducerState.inputArchiveBill,
+        data: {
+            title: bill.title,
+            startDate: reducerState.inputStartArchiveDate,
+            endDate: reducerState.inputEndArchiveDate,
+        }
+    }))
+
+    {
+        dispatch(performInputArchiveBill(null))
+        dispatch(performInputArchiveStartDate(null))
+        dispatch(performInputArchiveEndDate(null))
+    }
     /* END - Container Settings thunk performArchive after execute code. */
 
 }

@@ -25,7 +25,7 @@ const Checkbox: React.FunctionComponent<Models.ICheckboxProps> = (props: Models.
             }}
         >
             <Icon
-                type={props.isSelected && props.isEnabled ? 'CheckboxOn' : 'CheckboxOff'}
+                type={props.isSelected ? 'CheckboxOn' : 'CheckboxOff'}
                 size={'Small'}
             />
         </div>

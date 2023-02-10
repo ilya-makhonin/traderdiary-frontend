@@ -5,6 +5,7 @@ import {
     Text,
 
     ColorsPlatform,
+    GlobalUtil,
 } from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
@@ -272,8 +273,7 @@ const Button: React.FunctionComponent<Models.IButtonProps> = (props: Models.IBut
         case 'Icon': {
             if (
                 typeof props.children !== 'string' &&
-                typeof props.children.type === 'function' &&
-                props.children.type.name !== 'Icon'
+                typeof props.children.type !== 'function'
             ) {
                 return <div />
             }
@@ -282,8 +282,7 @@ const Button: React.FunctionComponent<Models.IButtonProps> = (props: Models.IBut
         case 'RoundIcon': {
             if (
                 typeof props.children !== 'string' &&
-                typeof props.children.type === 'function' &&
-                props.children.type.name !== 'Icon'
+                typeof props.children.type !== 'function'
             ) {
                 return <div />
             }

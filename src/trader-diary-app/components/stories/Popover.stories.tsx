@@ -9,7 +9,7 @@ import Popover from '../shared/Popover/Popover'
 
 import Button from '../shared/Button/Button'
 import Icon from '../shared/Icon/Icon'
-import TextEditor from '../shared/TextEditor/TextEditor'
+import { TextEditor } from '../shared/TextEditor/index'
 
 export default { title: 'Popover' }
 
@@ -51,11 +51,6 @@ export const PopoverMock: Story<Models.IPopoverProps> = (args: Models.IPopoverPr
                         width: 500,
                     }}
                 >
-                    <TextEditor
-                        type={'Default'}
-                        onClickSave={() => null}
-                        onClickClose={() => null}
-                    />
                 </div>
             </Popover>
         </div>

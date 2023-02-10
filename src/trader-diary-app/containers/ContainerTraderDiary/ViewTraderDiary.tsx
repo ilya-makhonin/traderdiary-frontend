@@ -33,16 +33,16 @@ import {
 } from '../../modules/Routes'
 
 // TODO - Authorization
-// import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
+import ContainerAuthorization from '../ContainerAuthorization/ViewAuthorization'
 
 // Only for prototype
 import { FooterMirasCopyright } from '../shared/Copyright/Copyright'
 
 const renderContainerByRoute = (props: IProps): React.ReactElement<Element> => {
     // TODO - Authorization
-    // if (!props.inputAuthorization) {
-    //     return <ContainerAuthorization containerName={'ContainerAllMashines'} />
-    // }
+    if (!props.inputAuthorization) {
+        return <ContainerAuthorization containerName={'ContainerAllMashines'} />
+    }
 
     return (
         <div>

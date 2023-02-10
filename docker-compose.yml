@@ -2,7 +2,7 @@ version: '2.0'
 services:
   build_content:
     build: ./
-
+    container_name: "tradediary_front"
     ports:
       - ${EXPOSE_PORT}:80
 

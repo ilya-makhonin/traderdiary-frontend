@@ -10,6 +10,8 @@ import { useParams } from 'react-router-dom'
 
 import {
 
+    Modal,
+
     TitleComposite,
 
     Config,
@@ -17,11 +19,13 @@ import {
 
 } from 'trader-diary-app'
 
-import { Models } from 'trader-diary-models'
+import { Service } from 'trader-diary-service'
 
-import { Bill } from '../../components/shared/Table'
-
-import { mainData, IMainBillItem } from '../../mock/DataMock'
+import {
+    Average,
+    Bill,
+    Type,
+} from '../../components/shared/Table'
 
 import './ViewBillStyles.css'
 
@@ -34,7 +38,9 @@ import {
 
 const Content = (props: IProps) => {
     const params = useParams<string>()
-    const billItem: IMainBillItem | undefined = mainData.billList.find((value: IMainBillItem) => value.id === params.billid)
+    const billItem: Service.IBillItemResponse | undefined = props.billList
+        ? props.billList.find((value: Service.IBillItemResponse) => value.id === params.billid)
+        : undefined
 
     return (
         <div className={'BillContainer'}>
@@ -45,9 +51,39 @@ const Content = (props: IProps) => {
             <div className={'BillTableContainer'}>
                 <Bill
                     type={'Default'}
-                    dataList={props.bill.data ? props.bill.data.data : []}
+                    dataList={props.positionTotalData ? props.positionTotalData.data : []}
+                    isDataLoading={props.positionList.phase === 'InProgress'}
+                    onChange={(data: Type.BillRowData) => props.performInputPositionRow(data)}
+                    centFix={props.centFix}
+                    onFileLoad={(rowId: string, fileList: File[]) => props.performInputFileListForUpload({
+                        rowId: rowId,
+                        fileList: fileList,
+                    })}
+                    onModalExchange={(rowId: string, exchangeList: Type.BillDataExchangeItem[] | null) => {
+                        props.performExchangeTotalData(exchangeList)
+                        props.performInputModalExchange(rowId)
+                    }}
+                    onGetFile={(fileId: string) => props.callGetFile(fileId)}
+                    onNewRowChange={(date: Type.BillNewRowData) => props.performInputNewPositionRow(date)}
+                    onFileDelete={(rowId: string, fileId: string) => props.callDeleteFileDelete(rowId, fileId)}
+                    getNewData={() => props.callGetPositionList()}
                 />
             </div>
+            <Modal
+                type={'Glass'}
+                isVisible={props.inputModalExchange !== null && props.inputModal}
+                onClickLayout={() => props.performInputModalOff()}
+            >
+                <Average
+                    type={'Default'}
+                    dataList={props.exchangeTotalData ? props.exchangeTotalData.data : []}
+                    isDataLoading={false}
+                    centFix={props.centFix}
+                    onChange={(data: Type.AverageRowData) => props.performInputExchangeRow(data)}
+                    onNewRowChange={(data: Type.AverageNewRowData) => props.performInputNewExchangeRow(data)}
+                    key={JSON.stringify(props.inputModal)}
+                />
+            </Modal>
         </div>
     )
 }

@@ -3,6 +3,7 @@ declare module 'trader-diary-enums' {
         type RequestMethodType = (
             | 'GET'
             | 'POST'
+            | 'PUT'
             | 'DELETE'
         )
 
@@ -17,6 +18,7 @@ declare module 'trader-diary-enums' {
             | 'ValuesNotFound'
             | 'ValidationError'
             | 'UnknownError'
+            | 'EmptyData'
         )
 
         type StatusType = (
@@ -91,10 +93,14 @@ declare module 'trader-diary-enums' {
             | 'Editing'
             | 'Trash'
             | 'Close'
+            | 'FileIcon'
+
             | 'ArrowLeft'
             | 'ArrowRight'
+
             | 'Calendar'
             | 'CalendarWithDate'
+
             | 'DropdownClear'
             | 'DropdownSelect'
 
@@ -239,6 +245,10 @@ declare module 'trader-diary-enums' {
             | 'StatisticList'
         )
 
+        type ListStatisticType = (
+            | 'Default'
+        )
+
         type PointType = (
             | 'Small'
         )
@@ -305,6 +315,36 @@ declare module 'trader-diary-enums' {
 
         type StatisticDatePeriodCompositeType = (
             | 'Default'
+        )
+
+        type StatisticModeType = (
+            | 'Main'
+            | 'Money'
+            | 'Volume'
+            | 'Stock'
+            | 'Long'
+            | 'Other'
+        )
+
+        type WatchTotalDataActionType = (
+            | 'Concate'
+            | 'Create'
+        )
+
+        type TextEditorPanelType = (
+            | 'Inline'
+            | 'BlockType'
+            | 'FontSize'
+            | 'FontFamily'
+            | 'List'
+            | 'TextAlign'
+            | 'ColorPicker'
+            | 'Link'
+            | 'Embedded'
+            | 'Emoji'
+            | 'Image'
+            | 'Remove'
+            | 'History'
         )
     }
 }

@@ -23,57 +23,222 @@ const handleActionsCustom = handleActions as any
 
 const reducerAuthorized = handleActionsCustom({
 
-    [actionsBillArchive.PERFORM_CALL_GET_BILL_ARCHIVE]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_GET_BILL_PAYLOAD>): State.IBillArchiveState => {
+    [actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST_PAYLOAD>): State.IBillArchiveState => {
 
-        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_BILL_ARCHIVE)
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST)
 
         let result: State.IBillArchiveState = {
             ...state,
-            bill: {
-                ...state.bill,
+            archiveList: {
+                ...state.archiveList,
                 phase: 'InProgress',
             }
         }
 
-        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_BILL_ARCHIVE, 100, isDev)
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST, 100, isDev)
 
         return result
     },
 
-    [actionsBillArchive.PERFORM_CALL_GET_BILL_ARCHIVE_SUCCESS]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_GET_BILL_SUCCESS_PAYLOAD>): State.IBillArchiveState => {
+    [actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST_SUCCESS]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST_SUCCESS_PAYLOAD>): State.IBillArchiveState => {
 
-        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_BILL_ARCHIVE_SUCCESS)
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST_SUCCESS)
 
         let result: State.IBillArchiveState = {
             ...state,
-            bill: {
-                ...state.bill,
+            archiveList: {
+                ...state.archiveList,
                 phase: 'Success',
                 date: new Date(),
                 data: action.payload.data,
             }
         }
 
-        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_BILL_ARCHIVE_SUCCESS, 100, isDev)
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST_SUCCESS, 100, isDev)
 
         return result
     },
 
-    [actionsBillArchive.PERFORM_CALL_GET_BILL_ARCHIVE_FAILURE]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_GET_BILL_FAILURE_PAYLOAD>): State.IBillArchiveState => {
+    [actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST_FAILURE]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST_FAILURE_PAYLOAD>): State.IBillArchiveState => {
 
-        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_BILL_ARCHIVE_FAILURE)
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST_FAILURE)
 
         let result: State.IBillArchiveState = {
             ...state,
-            bill: {
-                ...state.bill,
+            archiveList: {
+                ...state.archiveList,
                 phase: 'Failure',
                 date: new Date(),
                 error: action.payload.error,
             }
         }
 
-        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_BILL_ARCHIVE_FAILURE, 100, isDev)
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_LIST_FAILURE, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            archiveCreate: {
+                ...state.archiveCreate,
+                phase: 'InProgress',
+            }
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE_SUCCESS]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE_SUCCESS_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE_SUCCESS)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            archiveCreate: {
+                ...state.archiveCreate,
+                phase: 'Success',
+                date: new Date(),
+                data: action.payload.data,
+            }
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE_SUCCESS, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE_FAILURE]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE_FAILURE_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE_FAILURE)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            archiveCreate: {
+                ...state.archiveCreate,
+                phase: 'Failure',
+                date: new Date(),
+                error: action.payload.error,
+            }
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_POST_ARCHIVE_CREATE_FAILURE, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            archiveItem: {
+                ...state.archiveItem,
+                phase: 'InProgress',
+            }
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM_SUCCESS]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM_SUCCESS_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM_SUCCESS)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            archiveItem: {
+                ...state.archiveItem,
+                phase: 'Success',
+                date: new Date(),
+                data: action.payload.data,
+            }
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM_SUCCESS, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM_FAILURE]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM_FAILURE_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM_FAILURE)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            archiveItem: {
+                ...state.archiveItem,
+                phase: 'Failure',
+                date: new Date(),
+                error: action.payload.error,
+            }
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_GET_ARCHIVE_ITEM_FAILURE, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            archiveDelete: {
+                ...state.archiveDelete,
+                phase: 'InProgress',
+            }
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE_SUCCESS]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE_SUCCESS_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE_SUCCESS)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            archiveDelete: {
+                ...state.archiveDelete,
+                phase: 'Success',
+                date: new Date(),
+                data: action.payload.data,
+            }
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE_SUCCESS, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE_FAILURE]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE_FAILURE_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE_FAILURE)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            archiveDelete: {
+                ...state.archiveDelete,
+                phase: 'Failure',
+                date: new Date(),
+                error: action.payload.error,
+            }
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_CALL_DELETE_ARCHIVE_DELETE_FAILURE, 100, isDev)
 
         return result
     },
@@ -116,6 +281,34 @@ const reducerAuthorized = handleActionsCustom({
         }
 
         GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_INPUT_MODALE_DELETE_BILL_OFF, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_INPUT_MODAL_EXCHANGE]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_INPUT_MODAL_EXCHANGE_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_INPUT_MODAL_EXCHANGE)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            inputModalExchange: action.payload.inputModalExchange,
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_INPUT_MODAL_EXCHANGE, 100, isDev)
+
+        return result
+    },
+
+    [actionsBillArchive.PERFORM_INPUT_ARCHIVE_BILL]: (state: State.IBillArchiveState, action: Models.IAction<actionsBillArchive.PERFORM_INPUT_ARCHIVE_BILL_PAYLOAD>): State.IBillArchiveState => {
+
+        GlobalUtil.checkTime.performanceCheckStart('REDUCER: ' + actionsBillArchive.PERFORM_INPUT_ARCHIVE_BILL)
+
+        let result: State.IBillArchiveState = {
+            ...state,
+            inputArchiveBill: action.payload.inputArchiveBill,
+        }
+
+        GlobalUtil.checkTime.performanceCheckStop('REDUCER: ' + actionsBillArchive.PERFORM_INPUT_ARCHIVE_BILL, 100, isDev)
 
         return result
     },

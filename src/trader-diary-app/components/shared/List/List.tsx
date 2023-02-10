@@ -4,7 +4,11 @@ import { Link } from 'react-router-dom'
 
 import {
     Button,
+    Icon,
+    Input,
     NavigateButton,
+
+    GlobalUtil,
 } from 'trader-diary-app'
 
 import { Models } from 'trader-diary-models'
@@ -12,13 +16,19 @@ import { Models } from 'trader-diary-models'
 import ListStyles from './ListStyles'
 
 const renderNavigationHeader = (props: Models.IListProps): React.ReactElement<Models.IListProps> => {
+    const dataList: Models.ILinkItem[] | null = props.dataList
+
+    if (!dataList) {
+        return <div/>
+    }
+
     const classes = ListStyles()
 
     return (
         <div className={classes.navigationContainer}>
             <div className={classes.navigationList}>
                 {
-                    props.dataList.map((value: Models.ILinkItem, index: number) => {
+                    dataList.map((value: Models.ILinkItem, index: number) => {
                         const strData = JSON.stringify(value)
 
                         return (
@@ -50,20 +60,71 @@ const renderNavigationHeader = (props: Models.IListProps): React.ReactElement<Mo
 }
 
 const renderNavigationList = (props: Models.IListProps): React.ReactElement<Models.IListProps> => {
+    const dataList: Models.ILinkItem[] | null = props.dataList
+
+    if (!dataList) {
+        return <div/>
+    }
+
     const classes = ListStyles()
 
     return (
         <div className={classes.navigationListContainer}>
             {
-                props.dataList.map((value: Models.ILinkItem, index: number) => {
+                dataList.map((value: Models.ILinkItem, index: number) => {
                     const strData = JSON.stringify(value)
+                    const [state, setState] = React.useState({
+                        isOpenEditor: false,
+                        value: value.title,
+                    })
+
+                    if (state.isOpenEditor && props.onGetData) {
+                        return (
+                            <div
+                                className={classes.navigationListItemInput}
+                                key={`List-SectionItem-List-Input-${strData}-${index}`}
+                                onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
+                                    if (event.key === 'Enter') {
+                                        setState({
+                                            ...state,
+                                            isOpenEditor: false,
+                                        })
+
+                                        if (value.title !== state.value && state.value.length > 0 && props.onGetData) {
+                                            const id: string[] = value.path.split('/')
+
+                                            props.onGetData({
+                                                id: id[id.length - 1],
+                                                title: state.value,
+                                            })
+                                        }
+                                    }
+                                }}>
+                                <Input
+                                    type={'MainGoal'}
+                                    value={state.value}
+                                    placeholder={''}
+                                    label={''}
+                                    onChange={(newValue: string) => setState({
+                                        ...state,
+                                        value: newValue,
+                                    })}
+                                    isError={false}
+                                    checkError={(isError: boolean) => null}
+                                />
+                            </div>
+                        )
+                    }
 
                     return (
                         <div
                             className={
-                                props.dataList.length - 1 === index
-                                    ? ''
-                                    : classes.navigationListItem
+                                GlobalUtil.classNames(
+                                    classes.navigationListItemBase,
+                                    dataList.length - 1 === index
+                                        ? classes.navigationListItemLast
+                                        : classes.navigationListItem
+                                )
                             }
                             key={`List-SectionItem-List-${strData}-${index}`}
                         >
@@ -80,6 +141,51 @@ const renderNavigationList = (props: Models.IListProps): React.ReactElement<Mode
                                     { value.title }
                                 </NavigateButton>
                             </Link>
+                            {
+                                props.isEdited && props.onGetData
+                                    ? <div className={classes.navigationListItemEdit}>
+                                        <Button
+                                            type={'RoundIcon'}
+                                            isEnabled={true}
+                                            isLoading={false}
+                                            onClick={() => {
+                                                setState({
+                                                    ...state,
+                                                    isOpenEditor: true
+                                                })
+                                            }}
+                                        >
+                                            <Icon
+                                                type={'Editing'}
+                                                size={'Logout'}
+                                            />
+                                        </Button>
+                                    </div>
+                                    : null
+                            }
+                            {
+                                props.isDeleted && props.onDeleteData
+                                    ? <div className={classes.navigationListItemEdit}>
+                                        <Button
+                                            type={'RoundIcon'}
+                                            isEnabled={true}
+                                            isLoading={false}
+                                            onClick={() => {
+                                                const id: string[] = value.path.split('/')
+
+                                                if (props.onDeleteData) {
+                                                    props.onDeleteData(id[id.length - 1])
+                                                }
+                                            }}
+                                        >
+                                            <Icon
+                                                type={'Trash'}
+                                                size={'Logout'}
+                                            />
+                                        </Button>
+                                    </div>
+                                    : null
+                            }
                         </div>
                     )
                 })
@@ -89,18 +195,24 @@ const renderNavigationList = (props: Models.IListProps): React.ReactElement<Mode
 }
 
 const renderStatisticList = (props: Models.IListProps): React.ReactElement<Models.IListProps> => {
+    const dataList: Models.ILinkItem[] | null = props.dataList
+
+    if (!dataList) {
+        return <div/>
+    }
+
     const classes = ListStyles()
 
     return (
         <div className={classes.navigationListContainer}>
             {
-                props.dataList.map((value: Models.ILinkItem, index: number) => {
+                dataList.map((value: Models.ILinkItem, index: number) => {
                     const strData = JSON.stringify(value)
 
                     return (
                         <div
                             className={
-                                props.dataList.length - 1 === index
+                                dataList.length - 1 === index
                                     ? ''
                                     : classes.navigationListItem
                             }

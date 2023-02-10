@@ -82,7 +82,10 @@ const renderBody = (props: Models.IArchiveCompositeProps) => {
                                     to={value.path}
                                     key={`ArchiveComposite-${strData}-Link`}
                                 >
-                                    <div className={classes.bodyRowInner}>
+                                    <div
+                                        className={classes.bodyRowInner}
+                                        onClick={() => props.onArciveBill(value.billId)}
+                                    >
                                         <div className={classes.bodyRowDate}>
                                             <Text
                                                 type={'Roboto'}
@@ -120,20 +123,23 @@ const renderBody = (props: Models.IArchiveCompositeProps) => {
                                             </Text>
                                         </div>
                                         <div className={classes.bodyRowButton}>
-                                            <Button
-                                                type={'RoundIcon'}
-                                                isEnabled={true}
-                                                isLoading={false}
-                                                onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-                                                    event.preventDefault()
-                                                    props.deleteArciveBill(value.billId)
-                                                }}
-                                            >
-                                                <Icon
-                                                    type={'Trash'}
-                                                    size={'Regular'}
-                                                />
-                                            </Button>
+                                            {
+                                                false
+                                                    ? <Button
+                                                        type={'RoundIcon'}
+                                                        isEnabled={true}
+                                                        isLoading={false}
+                                                        onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                                                            event.preventDefault()
+                                                        }}
+                                                    >
+                                                        <Icon
+                                                            type={'Trash'}
+                                                            size={'Regular'}
+                                                        />
+                                                    </Button>
+                                                    : null
+                                            }
                                         </div>
                                     </div>
                                 </Link>

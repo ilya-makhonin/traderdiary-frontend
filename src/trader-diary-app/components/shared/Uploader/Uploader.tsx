@@ -6,13 +6,14 @@ import {
     IFileWithMeta,
     StatusValue,
     IUploadParams,
-    IPreviewProps,
 } from 'react-dropzone-uploader'
 
 import {
+    Button,
     Icon,
     Text,
 } from 'trader-diary-app'
+
 import { Models } from 'trader-diary-models'
 
 import { getAcceptTypeListByType } from '../../../common/Util'
@@ -42,6 +43,10 @@ const handleChangeStatusOneFile = (
     if (status === 'done') {
         props.onSubmit([ file.file ])
     }
+
+    if (status === 'removed') {
+        props.onSubmit([])
+    }
 }
 
 const handleSubmit = (successFiles: IFileWithMeta[], allFiles: IFileWithMeta[], props: Models.IUploaderProps): void => {
@@ -57,10 +62,11 @@ const handleSubmit = (successFiles: IFileWithMeta[], allFiles: IFileWithMeta[], 
 }
 
 const renderInputLabelDefault = (inputLabelStyle: string) => {
-    const classes = UploaderStyles()
-
     return (
-        <div className={inputLabelStyle}>
+        <div
+            className={inputLabelStyle}
+            key={`renderInputLabelDefault-${Date.now()}`}
+        >
             <Text
                 type={'Roboto'}
                 sizeType={'Caption'}
@@ -99,7 +105,10 @@ const renderInputLabelTable = () => {
     const classes = UploaderStyles()
 
     return (
-        <div className={classes.inputLabelTable}>
+        <div
+            className={classes.inputLabelTable}
+            key={`renderInputLabelTable-${Date.now()}`}
+        >
             <Text
                 type={'Roboto'}
                 sizeType={'Caption'}
@@ -160,6 +169,29 @@ const renderTable = (props: Models.IUploaderProps): React.ReactElement<Models.IU
 
     return (
         <div className={classes.containerTable}>
+            {
+                props.onClose
+                    ? <div className={classes.closeButton}>
+                        <Button
+                            type={'Icon'}
+                            isEnabled={true}
+                            isLoading={false}
+                            onClick={(event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+                                event.preventDefault()
+
+                                if (props.onClose) {
+                                    props.onClose()
+                                }
+                            }}
+                        >
+                            <Icon
+                                type={'Close'}
+                                size={'Medium'}
+                            />
+                        </Button>
+                    </div>
+                    : null
+            }
             <Dropzone
                 getUploadParams={isFixParam ? getUploadParams : undefined}
                 onChangeStatus={isChangeParam ? handleChangeStatus : undefined}
@@ -173,6 +205,7 @@ const renderTable = (props: Models.IUploaderProps): React.ReactElement<Models.IU
                 classNames={{
                     dropzone: `dzu-dropzone ${classes.dropzone}`,
                 }}
+                maxFiles={props.maxFileCount ? props.maxFileCount : 4}
             />
         </div>
     )

@@ -28,6 +28,10 @@ const Styles = createUseStyles({
         resize: 'none',
         padding: 10,
         margin: 0,
+
+        '&::placeholder': {
+            color: ColorsPlatform.getColorsByType('RegentGray'),
+        },
     },
     /** Base styles -END */
 })

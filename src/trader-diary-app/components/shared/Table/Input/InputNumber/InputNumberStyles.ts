@@ -1,7 +1,7 @@
 import {createUseStyles} from 'react-jss'
 import { ColorsPlatform } from 'trader-diary-app'
 
-import '../../../../common/CommonStyles.css'
+import '../../../../../common/CommonStyles.css'
 
 const Styles = createUseStyles({
     /** Base styles -START */
@@ -22,11 +22,17 @@ const Styles = createUseStyles({
         boxSizing: 'border-box',
         padding: 0,
         margin: 0,
+        '-moz-appearance': 'textfield',
 
-        '&:focus': {
-            border: `1px solid ${ColorsPlatform.getColorsByType('Cobalt')}`,
-            borderRadius: 5,
-            paddingLeft: 6,
+        '&::-webkit-inner-spin-button': {
+            '-webkit-appearance': 'none',
+        },
+        '&::-webkit-outer-spin-button': {
+            '-webkit-appearance': 'none',
+        },
+
+        '&::placeholder': {
+            color: ColorsPlatform.getColorsByType('RegentGray'),
         },
     },
     /** Base styles -END */

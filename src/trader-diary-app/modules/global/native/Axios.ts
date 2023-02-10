@@ -8,6 +8,7 @@ import {
 
 import { Config } from 'trader-diary-app'
 import { Models } from 'trader-diary-models'
+import { Service } from 'trader-diary-service'
 
 const axios = <T>(
     url: string,
@@ -18,7 +19,7 @@ const axios = <T>(
 ): Promise<any> => {
     return new Promise<AxiosResponse<T>>((
         resolve: (value: AxiosResponse<T>) => void,
-        reject: (reason: Models.IError) => void
+        reject: (reason: Service.IError) => void
     ): void => {
         const instance: AxiosInstance = defaultAxios.create({
             baseURL: Config.getUrl(),

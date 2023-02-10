@@ -16,9 +16,7 @@ import {
 
 } from 'trader-diary-app'
 
-import { Models } from 'trader-diary-models'
-
-import { Goal } from '../../components/shared/Table'
+import { Goal, Type } from '../../components/shared/Table'
 
 import './ViewGoalStyles.css'
 
@@ -39,10 +37,17 @@ const Content = (props: IProps) => {
             <div className={'GoalTableContainer'}>
                 <Goal
                     type={'Default'}
-                    dataList={props.goal.data ? props.goal.data.data : []}
-                    isDataLoading={false}
-                    getNewData={() => null}
-                    onChange={() => null}
+                    dataList={props.goalTotalData ? props.goalTotalData.data : []}
+                    isDataLoading={props.goalList.phase === 'InProgress'}
+                    onChange={(data: Type.GoalRowData) => props.performInputGoalRow(data)}
+                    onFileLoad={(rowId: string, fileList: File[]) => props.performInputFileListForUpload({
+                        rowId: rowId,
+                        fileList: fileList,
+                    })}
+                    onGetFile={(fileId: string) => props.callGetFile(fileId)}
+                    onNewRowChange={(date: Type.GoalNewRowData) => props.performInputNewGoalRow(date)}
+                    onFileDelete={(rowId: string, fileId: string) => props.callDeleteFileDelete(rowId, fileId)}
+                    getNewData={() => props.callGetGoalList()}
                 />
             </div>
         </div>
