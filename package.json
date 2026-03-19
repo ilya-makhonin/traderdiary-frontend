@@ -87,8 +87,6 @@
     "eslint": "eslint src/**/*.ts src/**/*.tsx",
     "log:tslint": "npm run tslint > ./logs/log_tslint.log",
     "log:tsc": "npm run tsc > ./logs/log_tsc.log",
-    "clear:windows": "script/deleteCompileFiles.cmd",
-    "clear:osx": "source script/deleteCompileFiles.command",
     "story": "start-storybook",
     "prepare": "husky install"
   },

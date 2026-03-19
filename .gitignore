@@ -1,4 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 .idea/
 .vscode/
 
@@ -41,6 +40,5 @@ src/**/*.d.ts
 package-lock.json
 yarn.lock
 
-# Only for prototype. Remove at release version
 !src/**/copyright_image.d.ts
 !src/**/png.d.ts

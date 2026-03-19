@@ -1,8 +1,12 @@
-Чтобы развернуть проект локально, выполните:
-1. git clone https://gitlab.com/limited-liability-company-miras/traderdiary/frontend.git
-2. cd frontend
-3. yarn (или npm i)
+### To run project localy:
 
-После этого либо npm run story, либо:
-1. npm run tsc (либо npm run tsc:w для отслеживания изменений)
-2. npm start (или npm run dev)
+1. git clone
+2. cd traderdiary-frontend
+3. yarn (or npm i)
+
+Next you need to use `npm run story`, or:
+
+1. npm run tsc (or `npm run tsc:w` for checking files changes)
+2. npm start (or `npm run dev`)
+
+Important! This is only fronted. Without backend all requests is working only with mocks.
