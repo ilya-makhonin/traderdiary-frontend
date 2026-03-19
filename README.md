@@ -1,6 +1,6 @@
 # Trader diary
 
-The project is only frontend-part of **TraderDiary solution**, that developed for traders. The main feature - record, supplement, and analyze trading operations.
+The project is only frontend-part of **TraderDiary solution**, that developed for traders. The main features - record, supplement, and analyze trading operations.
 
 ## .env example
 
